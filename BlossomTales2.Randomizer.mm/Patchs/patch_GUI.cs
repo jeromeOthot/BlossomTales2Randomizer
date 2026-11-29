@@ -11,9 +11,19 @@ namespace BlossomTales2
 {
     public class patch_GUI : GUI
     {
+        public extern void orig_AddGuiTicker(EquipableItem.IngredientList thingg, int amountt);
+
         [MonoModIgnore]
         [PatchGuiDraw]
         public extern void Draw(SpriteBatch spriteBatch);
+
+        public void AddGuiTicker(EquipableItem.IngredientList thingg, int amountt)
+        {
+            if (thingg == EquipableItem.IngredientList.MapUpdated)
+                return;
+
+            orig_AddGuiTicker(thingg, amountt);
+        }
     }
 }
 
