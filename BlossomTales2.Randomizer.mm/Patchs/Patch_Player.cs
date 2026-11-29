@@ -153,6 +153,7 @@ namespace BlossomTales2
                     if (!Inventory_NE.Contains(EquipableItem.ItemList.Ingred_Gem))
                         Inventory_NE.Add(EquipableItem.ItemList.Ingred_Gem);
                     Count_Gems += 5;
+                    Game1.Gui.AddGuiTicker(EquipableItem.IngredientList.Gem, Count_Gems);
                     break;
                 case EquipableItem.ItemList.Letter:
                     if (!Inventory_NE.Contains(item))
@@ -162,11 +163,13 @@ namespace BlossomTales2
                     if (!Inventory_NE.Contains(item))
                         Inventory_NE.Add(item);
                     Count_Honeycombs++;
+                    Game1.Gui.AddGuiTicker(EquipableItem.IngredientList.HoneycombOLD, Count_Honeycombs);
                     break;
                 case EquipableItem.ItemList.CanyonBone:
-                    Count_CanyonBones++;
                     if (!Inventory_NE.Contains(item))
                         Inventory_NE.Add(item);
+                    Count_CanyonBones++;
+                    Game1.Gui.AddGuiTicker(EquipableItem.IngredientList.Bones, Count_CanyonBones);
                     break;
                 case EquipableItem.ItemList.Package:
                     if (!Inventory_NE.Contains(item))
