@@ -153,6 +153,7 @@ namespace BlossomTales2
                     if (!Inventory_NE.Contains(EquipableItem.ItemList.Ingred_Gem))
                         Inventory_NE.Add(EquipableItem.ItemList.Ingred_Gem);
                     Count_Gems += 5;
+                    Game1.Gui.AddGuiTicker(EquipableItem.IngredientList.Gem, Count_Gems);
                     break;
                 case EquipableItem.ItemList.Letter:
                     if (!Inventory_NE.Contains(item))
@@ -162,11 +163,13 @@ namespace BlossomTales2
                     if (!Inventory_NE.Contains(item))
                         Inventory_NE.Add(item);
                     Count_Honeycombs++;
+                    Game1.Gui.AddGuiTicker(EquipableItem.IngredientList.HoneycombOLD, Count_Honeycombs);
                     break;
                 case EquipableItem.ItemList.CanyonBone:
-                    Count_CanyonBones++;
                     if (!Inventory_NE.Contains(item))
                         Inventory_NE.Add(item);
+                    Count_CanyonBones++;
+                    Game1.Gui.AddGuiTicker(EquipableItem.IngredientList.Bones, Count_CanyonBones);
                     break;
                 case EquipableItem.ItemList.Package:
                     if (!Inventory_NE.Contains(item))
@@ -517,6 +520,7 @@ namespace MonoMod
             ILCursor cursor = new ILCursor(context);
 
             PatchGiveFishingItem(cursor, modPatchPlayerType);
+            PatchFishAvailabilityInFishingPond(cursor);
             PatchFishNecklace(cursor, modPatchPlayerType);
             PatchGiveKingSword(cursor, modPatchPlayerType);
             PatchCanyonTempleObjective(cursor, modPatchPlayerType);
@@ -544,6 +548,23 @@ namespace MonoMod
             cursor.Emit(OpCodes.Call, mod_GiveFishingItem);
         }
 
+        private static void PatchFishAvailabilityInFishingPond(ILCursor cursor)
+        {
+            //Find all occurences of
+            //if (Game1.Globals.MainQuestObjective >= Globaler.MainGameObjective.dark_learnPotion)
+            while (cursor.TryGotoNext(MoveType.Before,
+                       instr => instr.MatchLdsfld("BlossomTales2.Game1", "Globals"),
+                       instr => instr.MatchLdfld("BlossomTales2.Globaler", "MainQuestObjective"),
+                       instr => instr.MatchLdcI4(35)
+                   ))
+            {
+                cursor.RemoveRange(4);
+                //Move forward to
+                //if (Game1.Globals.MainQuestObjective >= Globaler.MainGameObjective.lab_enterLabyrinth)
+                cursor.Index += 6;
+                cursor.RemoveRange(4);
+            }
+        }
 
         private static void PatchFishNecklace(ILCursor cursor, TypeDefinition modPatchPlayerType)
         {
