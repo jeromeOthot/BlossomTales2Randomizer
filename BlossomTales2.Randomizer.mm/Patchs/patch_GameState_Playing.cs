@@ -23,6 +23,8 @@ namespace MonoMod
     {
         public static void PatchGameStatePlayingDraw(ILContext context, CustomAttribute attrib)
         {
+            //Remove
+            //if (game.IsActive)
             ILCursor cursor = new ILCursor(context);
             cursor.RemoveRange(4);
         }
