@@ -3,6 +3,7 @@ using System.Linq;
 using BlossomTales2;
 using BlossomTales2.Extensions;
 using BlossomTales2.Randomizer.mm;
+using Microsoft.Xna.Framework;
 using Mono.Cecil;
 using Mono.Cecil.Cil;
 using MonoMod;
@@ -36,6 +37,10 @@ namespace BlossomTales2
         [MonoModIgnore]
         [PatchGame1LoadThreadStuff]
         public extern void LoadThreadStuff();
+
+        [MonoModIgnore]
+        [PatchGame1Update]
+        public extern void Update(GameTime gameTime);
 
         //TODO: Trouver une façon de caller la vraie fonction. Game1.RandomFloat
         public static float RandomFloat(int a, int b, float divisor)
@@ -188,6 +193,9 @@ namespace MonoMod
     [MonoModCustomMethodAttribute(nameof(MonoModRules.PatchGame1LoadThreadStuff))]
     class PatchGame1LoadThreadStuffAttribute : Attribute { }
 
+    [MonoModCustomMethodAttribute(nameof(MonoModRules.PatchGame1Update))]
+    class PatchGame1UpdateAttribute : Attribute { }
+
     static partial class MonoModRules
     {
         public static void PatchGame1LoadThreadStuff(ILContext context, CustomAttribute attrib)
@@ -212,11 +220,11 @@ namespace MonoMod
                 instr => instr.MatchLdcI4(43),
                 instr => instr.MatchBle(out returnLabel));
 
-                //Replace with
-                //if(ModGame1.Mod_ShouldLoadDarklandsParty())
-                cursor.RemoveRange(4);
-                cursor.Emit(OpCodes.Call, mod_ShouldLoadDarklandsPartyMethod);
-                cursor.Emit(OpCodes.Brfalse, returnLabel);
+            //Replace with
+            //if(ModGame1.Mod_ShouldLoadDarklandsParty())
+            cursor.RemoveRange(4);
+            cursor.Emit(OpCodes.Call, mod_ShouldLoadDarklandsPartyMethod);
+            cursor.Emit(OpCodes.Brfalse, returnLabel);
         }
 
         private static void PatchCanyonBardCutscene(ILCursor cursor)
@@ -243,6 +251,20 @@ namespace MonoMod
             //Remove !Game1.player.Inventory.Contains(EquipableItem.ItemList.Falcon)
             cursor.Index -= 5;
             cursor.RemoveRange(5);
+        }
+
+        public static void PatchGame1Update(ILContext context, CustomAttribute attrib)
+        {
+            ILCursor cursor = new ILCursor(context);
+
+            //Find L.665
+            //else if (this.IsActive)
+            ILLabel returnLabel = null;
+            cursor.GotoNext(MoveType.Before,
+                instr => instr.MatchCall("Microsoft.Xna.Framework.Game", "get_IsActive"));
+
+            cursor.Index -= 9;
+            cursor.RemoveRange(15);
         }
     }
 }
