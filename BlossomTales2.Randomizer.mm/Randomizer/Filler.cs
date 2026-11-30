@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using Microsoft.Xna.Framework;
 
@@ -31,7 +32,7 @@ namespace BlossomTales2.Randomizer.mm
             if (!AssumedFill(progressionPool, assumedInventory, locations, RandomizerSettings.GamePlay.LocationPools))
                 return false;
 
-            if (!AssumedFill(usefulItemsPool, assumedInventory, locations, LocationPool.AllExceptKeyPieces))
+            if (!ForwardFill(usefulItemsPool, locations))
                 return false;
 
             foreach (Location remainingLocation in locations)
@@ -54,6 +55,29 @@ namespace BlossomTales2.Randomizer.mm
                     return false;
                 }
 
+                ItemType item = itemToPlace;
+                if (itemToPlace == ItemType.Jar_Empty)
+                    item = RandomizeBottle();
+
+                assignableLocation.Item = item;
+                locations.Remove(assignableLocation);
+            }
+
+            return true;
+        }
+
+        private bool ForwardFill(List<ItemType> itemPool, List<Location> locations)
+        {
+            ShuffleList(itemPool);
+            foreach (ItemType itemToPlace in itemPool)
+            {
+                if (locations.Count == 0)
+                {
+                    //Pas trouvé location
+                    GameLogger.LogInfo($"Cannot place {itemToPlace}, seed not valid");
+                    return false;
+                }
+                Location assignableLocation = locations[0];
                 ItemType item = itemToPlace;
                 if (itemToPlace == ItemType.Jar_Empty)
                     item = RandomizeBottle();

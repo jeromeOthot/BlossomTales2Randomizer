@@ -175,8 +175,12 @@ namespace BlossomTales2.Randomizer.mm
 
         public void RemoveItem(ItemType itemType, int amount)
         {
-            if (Items.ContainsKey(itemType))
-                Items[itemType] -= amount;
+            if (!Items.ContainsKey(itemType))
+                return;
+
+            Items[itemType] -= amount;
+            if (Items[itemType] <= 0)
+                Items.Remove(itemType);
         }
     }
 }
