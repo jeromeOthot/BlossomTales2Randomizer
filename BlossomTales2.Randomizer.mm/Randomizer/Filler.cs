@@ -18,36 +18,34 @@ namespace BlossomTales2.Randomizer.mm
         public bool TryFillWorld(out World world)
         {
             world = new World();
-            List<Location> locations = world.CollectLocations();
-            ShuffleList(locations);
-
-            PlaceKeyPieces(locations);
-
             Inventory assumedInventory = new Inventory(world);
             List<ItemType> progressionPool = new List<ItemType>(ItemPools.CreateProgressionItemsPool());
             List<ItemType> usefulItemsPool = new List<ItemType>(ItemPools.CreateUsefulItemsPool());
             assumedInventory.AddItem(progressionPool);
             assumedInventory.AddItem(usefulItemsPool);
 
-            if (!AssumedFill(progressionPool, assumedInventory, locations, RandomizerSettings.GamePlay.LocationPools))
+            PlaceKeyPieces(world, assumedInventory);
+
+            if (!AssumedFill(progressionPool, assumedInventory, world, RandomizerSettings.GamePlay.LocationPools))
                 return false;
 
-            if (!ForwardFill(usefulItemsPool, locations))
+            if (!ForwardFill(usefulItemsPool, world))
                 return false;
 
-            foreach (Location remainingLocation in locations)
-                remainingLocation.Item = ItemType.GoldCoin;
-
+            FillRemainingLocationsWithCoins(world);
             return true;
         }
 
-        private bool AssumedFill(List<ItemType> itemPool, Inventory assumedInventory, List<Location> locations, LocationPool locationPoolToFill)
+        private bool AssumedFill(List<ItemType> itemPool, Inventory assumedInventory, World world, LocationPool locationPoolToFill)
         {
             ShuffleList(itemPool);
             foreach (ItemType itemToPlace in itemPool)
             {
                 assumedInventory.RemoveItem(itemToPlace, 1);
-                Location assignableLocation = locations.Find(loc => locationPoolToFill.HasFlag(loc.LocationPool) && loc.CanAccess(assumedInventory));
+                List<Location> locations = world.CollectReachableLocations(assumedInventory, locationPoolToFill);
+                ShuffleList(locations);
+
+                Location assignableLocation = locations.Find(loc => loc.Item == ItemType.None);
                 if (assignableLocation == null)
                 {
                     //Pas trouvé location
@@ -60,14 +58,17 @@ namespace BlossomTales2.Randomizer.mm
                     item = RandomizeBottle();
 
                 assignableLocation.Item = item;
-                locations.Remove(assignableLocation);
             }
 
             return true;
         }
 
-        private bool ForwardFill(List<ItemType> itemPool, List<Location> locations)
+        private bool ForwardFill(List<ItemType> itemPool, World world)
         {
+            List<Location> locations = world.CollectLocations();
+            locations.RemoveAll(l => l.Item != ItemType.None);
+
+            ShuffleList(locations);
             ShuffleList(itemPool);
             foreach (ItemType itemToPlace in itemPool)
             {
@@ -89,8 +90,21 @@ namespace BlossomTales2.Randomizer.mm
             return true;
         }
 
-        private void PlaceKeyPieces(List<Location> locations)
+        private void FillRemainingLocationsWithCoins(World world)
         {
+            List<Location> locations = world.CollectLocations();
+            foreach (Location remainingLocation in locations)
+            {
+                if(remainingLocation.Item == ItemType.None)
+                    remainingLocation.Item = ItemType.GoldCoin;
+            }
+        }
+
+        private void PlaceKeyPieces(World world, Inventory inventory)
+        {
+            List<Location> locations = world.CollectReachableLocations(inventory, LocationPool.KeyPieces);
+            ShuffleList(locations);
+
             //TODO: Handle key pieces correctly
             LocationId key1Location = new LocationId("morkla-octopus.tmx", "Chest", new Vector3(896f, 0f, 624f));
             LocationId key2Location = new LocationId("temple-genieBoss.tmx", "Chest", new Vector3(832f, 0f, 640f));

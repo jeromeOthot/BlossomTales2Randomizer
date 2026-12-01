@@ -7,10 +7,10 @@ namespace BlossomTales2.Randomizer.mm
     {
         private static readonly IReadOnlyDictionary<ItemType, int> s_progressionItems = new Dictionary<ItemType, int>()
         {
-            { ItemType.Sword, 2},
+            { ItemType.Sword, 4},
             { ItemType.Shield, 3},
             { ItemType.Torch, 1},
-            { ItemType.Bow, 1},
+            { ItemType.Bow, 2},
             { ItemType.Bombs, 1},
             { ItemType.GrappleHook, 1},
             { GetInstrument(), 1},
@@ -18,7 +18,7 @@ namespace BlossomTales2.Randomizer.mm
             { ItemType.RexTeleporter, 1},
             { ItemType.Shovel, 1},
             { ItemType.FishingRod, 1},
-            { ItemType.Jar_Empty, 1},
+            { ItemType.Jar_Empty, 8},
             { ItemType.Flippers, 1},
             { ItemType.BlueGem, 1},
             { ItemType.GreenGem, 1},
@@ -30,26 +30,23 @@ namespace BlossomTales2.Randomizer.mm
 
         private static ItemType GetInstrument()
         {
-            bool mount = false;
-            if (RandomizerSettings.GamePlay.Instrument.HasValue == false)
+            bool mount;
+            if (!RandomizerSettings.GamePlay.Instrument.HasValue)
             {
-                mount = (new Random().Next(2)) == 0;
+                mount = new Random().Next(2) == 0;
             }
             else
             {
                 mount = RandomizerSettings.GamePlay.Instrument.Value;
             }
 
-            return (mount == true) ? ItemType.Accordian : ItemType.Guitar;
+            return mount ? ItemType.Accordian : ItemType.Guitar;
         }
 
         private static readonly IReadOnlyDictionary<ItemType, int> s_usefulItems = new Dictionary<ItemType, int>()
         {
-            { ItemType.Sword, 2},
-            { ItemType.Bow, 1},
             { ItemType.BeeMedallion, 1},
             { ItemType.Falcon, 1},
-            { ItemType.Jar_Empty, 7},
             { ItemType.Five_Gems, 8},
             { ItemType.CombatScroll, 4},
             { ItemType.CallHorse, 1},

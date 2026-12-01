@@ -31,6 +31,8 @@ namespace BlossomTales2.Randomizer.mm
         public void ResetPlaythrough()
         {
             CreateProgressionItemList();
+            _spoilerLog.Clear();
+            _spoilerLog.AppendLine("Spoiler log:");
             _spheres.Clear();
             _spheres.AppendLine("Playthough:");
         }

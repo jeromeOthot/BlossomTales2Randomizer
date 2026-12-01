@@ -134,5 +134,17 @@ namespace BlossomTales2.Randomizer.mm
 
             return locations;
         }
+
+        public List<Location> CollectReachableLocations(Inventory inventory, LocationPool locationPool)
+        {
+            List<Location> locations = new List<Location>();
+            foreach (Region region in Regions)
+            {
+                if(region.CanAccess(inventory))
+                    region.CollectReachableLocations(locations, inventory, locationPool);
+            }
+
+            return locations;
+        }
     }
 }
