@@ -155,7 +155,7 @@ namespace MonoMod
                 instr => instr.MatchStfld("BlossomTales2.Globaler", "MainQuestObjective"));
 
             //Replace with
-            //ModCSCanyonEntrance.Mod_CompleteTalkToOwlAgain())
+            //ModCSCanyonEntrance.Mod_CompleteTalkToOwlAgain();
             cursor.RemoveRange(3);
             cursor.Emit(OpCodes.Call, mod_CompleteTalkToOwlAgainMethod);
         }

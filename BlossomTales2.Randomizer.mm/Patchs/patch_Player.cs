@@ -558,10 +558,13 @@ namespace MonoMod
                        instr => instr.MatchLdcI4(35)
                    ))
             {
+                //Remove the if
                 cursor.RemoveRange(4);
+
                 //Move forward to
                 //if (Game1.Globals.MainQuestObjective >= Globaler.MainGameObjective.lab_enterLabyrinth)
                 cursor.Index += 6;
+                //Remove the if
                 cursor.RemoveRange(4);
             }
         }
@@ -579,14 +582,19 @@ namespace MonoMod
                 instr => instr.MatchBrfalse(out branch24x20)
             );
 
+            //Skip over
+            //this.fishingIngredient = EquipableItem.IngredientList.Crab;
             cursor.Index += 3;
+
+            //Remove all these conditions
+            //if (Game1.LevelName == "jungles-22x22.tmx" && Game1.Globals.Rose_State == 1 && (double) Game1.player.Position.Z > 1472.0 && (double) Game1.player.Position.X > 1600.0 && !Game1.player.Inventory_NE.Contains(EquipableItem.ItemList.HeartNecklace))
             cursor.RemoveRange(23);
             cursor.MarkLabel(branch24x20);
 
             ILLabel branch22x22 = cursor.DefineLabel();
 
             //Replace by
-            //ModPlayer.Mod_CanFishNecklace()
+            //if (ModPlayer.Mod_CanFishNecklace())
             MethodDefinition mod_CanFishNecklace = modPatchPlayerType.FindMethod("Mod_CanFishNecklace");
             cursor.Emit(OpCodes.Call, mod_CanFishNecklace);
             cursor.Emit(OpCodes.Brfalse, branch22x22);

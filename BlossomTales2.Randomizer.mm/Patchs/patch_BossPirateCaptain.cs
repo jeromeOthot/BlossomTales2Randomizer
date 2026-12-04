@@ -13,6 +13,7 @@ namespace BlossomTales2
 {
     internal class patch_BossPirateCaptain : BossPirateCaptain
     {
+        //Empty constructor for compilation
         public patch_BossPirateCaptain(Vector3 position) : base(position)
         {
         }
@@ -69,8 +70,9 @@ namespace MonoMod
             MethodDefinition mod_CompleteMorklaObjectiveMethod = modBossPirateCaptainType.FindMethod("Mod_CompleteMorklaObjective");
 
             ILCursor cursor = new ILCursor(context);
-            //Find
+            //Find L.87
             //if (Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.jungles_pirateDefeated)
+            //    Game1.Globals.MainQuestObjective = Globaler.MainGameObjective.jungles_pirateDefeated;
             cursor.GotoNext(MoveType.Before,
                 instr => instr.MatchLdsfld("BlossomTales2.Game1", "Globals"),
                 instr => instr.MatchLdfld("BlossomTales2.Globaler", "MainQuestObjective"),
@@ -78,7 +80,7 @@ namespace MonoMod
                 instr => instr.MatchBge(out ILLabel label)
             );
             //Replace with
-            //ModBossPirateCaptain.Mod_CompleteMorklaObjective()
+            //ModBossPirateCaptain.Mod_CompleteMorklaObjective();
             cursor.RemoveRange(7);
             cursor.Emit(OpCodes.Call, mod_CompleteMorklaObjectiveMethod);
         }

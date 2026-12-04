@@ -38,7 +38,7 @@ namespace MonoMod
             MethodDefinition mod_HasAllKeyPieces = modPauseMenu.FindMethod("Mod_HasAllKeyPieces");
 
             ILCursor cursor = new ILCursor(context);
-            //Find
+            //Find L.886
             // if (Game1.Globals.MainQuestObjective >= Globaler.MainGameObjective.lab_openDoor)
             ILLabel returnLabel = null;
             cursor.GotoNext(MoveType.Before,

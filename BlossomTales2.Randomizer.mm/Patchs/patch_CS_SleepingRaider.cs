@@ -118,15 +118,15 @@ namespace MonoMod
             MethodDefinition mod_HasReceivedBardItem = modCsSleepingRaiderType.FindMethod("Mod_HasReceivedBardItem");
 
             ILCursor cursor = new ILCursor(context);
-            //Find
-            //Game1.Globals.Learned_Songs.Contains(Globaler.Songs.WakeUp)
+            //Find L.38
+            //if (Game1.Globals.Learned_Songs.Contains(Globaler.Songs.WakeUp))
             cursor.GotoNext(MoveType.Before,
                 instr => instr.MatchLdsfld("BlossomTales2.Game1", "Globals"),
                 instr => instr.MatchLdfld("BlossomTales2.Globaler", "Learned_Songs"),
                 instr => instr.MatchLdcI4(1)
             );
             //Replace with
-            //ModCSSleepingRaider.Mod_HasLearnedWakeUpSong()
+            //if (ModCSSleepingRaider.Mod_HasReceivedBardItem())
             cursor.RemoveRange(4);
             cursor.Emit(OpCodes.Call, mod_HasReceivedBardItem);
         }

@@ -77,7 +77,7 @@ namespace MonoMod
             MethodDefinition mod_ShouldTriggerTrollCutscene = modCSBridgeTroll.FindMethod("Mod_ShouldTriggerTrollCutscene");
 
             ILCursor cursor = new ILCursor(context);
-            //Find
+            //Find L.30
             //if (Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.jungles_headToTown)
             ILLabel returnLabel = null;
             cursor.GotoNext(MoveType.Before,
@@ -93,7 +93,7 @@ namespace MonoMod
             cursor.Emit(OpCodes.Call, mod_ShouldTriggerTrollCutscene);
             cursor.Emit(OpCodes.Brtrue, returnLabel);
             //Find
-            //if (Game1.Globals.MainQuestObjective == Globaler.MainGameObjective.jungles_talkToWitch ...)
+            //if (Game1.Globals.MainQuestObjective == Globaler.MainGameObjective.jungles_talkToWitch || Game1.Globals.MainQuestObjective == Globaler.MainGameObjective.jungles_giveGruffJuice)
             cursor.GotoPrev(MoveType.Before,
                 instr => instr.MatchLdsfld("BlossomTales2.Game1", "Globals"),
                 instr => instr.MatchLdfld("BlossomTales2.Globaler", "MainQuestObjective"),

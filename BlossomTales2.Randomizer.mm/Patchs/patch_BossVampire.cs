@@ -13,6 +13,7 @@ namespace BlossomTales2
 {
     public class patch_BossVampire : BossVampire
     {
+        //Empty constructor for compilation
         public patch_BossVampire(Vector3 position) : base(position)
         {
         }
@@ -53,8 +54,9 @@ namespace MonoMod
             MethodDefinition mod_CompleteVampireObjectiveMethod = modBossVampireType.FindMethod("Mod_CompleteVampireObjective");
 
             ILCursor cursor = new ILCursor(context);
-            //Find
+            //Find L.123
             //if (Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.dark_openBossDoor)
+            //    Game1.Globals.MainQuestObjective = Globaler.MainGameObjective.dark_openBossDoor;
             cursor.GotoNext(MoveType.Before,
                 instr => instr.MatchLdsfld("BlossomTales2.Game1", "Globals"),
                 instr => instr.MatchLdfld("BlossomTales2.Globaler", "MainQuestObjective"),
@@ -62,7 +64,7 @@ namespace MonoMod
                 instr => instr.MatchBge(out ILLabel label)
             );
             //Replace with
-            //ModBossVampire.Mod_CompleteVampireObjective()
+            //ModBossVampire.Mod_CompleteVampireObjective();
             cursor.RemoveRange(7);
             cursor.Emit(OpCodes.Call, mod_CompleteVampireObjectiveMethod);
         }

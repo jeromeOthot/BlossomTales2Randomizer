@@ -12,6 +12,7 @@ namespace BlossomTales2
 {
     public class patch_BossOctopus : BossOctopus
     {
+        //Empty constructor for compilation
         public patch_BossOctopus(Vector3 position) : base(position)
         {
         }
@@ -43,7 +44,7 @@ namespace MonoMod
             MethodDefinition mod_GiveHeartMethod = modBossOctopusType.FindMethod("Mod_GiveHeart");
 
             ILCursor cursor = new ILCursor(context);
-            //Find
+            //Find L.120
             //Game1.player.GiveItem(EquipableItem.ItemList.HeartQ_4);
             cursor.GotoNext(MoveType.Before,
                 instr => instr.MatchLdsfld("BlossomTales2.Game1", "player"),
@@ -52,7 +53,7 @@ namespace MonoMod
                 instr => instr.MatchCallvirt("BlossomTales2.Player", "GiveItem")
             );
             //Replace with
-            //ModBossOctopus.Mod_GiveHeart(this)
+            //ModBossOctopus.Mod_GiveHeart(this);
             cursor.RemoveRange(4);
             cursor.Emit(OpCodes.Ldarg_0);
             cursor.Emit(OpCodes.Call, mod_GiveHeartMethod);

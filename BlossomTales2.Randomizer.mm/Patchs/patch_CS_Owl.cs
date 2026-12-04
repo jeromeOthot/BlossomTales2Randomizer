@@ -98,8 +98,8 @@ namespace MonoMod
             MethodDefinition mod_IsTalkToOwlObjectiveNotCompleted = modCsOwlType.FindMethod("Mod_IsTalkToOwlObjectiveNotCompleted");
 
             ILCursor cursor = new ILCursor(context);
-            //Find
-            //Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.dark_enterDungeon
+            //Find L.127
+            //if (Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.dark_enterDungeon)
             ILLabel returnLabel = null;
             cursor.GotoNext(MoveType.Before,
                 instr => instr.MatchLdsfld("BlossomTales2.Game1", "Globals"),
@@ -108,7 +108,7 @@ namespace MonoMod
                 instr => instr.MatchBlt(out returnLabel)
             );
             //Replace with
-            //ModCSOwl.Mod_IsTalkToOwlObjectiveNotComplete()
+            //if (ModCSOwl.Mod_IsTalkToOwlObjectiveNotComplete())
             cursor.RemoveRange(4);
             cursor.Emit(OpCodes.Call, mod_IsTalkToOwlObjectiveNotCompleted);
             cursor.Emit(OpCodes.Brtrue, returnLabel);

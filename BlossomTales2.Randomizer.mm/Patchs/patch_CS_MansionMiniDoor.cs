@@ -1,7 +1,4 @@
-﻿// Licensed to the .NET Foundation under one or more agreements.
-// The .NET Foundation licenses this file to you under the MIT license.
-
-using System;
+﻿using System;
 using BlossomTales2.Extensions;
 using BlossomTales2.Randomizer.mm;
 using Microsoft.Xna.Framework;
@@ -74,7 +71,7 @@ namespace MonoMod
             MethodDefinition mod_CompleteOpenMiniDoorMethod = modCSMansionMiniDoorType.FindMethod("Mod_CompleteOpenMiniDoor");
 
             ILCursor cursor = new ILCursor(context);
-            //Find
+            //Find L.66
             //Game1.Globals.MainQuestObjective = Globaler.MainGameObjective.dark_headToVlad;
             cursor.GotoNext(MoveType.Before,
                 instr => instr.MatchLdsfld("BlossomTales2.Game1", "Globals"),
@@ -82,7 +79,7 @@ namespace MonoMod
                 instr => instr.MatchStfld("BlossomTales2.Globaler", "MainQuestObjective")
             );
             //Replace with
-            //ModCSMansionMiniDoor.Mod_CompleteOpenMiniDoor()
+            //ModCSMansionMiniDoor.Mod_CompleteOpenMiniDoor();
             cursor.RemoveRange(3);
             cursor.Emit(OpCodes.Call, mod_CompleteOpenMiniDoorMethod);
         }

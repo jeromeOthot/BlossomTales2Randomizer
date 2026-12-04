@@ -12,6 +12,7 @@ namespace BlossomTales2
 {
     class patch_Chest_Small : Chest_Small
     {
+        //Empty constructor for compilation
         public patch_Chest_Small(Vector3 position) : base(position)
         {
         }
@@ -84,6 +85,7 @@ namespace BlossomTales2
 
         private static void HandleSpecialChests(Chest_Small chest)
         {
+            //Logic adapted from Chest_Small.Update()
             if (chest.IDNumber == 0)
             {
                 if (Game1.LevelName == "blossom-house4.tmx" && chest.Position == new Vector3(408f, 0f, 340f))
@@ -156,8 +158,8 @@ namespace MonoMod
             MethodDefinition modGiveItemMethod = modChestSmallType.FindMethod("Mod_GiveItem");
 
             ILCursor cursor = new ILCursor(context);
-            //Find
-            //if (this.Frame > 2 ...)
+            //Find L.211
+            //if (this.Frame > 2 && this.opendoors)
             cursor.GotoNext(MoveType.Before,
                 instr => instr.MatchLdarg(0),
                 instr => instr.MatchLdfld("BlossomTales2.LevelObject", "Frame"),
@@ -165,7 +167,7 @@ namespace MonoMod
                 instr => instr.MatchBle(out ILLabel label)
             );
             int endIndex = cursor.Index;
-            //Find
+            //Find L.119
             //if (this.IDNumber == 0)
             cursor.GotoPrev(MoveType.Before,
                 instr => instr.MatchLdarg(0),
@@ -173,7 +175,8 @@ namespace MonoMod
                 instr => instr.MatchBrtrue(out ILLabel label)
             );
             int startIndex = cursor.Index;
-            //Replace
+            //Remove all from L.119 to L.210
+            //and replace with
             //ModChestSmall.Mod_GiveItem(this)
             cursor.RemoveRange(endIndex - startIndex);
             cursor.Emit(OpCodes.Ldarg_0);

@@ -13,6 +13,7 @@ namespace BlossomTales2
 {
     internal class patch_BossVulture : BossVulture
     {
+        //Empty constructor for compilation
         public patch_BossVulture(Vector3 position) : base(position)
         {
         }
@@ -54,8 +55,9 @@ namespace MonoMod
             MethodDefinition mod_CompleteVultureObjectiveMethod = modBossVultureType.FindMethod("Mod_CompleteVultureObjective");
 
             ILCursor cursor = new ILCursor(context);
-            //Find
+            //Find L.127
             //if (Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.canyons_headToGolem)
+            //    Game1.Globals.MainQuestObjective = Globaler.MainGameObjective.canyons_headToGolem;
             cursor.GotoNext(MoveType.Before,
                 instr => instr.MatchLdsfld("BlossomTales2.Game1", "Globals"),
                 instr => instr.MatchLdfld("BlossomTales2.Globaler", "MainQuestObjective"),
@@ -63,7 +65,7 @@ namespace MonoMod
                 instr => instr.MatchBge(out ILLabel label)
             );
             //Replace with
-            //ModBossVulture.Mod_CompleteVultureObjective()
+            //ModBossVulture.Mod_CompleteVultureObjective();
             cursor.RemoveRange(7);
             cursor.Emit(OpCodes.Call, mod_CompleteVultureObjectiveMethod);
         }
