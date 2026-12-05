@@ -1,19 +1,11 @@
 ﻿using BlossomTales2.Extensions;
 using BlossomTales2.Randomizer.mm;
 using Microsoft.Xna.Framework;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 
 namespace BlossomTales2
 {
     internal class patch_CS_Fisherman : CS_Fisherman
     {
-        public extern void orig_Init();
-        public extern void orig_callForHelp();
-        public extern void orig_getFishingRod();
-
         public override void Init()
         {
             if (Mod_ShouldDisplayFisherman())
@@ -36,8 +28,7 @@ namespace BlossomTales2
 
         public void callForHelp()
         {
-            if (!RandomizerSettings.GamePlay.SkipCutscenes)
-                orig_callForHelp();
+            //Skip dialog and do nothing.
         }
 
         public void getFishingRod()

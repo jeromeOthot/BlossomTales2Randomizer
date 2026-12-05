@@ -6,14 +6,13 @@ namespace BlossomTales2
 {
     public class patch_CS_HorseMud : CS_HorseMud
     {
+        //Private fields to make the code compile
         private Enemy horse;
         private Puppet horseP;
         private Puppet bard;
         private bool showSheet;
         private bool shownotes;
         private bool hasSong;
-
-        public extern void orig_startLesson();
 
         public override void Init()
         {
@@ -71,21 +70,14 @@ namespace BlossomTales2
                     ((PlayerHorse)levelObject).forceRun = 1;
                 }
             }
-            tweener.Timer(1f).OnComplete(delegate
-            {
-                if (RandomizerSettings.GamePlay.SkipCutscenes)
-                    preLesson();
-                else
-                    Game1.Dialoger.AddLine("Bard: You did it! The horse is free, and yours now-", kidsInterupt);
-            });
+
+            Mod_SkipHorseIsSavedDialog();
         }
 
         public void startLesson()
         {
-            if(RandomizerSettings.GamePlay.SkipCutscenes)
-                learntLesson();
-            else
-                orig_startLesson();
+            //Skip song lesson.
+            learntLesson();
         }
 
         public void learntLesson()
@@ -94,54 +86,7 @@ namespace BlossomTales2
             showSheet = false;
             Game1.player.StopUpdating = false;
             Game1.player.RemovePlayerControls = true;
-
-            if (RandomizerSettings.GamePlay.SkipCutscenes)
-            {
-                tweener.Timer(2f).OnComplete(finishBardDialog);
-            }
-            else
-            {
-                Game1.player.MusicSuccessful = 4;
-                Game1.player.SongTimer = 7000;
-                Game1.player.SongStartWait = 500;
-                tweener.Timer(0.5f).OnComplete(delegate
-                {
-                    bard.play("playHarpForever");
-                    shownotes = true;
-                });
-                tweener.Timer(6f).OnComplete(delegate
-                {
-                    bard.play("holdHarp");
-                    shownotes = false;
-                    bool flag = false;
-                    foreach (LevelObject levelObject in Game1.CurrentLevel.LevelObjects)
-                    {
-                        if (levelObject is PlayerHorse)
-                        {
-                            flag = true;
-                            if (!Game1.CamRect.Contains((int)levelObject.Position.X, (int)levelObject.Position.Z))
-                            {
-                                levelObject.Position.Z = Game1.player.Position.Z - 32f;
-                                if (levelObject.Position.X > Game1.Camera.Center.X)
-                                {
-                                    levelObject.Position.X = Game1.Camera.Center.X + 700f;
-                                }
-                                else
-                                {
-                                    levelObject.Position.X = Game1.Camera.Center.X - 700f;
-                                }
-                            }
-                            ((PlayerHorse)levelObject).MoveToPlayer();
-                            break;
-                        }
-                    }
-                    if (!flag)
-                    {
-                        Game1.CurrentLevel.LevelObjects.Add(new PlayerHorse(new Vector3(Game1.Camera.Center.X - 700f, 0f, Game1.player.Position.Z - 32f)));
-                    }
-                });
-                tweener.Timer(7f).OnComplete(finishBardDialog);
-            }
+            Mod_SkipPlayingTheSong();
         }
 
         private bool Mod_HasItem()
@@ -154,6 +99,16 @@ namespace BlossomTales2
             string location = bard.name + "_song";
             RandomizerSingleton.Instance.GiveItemAtLocation(location, Vector3.Zero);
             Game1Extensions.AddLevelPermaObject(location, Vector3.Zero);
+        }
+
+        private void Mod_SkipHorseIsSavedDialog()
+        {
+            tweener.Timer(1f).OnComplete(preLesson);
+        }
+
+        private void Mod_SkipPlayingTheSong()
+        {
+            tweener.Timer(2f).OnComplete(finishBardDialog);
         }
     }
 }

@@ -1,6 +1,5 @@
 ﻿using System;
 using BlossomTales2.Extensions;
-using BlossomTales2.Randomizer.mm;
 using Mono.Cecil;
 using Mono.Cecil.Cil;
 using MonoMod;
@@ -12,19 +11,18 @@ namespace BlossomTales2
 {
     public class patch_CS_BridgeTroll : CS_BridgeTroll
     {
-        public extern void orig_armPump();
-        public extern void orig_goPlayer();
-
         [MonoModIgnore]
         [PatchCSBridgeTrollInit]
         public extern void Init();
 
+        public extern void orig_armPump();
         public void armPump()
         {
             orig_armPump();
             Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.jungles_talkToGruff);
         }
 
+        public extern void orig_goPlayer();
         public void goPlayer()
         {
             orig_goPlayer();
@@ -34,8 +32,7 @@ namespace BlossomTales2
             Globaler.MainGameObjective mainGameObjective = Game1.Globals.MainQuestObjective;
             tweener.Timer(0.1f).OnComplete(delegate
             {
-                if (RandomizerSettings.GamePlay.OpenWorldState)
-                    Game1.Globals.MainQuestObjective = mainGameObjective;
+                Game1.Globals.MainQuestObjective = mainGameObjective;
             });
         }
     }
@@ -44,19 +41,12 @@ namespace BlossomTales2
     {
         public static bool Mod_ShouldDisplayTroll()
         {
-            if(RandomizerSettings.GamePlay.OpenWorldState)
-            {
-                return (RandomizerSettings.GamePlay.SkipCutscenes || Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.jungles_talkToGruff))
-                       && !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.jungles_giveGruffJuice);
-            }
-
-            return Game1.Globals.MainQuestObjective == Globaler.MainGameObjective.jungles_talkToWitch || Game1.Globals.MainQuestObjective == Globaler.MainGameObjective.jungles_giveGruffJuice;
+            return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.jungles_giveGruffJuice);
         }
 
         public static bool Mod_ShouldTriggerTrollCutscene()
         {
-            return !RandomizerSettings.GamePlay.OpenWorldState &&
-                   Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.jungles_headToTown;
+            return false;
         }
     }
 }

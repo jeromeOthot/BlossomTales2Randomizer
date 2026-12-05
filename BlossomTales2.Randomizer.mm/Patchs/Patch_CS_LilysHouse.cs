@@ -5,20 +5,18 @@ namespace BlossomTales2
 {
     class patch_CS_LilysHouse : CS_LilysHouse
     {
+        //Private fields for compilation
         private Puppet lily;
 
         public extern void orig_Init();
-        public extern void orig_endCutScene();
-
-          public void Init()
-          {
-              Game1.player.SwordLevel = 0;
-              Game1.player.ShieldLevel = 0;
-              if(RandomizerSettings.GamePlay.SkipCutscenes)
-                  Mod_Init();
-              else
-                  orig_Init();
-          }
+        public void Init()
+        {
+            Game1.player.StopUpdating = true;
+            Game1.player.StopDrawing = true;
+            Game1.Gui.HideHud = true;
+            Game1.Gui.HudOpacity = 0f;
+            Mod_Init();
+        }
 
         public void equipShield()
         {
@@ -41,54 +39,34 @@ namespace BlossomTales2
             tweener.Timer(2.3f).OnComplete(delegate
             {
                 lily.play("idleDown");
-                if (RandomizerSettings.GamePlay.SkipCutscenes)
-                    tweener.Timer(0.2f).OnComplete(endCutScene);
-                else
-                    Game1.Dialoger.AddLine("Lily: Thanks, Grandma. Love you!", endCutScene);
+                Mod_SkipToEndCutscene();
             });
         }
 
-        public void  endCutScene()
+        public extern void orig_endCutScene();
+        public void endCutScene()
         {
-            if(!RandomizerSettings.GamePlay.SkipCutscenes)
-            {
-                orig_endCutScene();
-                if (RandomizerSettings.GamePlay.OpenWorldState)
-                {
-                    Game1.Globals.MainQuestObjective = Globaler.MainGameObjective.lab_openDoor;
-                    Game1.Globals.blossomInvasionState = 2;
-                    Game1.Globals.Engineer_State = 1;
-                }
-                return;
-            }
+            //Set open world state
+            Game1.Globals.MainQuestObjective = Globaler.MainGameObjective.lab_openDoor;
+            Game1.Globals.blossomInvasionState = 2;
+            Game1.Globals.Engineer_State = 1;
 
-            //On change de quete pour skipper le tutoriel festival
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-            {
-                Game1.Globals.MainQuestObjective = Globaler.MainGameObjective.lab_openDoor;
-                Game1.Globals.blossomInvasionState = 2;
-                Game1.Globals.Engineer_State = 1;
-            }
-            else
-            {
-                Game1.Globals.MainQuestObjective = Globaler.MainGameObjective.intro_enterFestival;
-            }
-
+            //Remaining original code of the method after removing the intro.
             giveControlToPlayer(lily, false, 3);
             Game1.LOPuppets.Clear();
             Game1.Gui.HideHud = false;
             Running = false;
 
-            //Mettre cette ligne si on veut commencer une game avec tout pour debbuger
-            //patch_Game1.UnlockAllForDebug();
+            //Uncomment to unlock everything
+            patch_Game1.UnlockAllForDebug();
         }
 
         private void Mod_Init()
         {
-            Game1.player.StopUpdating = true;
-            Game1.player.StopDrawing = true;
-            Game1.Gui.HideHud = true;
-            Game1.Gui.HudOpacity = 0f;
+            //Removing much of the intro cutscene code.
+            //Only spawn Lily in the middle of the room, and trigger the item gifts.
+            Game1.player.SwordLevel = 0;
+            Game1.player.ShieldLevel = 0;
             lily = new Puppet("lily", new Vector3(480, 0, 328));
             lily.play("idleDown");
             puppetList.Add(lily);
@@ -104,6 +82,10 @@ namespace BlossomTales2
         {
             RandomizerSingleton.Instance.GiveItemAtLocation(locationName, Vector3.Zero);
         }
+
+        private void Mod_SkipToEndCutscene()
+        {
+            tweener.Timer(0.2f).OnComplete(endCutScene);
+        }
     }
 }
-

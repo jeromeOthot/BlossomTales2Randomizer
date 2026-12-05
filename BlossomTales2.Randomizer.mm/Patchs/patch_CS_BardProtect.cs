@@ -6,11 +6,10 @@ namespace BlossomTales2
 {
     public class patch_CS_BardProtect : CS_BardProtect
     {
+        //Private fields for compilation
         private Puppet bard;
         private bool showSheet;
         private bool shownotes;
-
-        public extern void orig_startLesson();
 
         public override void Init()
         {
@@ -40,10 +39,8 @@ namespace BlossomTales2
 
         public void startLesson()
         {
-            if(RandomizerSettings.GamePlay.SkipCutscenes)
-                learntLesson();
-            else
-                orig_startLesson();
+            //Skip the whole song lesson.
+            learntLesson();
         }
 
         public void learntLesson()
@@ -54,50 +51,19 @@ namespace BlossomTales2
             Game1.player.StopUpdating = false;
             Game1.player.RemovePlayerControls = true;
             FORBARD = true;
-
-            if (RandomizerSettings.GamePlay.SkipCutscenes)
+            //Removed the song playing code.
+            tweener.Timer(2f).OnComplete(delegate
             {
-                //Duplicated delegate
-                tweener.Timer(2f).OnComplete(delegate
+                bard.play("putHarpAway");
+                shownotes = false;
+                BalloonStand balloonStand = new BalloonStand(bard.getPosition() + new Vector3(0f, 0f, 0f))
                 {
-                    bard.play("putHarpAway");
-                    shownotes = false;
-                    BalloonStand balloonStand = new BalloonStand(bard.getPosition() + new Vector3(0f, 0f, 0f))
-                    {
-                        SaveToMap = false,
-                        hideStand = true
-                    };
-                    Game1.CurrentLevel.LevelObjects.Add(balloonStand);
-                    balloonStand.CallBalloonForBard();
-                });
-            }
-            else
-            {
-                Game1.player.MusicSuccessful = 2;
-                Game1.player.SongTimer = 12500;
-                Game1.player.SongStartWait = 500;
-                tweener.Timer(0.5f).OnComplete(delegate
-                {
-                    bard.play("playHarpForever");
-                    shownotes = true;
-                });
-                tweener.Timer(11.5f).OnComplete(delegate
-                {
-                    bard.play("holdHarp");
-                });
-                tweener.Timer(12f).OnComplete(delegate
-                {
-                    bard.play("putHarpAway");
-                    shownotes = false;
-                    BalloonStand balloonStand = new BalloonStand(bard.getPosition() + new Vector3(0f, 0f, 0f))
-                    {
-                        SaveToMap = false,
-                        hideStand = true
-                    };
-                    Game1.CurrentLevel.LevelObjects.Add(balloonStand);
-                    balloonStand.CallBalloonForBard();
-                });
-            }
+                    SaveToMap = false,
+                    hideStand = true
+                };
+                Game1.CurrentLevel.LevelObjects.Add(balloonStand);
+                balloonStand.CallBalloonForBard();
+            });
         }
 
         private bool Mod_HasItem()

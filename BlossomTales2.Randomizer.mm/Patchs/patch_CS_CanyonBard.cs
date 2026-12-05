@@ -8,18 +8,11 @@ namespace BlossomTales2
 {
     public class patch_CS_CanyonBard : CS_CanyonBard
     {
+        //Private fields for compilation
         private Puppet cage;
         private Puppet bard;
         private bool showSheet;
         private bool shownotes;
-
-        public extern void orig_talkBard();
-        public extern void orig_talkMayor();
-        public extern void orig_bardTalk1();
-        public extern void orig_lessonPre();
-        public extern void orig_bardTalkAgain();
-        public extern void orig_goPlayer();
-        public extern void orig_Update(GameTime gameTime);
 
         public override void Init()
         {
@@ -49,51 +42,27 @@ namespace BlossomTales2
 
         public void talkBard()
         {
-            if(RandomizerSettings.GamePlay.SkipCutscenes)
-                raiseWalls();
-            else
-                orig_talkBard();
+            //Skip dialogs
+            raiseWalls();
         }
 
         public void talkMayor()
         {
-            if(RandomizerSettings.GamePlay.SkipCutscenes)
-                startFight();
-            else
-                orig_talkMayor();
+            //Skip dialogs
+            startFight();
         }
 
         public void bardTalk1()
         {
-            if (RandomizerSettings.GamePlay.SkipCutscenes)
-            {
-                bard.play("idle");
-                giveGuitar();
-            }
-            else
-            {
-                orig_bardTalk1();
-            }
-        }
-
-        public void giveAccordion()
-        {
-            tweener.Timer(2f).OnComplete(lessonPre);
-            Mod_GiveItem();
-        }
-
-        public void giveGuitar()
-        {
-            tweener.Timer(2f).OnComplete(lessonPre);
+            bard.play("idle");
+            //Skip dialog
             Mod_GiveItem();
         }
 
         public void lessonPre()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                startTheSong();
-            else
-                orig_lessonPre();
+            //Skip dialog
+            startTheSong();
         }
 
         public void startTheSong()
@@ -104,27 +73,8 @@ namespace BlossomTales2
             Game1.player.StopUpdating = false;
             Game1.player.RemovePlayerControls = true;
 
-            if (RandomizerSettings.GamePlay.SkipCutscenes)
-            {
-                focusMusicDoor2();
-            }
-            else
-            {
-                Game1.player.MusicSuccessful = 1;
-                Game1.player.SongTimer = 10000;
-                Game1.player.SongStartWait = 500;
-                tweener.Timer(0.5f).OnComplete(delegate
-                {
-                    bard.play("playHarpForever");
-                    shownotes = true;
-                });
-                tweener.Timer(9f).OnComplete(delegate
-                {
-                    bard.play("holdHarp");
-                    shownotes = false;
-                });
-                tweener.Timer(10f).OnComplete(focusMusicDoor2);
-            }
+            //Skip song cutscene
+            focusMusicDoor2();
         }
 
         public void focusMusicDoor2()
@@ -138,24 +88,20 @@ namespace BlossomTales2
 
         public void bardTalkAgain()
         {
-            if(RandomizerSettings.GamePlay.SkipCutscenes)
-                goPlayer();
-            else
-                orig_bardTalkAgain();
+            //Skip dialogs
+            goPlayer();
         }
 
+        public extern void orig_goPlayer();
         public void goPlayer()
         {
             Globaler.MainGameObjective mainGameObjective = Game1.Globals.MainQuestObjective;
             orig_goPlayer();
-
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-            {
-                Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.canyons_headToBard);
-                Game1.Globals.MainQuestObjective = mainGameObjective;
-            }
+            Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.canyons_headToBard);
+            Game1.Globals.MainQuestObjective = mainGameObjective;
         }
 
+        public extern void orig_Update(GameTime gameTime);
         public override void Update(GameTime gameTime)
         {
             if(Mod_HasNotSavedBard())
@@ -172,6 +118,7 @@ namespace BlossomTales2
 
         private void Mod_GiveItem()
         {
+            tweener.Timer(2f).OnComplete(lessonPre);
             RandomizerSingleton.Instance.GiveItemAtLocation(bard.name, bard.getPosition());
         }
 
