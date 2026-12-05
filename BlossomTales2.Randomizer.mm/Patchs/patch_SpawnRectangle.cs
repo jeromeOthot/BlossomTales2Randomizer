@@ -1,30 +1,30 @@
-﻿// Licensed to the .NET Foundation under one or more agreements.
-// The .NET Foundation licenses this file to you under the MIT license.
-
-using System.Collections.Generic;
-using System.Reflection;
+﻿using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 
 namespace BlossomTales2
 {
     public class patch_SpawnRectangle : SpawnRectangle
     {
+        //Empty constructor to make the code compile.
         public patch_SpawnRectangle(Vector3 position) : base(position)
         {
         }
 
+        //Private field to make the code compile.
         private int choiceStep;
 
-        private void Mod_CloseDoors()
+        //This method exists only to make the code compile.
+        private extern void orig_CloseDoors();
+        private void CloseDoors()
         {
-            MethodInfo info = typeof(SpawnRectangle).GetMethod("CloseDoors", BindingFlags.NonPublic | BindingFlags.Instance);
-            info.Invoke(this, null);
+            orig_CloseDoors();
         }
 
-        private void Mod_SwitchWalls()
+        //This method exists only to make the code compile.
+        private extern void orig_SwitchWalls();
+        private void SwitchWalls()
         {
-            MethodInfo info = typeof(SpawnRectangle).GetMethod("SwitchWalls", BindingFlags.NonPublic | BindingFlags.Instance);
-            info.Invoke(this, null);
+            orig_SwitchWalls();
         }
 
         private void Step(int trigNum, int step)
@@ -39,12 +39,12 @@ namespace BlossomTales2
                 case 1:
                     if (Velocity.Y == 0f)
                     {
-                        Mod_CloseDoors();
+                        CloseDoors();
                     }
 
                     if (SwitchRaisingWalls)
                     {
-                        Mod_SwitchWalls();
+                        SwitchWalls();
                     }
 
                     Game1.player.RemovePlayerControls = true;
