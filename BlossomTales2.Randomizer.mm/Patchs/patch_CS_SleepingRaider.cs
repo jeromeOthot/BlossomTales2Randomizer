@@ -13,12 +13,10 @@ namespace BlossomTales2
 {
     public class patch_CS_SleepingRaider : CS_SleepingRaider
     {
+        //Private fields so that the code compile
         private Puppet bard;
         private bool showSheet;
         private bool shownotes;
-
-        public extern void orig_startLesson();
-        public extern void orig_bardTalkAgain();
 
         [MonoModIgnore]
         [PatchCSSleepingRaiderInit]
@@ -26,10 +24,8 @@ namespace BlossomTales2
 
         public void startLesson()
         {
-            if(RandomizerSettings.GamePlay.SkipCutscenes)
-                startTheSong();
-            else
-                orig_startLesson();
+            //Skip lesson
+            startTheSong();
         }
 
         public void startTheSong()
@@ -38,34 +34,13 @@ namespace BlossomTales2
             showSheet = false;
             Game1.player.StopUpdating = false;
             Game1.player.RemovePlayerControls = false;
-
-            if (RandomizerSettings.GamePlay.SkipCutscenes)
-            {
-                tweener.Timer(2f).OnComplete(turnPlayer);
-            }
-            else
-            {
-                Game1.player.MusicSuccessful = 3;
-                Game1.player.SongTimer = 10000;
-                Game1.player.SongStartWait = 500;
-                tweener.Timer(0.5f).OnComplete(delegate
-                {
-                    shownotes = true;
-                });
-                tweener.Timer(9f).OnComplete(delegate
-                {
-                    shownotes = false;
-                });
-                tweener.Timer(10f).OnComplete(turnPlayer);
-            }
+            Mod_SkipPerformance();
         }
 
         public void bardTalkAgain()
         {
-            if (RandomizerSettings.GamePlay.SkipCutscenes)
-                jumpOff();
-            else
-                orig_bardTalkAgain();
+            //Skip dialog
+            jumpOff();
         }
 
         public void goPlayer()
@@ -74,7 +49,7 @@ namespace BlossomTales2
             Game1.player.RemovePlayerControls = false;
             Game1.player.LockDirection = false;
             Game1.player.LockPosition = false;
-            Mod_CompleteLearnSongObjective();
+            //Remove objective change.
             Game1.Gui.AddGuiTicker(EquipableItem.IngredientList.MapUpdated, 1);
             Game1.Gui.HideHud = false;
             Game1.SwitchBGMusic();
@@ -89,10 +64,9 @@ namespace BlossomTales2
             Game1Extensions.AddLevelPermaObject(location, Vector3.Zero);
         }
 
-        private void Mod_CompleteLearnSongObjective()
+        private void Mod_SkipPerformance()
         {
-            if(!RandomizerSettings.GamePlay.OpenWorldState)
-                Game1.Globals.MainQuestObjective = Globaler.MainGameObjective.dark_talkToOwl;
+            tweener.Timer(2f).OnComplete(turnPlayer);
         }
     }
 
