@@ -77,6 +77,12 @@ namespace BlossomTales2.Randomizer.mm
 
         public void GiveItem(ItemData itemData)
         {
+            if (itemData.IsCombatScroll(itemData))
+            {
+                Game1.player.LearnCombatSwordSkill(itemData);
+                return;
+            }
+
             if (itemData.TryConvertToEquipableItem(out EquipableItem.ItemList item))
             {
                 Game1.player.GiveItemReflection(item);

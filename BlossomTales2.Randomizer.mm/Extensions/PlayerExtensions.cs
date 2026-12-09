@@ -1,4 +1,6 @@
-﻿using System.Reflection;
+﻿using System.Collections.Generic;
+using System.Drawing.Drawing2D;
+using System.Reflection;
 using Microsoft.Xna.Framework;
 
 namespace BlossomTales2.Randomizer.mm
@@ -58,6 +60,30 @@ namespace BlossomTales2.Randomizer.mm
             Game1.playSoundCue("blank098");
             Game1.Particles.Add(new P_GetItem(Game1.player.Position + new Vector3(0.0f, 100f, 0.0f), itemIndex + startIndexSong));
             Game1.Particles.Add(new GetItemLight(Game1.player.Position));
+        }
+
+        public static void LearnCombatSwordSkill(this Player player, ItemData itemData)
+        {
+            switch (itemData.ToString())
+            {
+                case "WhirldWind":
+                    Game1.player.Inventory_NE.Add((EquipableItem.ItemList)patch_EquipableItem.ItemList.WhirldWind);
+                    Game1.player.CombatMove_Spin = true;
+                    break;
+                case "JumpSlash":
+                    Game1.player.Inventory_NE.Add((EquipableItem.ItemList)patch_EquipableItem.ItemList.JumpSlash);
+                    Game1.player.CombatMove_Pound = true;
+                    break;
+                case "SwordDash":
+                    Game1.player.Inventory_NE.Add((EquipableItem.ItemList)patch_EquipableItem.ItemList.SwordDash);
+                    Game1.player.CombatMove_Roll = true;
+                    break;
+                case "OrbBlast":
+                    Game1.player.Inventory_NE.Add((EquipableItem.ItemList)patch_EquipableItem.ItemList.OrbBlast);
+                    Game1.player.CombatMove_Blast = true;
+                    break;
+            }
+
         }
     }
 }

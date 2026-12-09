@@ -18,6 +18,7 @@ namespace BlossomTales2.Randomizer.mm
         LongFetchQuests = 1 << 6,
         AnimalStatues = 1 << 7,
         MailDelivery = 1 << 8,
+        CombatSwordSkills = 1 << 9,
         AllExceptKeyPieces = ~KeyPieces,
     }
 }

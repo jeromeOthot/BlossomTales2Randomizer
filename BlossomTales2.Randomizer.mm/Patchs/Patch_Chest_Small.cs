@@ -21,7 +21,6 @@ namespace BlossomTales2
         public extern void Update(GameTime gameTime);
 
         public extern void orig_OpenDoorGates();
-
         private void OpenDoorGates()
         {
             bool flag = false;
