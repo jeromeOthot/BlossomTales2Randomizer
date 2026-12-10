@@ -68,13 +68,10 @@ namespace BlossomTales2
         public void startTheSong()
         {
             Mod_GiveSong();
-
             showSheet = false;
             Game1.player.StopUpdating = false;
             Game1.player.RemovePlayerControls = true;
-
-            //Skip song cutscene
-            focusMusicDoor2();
+            Mod_SkipPerformance();
         }
 
         public void focusMusicDoor2()
@@ -125,6 +122,11 @@ namespace BlossomTales2
         private void Mod_GiveSong()
         {
             RandomizerSingleton.Instance.GiveItemAtLocation(bard.name + "_song", bard.getPosition());
+        }
+
+        private void Mod_SkipPerformance()
+        {
+            focusMusicDoor2();
         }
     }
 }

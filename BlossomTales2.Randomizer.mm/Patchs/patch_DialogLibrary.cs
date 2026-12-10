@@ -135,10 +135,7 @@ namespace BlossomTales2
             }
             else if (Mod_ShouldPlayLowerMorklaDialog())
             {
-                if(RandomizerSettings.GamePlay.SkipCutscenes)
-                    LineTrigger("lowerMorkla", 0);
-                else
-                    Game1.Dialoger.AddLine("<P>Morkla: You need a key to enter the labyrinth. I ate it long ago.", "lowerMorkla");
+                Mod_LowerMorkla();
             }
             else
             {
@@ -643,6 +640,11 @@ namespace BlossomTales2
                 return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.jungles_morklaComplete);
             else
                 return Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.jungles_morklaComplete;
+        }
+
+        private static void Mod_LowerMorkla()
+        {
+            LineTrigger("lowerMorkla", 0);
         }
 
         private static bool Mod_HasReceivedBlacksmithItem()

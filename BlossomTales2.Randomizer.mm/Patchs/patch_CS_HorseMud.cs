@@ -86,7 +86,7 @@ namespace BlossomTales2
             showSheet = false;
             Game1.player.StopUpdating = false;
             Game1.player.RemovePlayerControls = true;
-            Mod_SkipPlayingTheSong();
+            Mod_SkipPerformance();
         }
 
         private bool Mod_HasItem()
@@ -106,7 +106,7 @@ namespace BlossomTales2
             tweener.Timer(1f).OnComplete(preLesson);
         }
 
-        private void Mod_SkipPlayingTheSong()
+        private void Mod_SkipPerformance()
         {
             tweener.Timer(2f).OnComplete(finishBardDialog);
         }
