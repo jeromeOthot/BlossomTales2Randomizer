@@ -5,31 +5,23 @@ namespace BlossomTales2
 {
     internal class patch_CS_CanyonTown : CS_CanyonTown
     {
+        //Private fields to make the code compile.
         private Puppet beggar;
 
         public extern void orig_Init();
-        public extern void orig_giveHeart();
-
         public override void Init()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
+            if (Game1.Globals.beggarState < 5)
             {
-                if (Game1.Globals.beggarState < 5)
-                {
-                    beggar = new Puppet("beggar", new Vector3(980f, 0f, 1616f));
-                    beggar.play("sit");
-                    beggar.collide = true;
-                    beggar.isNPC = true;
-                    beggar.DialogNum = 163;
-                    puppets.Add(beggar);
-                    puppetList.Add(beggar);
-                }
-                return;
+                beggar = new Puppet("beggar", new Vector3(980f, 0f, 1616f));
+                beggar.play("sit");
+                beggar.collide = true;
+                beggar.isNPC = true;
+                beggar.DialogNum = 163;
+                puppets.Add(beggar);
+                puppetList.Add(beggar);
             }
-            else
-            {
-                orig_Init();
-            }
+            //Remove the mayor cutscene initialization
         }
 
         public void giveHeart()

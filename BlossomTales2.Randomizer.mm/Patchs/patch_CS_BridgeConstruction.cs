@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using BlossomTales2.Extensions;
-using BlossomTales2.Randomizer.mm;
 using Microsoft.Xna.Framework;
 using MonoMod;
 
@@ -8,24 +7,13 @@ namespace BlossomTales2
 {
     public class patch_CS_BridgeConstruction : CS_BridgeConstruction
     {
+        //Private field to make the code compile
         private Rectangle killRect;
-
-        public extern void orig_ctor();
-        public extern void orig_youDidIt();
 
         [MonoModConstructor]
         public void ctor()
         {
-            //Base
-            CutSceneName = "";
-            tweener = new Tweener();
-            Running = true;
-            puppets = new List<Puppet>();
-            CameraPosition = Vector2.Zero;
-            mapHeight = Game1.CurrentLevel.Height * 64;
-            mapCenter = new Vector2(Game1.CurrentLevel.Width * 64 / 2, Game1.CurrentLevel.Height * 64 / 2);
-            puppetList = new List<Puppet>();
-            killRect = new Rectangle(964, 1140, 760, 356);
+            Mod_BaseCtor();
 
             if (Mod_IsObjectiveNotHeadToConstruction())
 		    {
@@ -118,63 +106,56 @@ namespace BlossomTales2
 		    }
         }
 
+        public extern void orig_youDidIt();
         public void youDidIt()
         {
             Globaler.MainGameObjective mainGameObjective = Game1.Globals.MainQuestObjective;
             orig_youDidIt();
+            Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.dark_crossBridge);
+            Game1.Globals.MainQuestObjective = mainGameObjective;
+        }
 
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-            {
-                Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.dark_crossBridge);
-                Game1.Globals.MainQuestObjective = mainGameObjective;
-            }
+        private void Mod_BaseCtor()
+        {
+            CutSceneName = "";
+            tweener = new Tweener();
+            Running = true;
+            puppets = new List<Puppet>();
+            CameraPosition = Vector2.Zero;
+            mapHeight = Game1.CurrentLevel.Height * 64;
+            mapCenter = new Vector2(Game1.CurrentLevel.Width * 64 / 2, Game1.CurrentLevel.Height * 64 / 2);
+            puppetList = new List<Puppet>();
+            killRect = new Rectangle(964, 1140, 760, 356);
         }
 
         private bool Mod_IsObjectiveNotHeadToConstruction()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return false;
-            else
-                return Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.dark_headToConstruction;
+            return false;
         }
 
         private bool Mod_IsSaveBettyNotCompleted()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_saveBetty);
-            else
-                return Game1.Globals.MainQuestObjective <= Globaler.MainGameObjective.dark_saveBetty;
+            return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_saveBetty);
         }
 
         private bool Mod_IsSaveBettyCompleted()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_saveBetty);
-            else
-                return Game1.Globals.MainQuestObjective >= Globaler.MainGameObjective.dark_crossBridge;
+            return Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_saveBetty);
         }
 
         private bool Mod_IsObjectiveCrossBridge()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_saveBetty) && !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_crossBridge);
-            else
-                return Game1.Globals.MainQuestObjective == Globaler.MainGameObjective.dark_crossBridge;
+            return Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_saveBetty) && !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_crossBridge);
         }
 
         private bool Mod_IsObjectiveBeforeCrossBridge()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_saveBetty);
-            return Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.dark_crossBridge;
+            return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_saveBetty);
         }
 
         private bool Mod_IsCrossBridgeCompleted()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_crossBridge);
-            else
-                return Game1.Globals.MainQuestObjective > Globaler.MainGameObjective.dark_crossBridge;
+            return Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_crossBridge);
         }
     }
 }

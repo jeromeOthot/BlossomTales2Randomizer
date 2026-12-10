@@ -13,11 +13,10 @@ namespace BlossomTales2
 {
     public class patch_CS_MansionMiniDoor : CS_MansionMiniDoor
     {
+        //Private fields to make the code compile.
         private Puppet door;
         private int doorState;
         private bool checkRect = true;
-
-        public extern void orig_Init();
 
         public override void Init()
         {
@@ -39,10 +38,7 @@ namespace BlossomTales2
 
         private bool Mod_IsMansionMiniBossDoorOpened()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_openMiniBossDoor);
-            else
-                return Game1.Globals.MainQuestObjective > Globaler.MainGameObjective.dark_openMiniBossDoor;
+            return Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_openMiniBossDoor);
         }
     }
 
@@ -50,10 +46,7 @@ namespace BlossomTales2
     {
         public static void Mod_CompleteOpenMiniDoor()
         {
-            if(RandomizerSettings.GamePlay.OpenWorldState)
-                Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.dark_openMiniBossDoor);
-            else
-                Game1.Globals.MainQuestObjective = Globaler.MainGameObjective.dark_headToVlad;
+            Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.dark_openMiniBossDoor);
         }
     }
 }

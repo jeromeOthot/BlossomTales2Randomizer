@@ -107,10 +107,7 @@ namespace BlossomTales2
 
         private bool Mod_HasNotSavedBard()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.canyons_headToBard);
-            else
-                return Game1.Globals.MainQuestObjective <= Globaler.MainGameObjective.canyons_headToBard;
+            return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.canyons_headToBard);
         }
 
         private void Mod_GiveItem()

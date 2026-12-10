@@ -1,14 +1,12 @@
 ﻿using BlossomTales2.Extensions;
-using BlossomTales2.Randomizer.mm;
 using Microsoft.Xna.Framework;
 
 namespace BlossomTales2
 {
     public class patch_CS_VultureBoss : CS_VultureBoss
     {
+        //Private field to make the code compile.
         private bool inited;
-
-        public extern void orig_Init();
 
         public override void Init()
         {
@@ -66,10 +64,7 @@ namespace BlossomTales2
 
         private bool Mod_HasCompletedVultureObjective()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.canyons_headToVulture);
-            else
-                return Game1.Globals.MainQuestObjective >= Globaler.MainGameObjective.canyons_headToGolem;
+            return Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.canyons_headToVulture);
         }
 
         private bool Mod_HasOpenedChest()

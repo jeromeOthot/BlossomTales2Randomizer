@@ -1,7 +1,5 @@
-﻿
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using BlossomTales2.Extensions;
-using BlossomTales2.Randomizer.mm;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -9,12 +7,11 @@ namespace BlossomTales2
 {
     internal class patch_CS_CanyonBridge : CS_CanyonBridge
     {
+        //Private fields to make the code compile.
         private bool pretalk;
         private Puppet post1;
         private Puppet post2;
         private Puppet bridgeBottom;
-
-        public extern void orig_firstTalk();
 
         public override void Init()
         {
@@ -117,37 +114,22 @@ namespace BlossomTales2
 
         private bool Mod_HasNotRaisedBridge()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.canyons_getBow);
-            else
-                return Game1.Globals.MainQuestObjective <= Globaler.MainGameObjective.canyons_crossBridge;
+            return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.canyons_getBow);
         }
 
         private bool Mod_HasBowObjective()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.jungles_morklaComplete) && !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.canyons_getBow);
-            else
-                return Game1.Globals.MainQuestObjective == Globaler.MainGameObjective.canyons_talkToBowGuy || Game1.Globals.MainQuestObjective == Globaler.MainGameObjective.canyons_getBow;
+            return Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.jungles_morklaComplete) && !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.canyons_getBow);
         }
 
         private void Mod_SetBowObjective()
         {
-            if(!RandomizerSettings.GamePlay.OpenWorldState)
-                Game1.Globals.MainQuestObjective = Globaler.MainGameObjective.canyons_getBow;
+            //Do nothing
         }
 
         private void Mod_CompleteBridgeObjective()
         {
-            if(RandomizerSettings.GamePlay.OpenWorldState)
-            {
-                Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.canyons_getBow);
-            }
-            else
-            {
-                if (Game1.Globals.MainQuestObjective <= Globaler.MainGameObjective.canyons_crossBridge)
-                    Game1.Globals.MainQuestObjective = Globaler.MainGameObjective.canyons_talkWithOwl;
-            }
+            Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.canyons_getBow);
         }
     }
 }

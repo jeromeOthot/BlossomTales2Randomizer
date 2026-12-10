@@ -1,6 +1,5 @@
 ﻿using System;
 using BlossomTales2.Extensions;
-using BlossomTales2.Randomizer.mm;
 using Microsoft.Xna.Framework;
 using Mono.Cecil;
 using Mono.Cecil.Cil;
@@ -27,17 +26,7 @@ namespace BlossomTales2
     {
         public static void Mod_CompleteCyclopsObjective()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-            {
-                Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.lab_enterLabyrinth);
-            }
-            else
-            {
-                if (Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.lab_getMirrorShield)
-                {
-                    Game1.Globals.MainQuestObjective = Globaler.MainGameObjective.lab_getMirrorShield;
-                }
-            }
+            Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.lab_enterLabyrinth);
         }
     }
 }

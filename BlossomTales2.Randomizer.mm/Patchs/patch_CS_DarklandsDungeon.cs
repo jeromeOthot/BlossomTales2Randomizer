@@ -1,16 +1,13 @@
 ﻿using BlossomTales2.Extensions;
-using BlossomTales2.Randomizer.mm;
 using Microsoft.Xna.Framework;
 
 namespace BlossomTales2
 {
     public class patch_CS_DarklandsDungeon : CS_DarklandsDungeon
     {
+        //Private fields to make the code compile.
         private Puppet door;
         private bool inited;
-
-        public extern void orig_Init();
-        public extern void orig_goPlayer();
 
         public override void Init()
         {
@@ -37,25 +34,19 @@ namespace BlossomTales2
                 Game1.Gui.AddGuiTicker(EquipableItem.IngredientList.MapUpdated, 1);
             }
         }
+
+        public extern void orig_goPlayer();
         public void goPlayer()
         {
             Globaler.MainGameObjective mainGameObjective = Game1.Globals.MainQuestObjective;
             orig_goPlayer();
-
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-            {
-                Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.dark_enterDungeon);
-                Game1.Globals.MainQuestObjective = mainGameObjective;
-            }
+            Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.dark_enterDungeon);
+            Game1.Globals.MainQuestObjective = mainGameObjective;
         }
-
 
         private bool Mod_IsEnterDungeonObjectiveCompleted()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_enterDungeon);
-            else
-                return Game1.Globals.MainQuestObjective >= Globaler.MainGameObjective.dark_openMiniBossDoor;
+            return Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_enterDungeon);
         }
     }
 }

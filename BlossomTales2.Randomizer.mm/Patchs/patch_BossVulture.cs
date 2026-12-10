@@ -1,6 +1,5 @@
 ﻿using System;
 using BlossomTales2.Extensions;
-using BlossomTales2.Randomizer.mm;
 using Microsoft.Xna.Framework;
 using Mono.Cecil;
 using Mono.Cecil.Cil;
@@ -27,17 +26,7 @@ namespace BlossomTales2
     {
         public static void Mod_CompleteVultureObjective()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-            {
-                Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.canyons_headToVulture);
-            }
-            else
-            {
-                if (Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.canyons_headToGolem)
-                {
-                    Game1.Globals.MainQuestObjective = Globaler.MainGameObjective.canyons_headToGolem;
-                }
-            }
+            Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.canyons_headToVulture);
         }
     }
 }

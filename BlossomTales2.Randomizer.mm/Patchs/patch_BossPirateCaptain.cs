@@ -7,7 +7,6 @@ using MonoMod.Cil;
 using MonoMod.InlineRT;
 using MonoMod.Utils;
 using System;
-using BlossomTales2.Randomizer.mm;
 
 namespace BlossomTales2
 {
@@ -31,25 +30,12 @@ namespace BlossomTales2
     {
         public static void Mod_CompleteMorklaObjective()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-            {
-                Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.jungles_morklaEnter);
-            }
-            else
-            {
-                if (Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.jungles_pirateDefeated)
-                {
-                    Game1.Globals.MainQuestObjective = Globaler.MainGameObjective.jungles_pirateDefeated;
-                }
-            }
+            Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.jungles_morklaEnter);
         }
 
         public static void Mod_SetPiratesDefeated()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.jungles_morklaEnter);
-            else
-                Game1.Globals.MainQuestObjective = Globaler.MainGameObjective.jungles_pirateDefeated;
+            Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.jungles_morklaEnter);
         }
     }
 }

@@ -6,9 +6,6 @@ namespace BlossomTales2
 {
     public class patch_CS_DarkTown : CS_DarkTown
     {
-        public extern void orig_Init();
-        public extern void orig_MoveGuardGhost();
-
         public override void Init()
         {
             if (Mod_HasNeverEnteredTown())
@@ -44,18 +41,12 @@ namespace BlossomTales2
 
         private bool Mod_HasNeverEnteredTown()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_enterTown);
-            else
-                return Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.dark_learnSong;
+            return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_enterTown);
         }
 
         private void Mod_CompleteEnterTownObjective()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.dark_enterTown);
-            else
-                Game1.Globals.MainQuestObjective = Globaler.MainGameObjective.dark_learnSong;
+            Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.dark_enterTown);
         }
     }
 }

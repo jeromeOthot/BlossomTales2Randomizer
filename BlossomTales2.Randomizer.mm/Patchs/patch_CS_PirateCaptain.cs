@@ -1,16 +1,13 @@
 ﻿using BlossomTales2.Extensions;
-using BlossomTales2.Randomizer.mm;
 using Microsoft.Xna.Framework;
 
 namespace BlossomTales2
 {
     internal class patch_CS_PirateCaptain : CS_PirateCaptain
     {
+        //Private fields to make the code compile.
         private bool inited;
         private Puppet captain;
-
-        public extern void orig_Init();
-        public extern void orig_initScene();
 
         public override void Init()
         {
@@ -23,6 +20,7 @@ namespace BlossomTales2
                 {
                     chest.Frame = 7;
                 }
+                //Removed water level check with flippers
                 Game1.CurrentLevel.LevelObjects.Add(chest);
             }
             else
@@ -56,10 +54,7 @@ namespace BlossomTales2
 
         private bool Mod_IsPirateDefeated()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.jungles_morklaEnter);
-            else
-                return Game1.Globals.MainQuestObjective >= Globaler.MainGameObjective.jungles_pirateDefeated;
+            return Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.jungles_morklaEnter);
         }
 
         private bool Mod_HasOpenedChest()
