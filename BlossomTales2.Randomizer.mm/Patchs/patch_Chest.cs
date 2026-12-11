@@ -45,10 +45,7 @@ namespace BlossomTales2
             }
             else if (chest.IDNumber == 10)
             {
-                if (RandomizerSettings.GamePlay.OpenWorldState)
-                    Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.jungles_getBombs);
-                else
-                    Game1.Globals.MainQuestObjective = Globaler.MainGameObjective.jungles_talkToMorkla;
+                Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.jungles_getBombs);
             }
             else if (chest.IDNumber == 11)
             {
@@ -58,11 +55,6 @@ namespace BlossomTales2
                     Game1.playSoundCue("blank154");
                     Game1.WaterLevelUp = true;
                 }
-            }
-            else if (chest.IDNumber == 14)
-            {
-                if (!RandomizerSettings.GamePlay.OpenWorldState && Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.lab_findCastleEntrance)
-                    Game1.Globals.MainQuestObjective = Globaler.MainGameObjective.lab_findCastleEntrance;
             }
             else if (chest.IDNumber == 21)
             {

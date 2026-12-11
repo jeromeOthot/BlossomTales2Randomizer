@@ -497,10 +497,7 @@ namespace BlossomTales2
 
         public static bool Mod_HasCompletedCanyonBossDoorPuzzle()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.canyons_fightGolem);
-            else
-                return Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.canyons_fightGolem;
+            return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.canyons_fightGolem);
         }
     }
 }

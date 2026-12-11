@@ -703,30 +703,17 @@ namespace BlossomTales2
 
         private static bool Mod_ShouldFishCrabs()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.jungles_fishCrabsMorkla);
-            else
-                return Game1.Globals.MainQuestObjective == Globaler.MainGameObjective.jungles_fishCrabsMorkla;
+            return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.jungles_fishCrabsMorkla);
         }
 
         private static bool Mod_ShouldPlayLowerMorklaDialog()
         {
-            if(RandomizerSettings.GamePlay.OpenWorldState)
-            {
-                return Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.jungles_fishCrabsMorkla) && !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.jungles_crabsCaughtMorkla);
-            }
-            else
-            {
-                return Game1.Globals.MainQuestObjective == Globaler.MainGameObjective.jungles_crabsCaughtMorkla;
-            }
+            return Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.jungles_fishCrabsMorkla) && !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.jungles_crabsCaughtMorkla);
         }
 
         private static bool Mod_HasNotCompletedMorkla()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.jungles_morklaComplete);
-            else
-                return Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.jungles_morklaComplete;
+            return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.jungles_morklaComplete);
         }
 
         private static void Mod_LowerMorkla()
@@ -741,42 +728,27 @@ namespace BlossomTales2
 
         private static bool Mod_IsSaveBettyNotCompleted()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_saveBetty);
-            else
-                return Game1.Globals.MainQuestObjective <= Globaler.MainGameObjective.dark_saveBetty;
+            return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_saveBetty);
         }
 
         private static bool Mod_IsHeadToConstructionNotCompleted()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_headToConstruction);
-            else
-                return Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.dark_saveBetty;
+            return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_headToConstruction);
         }
 
         private static void Mod_CompleteHeadToConstructionObjective()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.dark_headToConstruction);
-            else
-                Game1.Globals.MainQuestObjective = Globaler.MainGameObjective.dark_saveBetty;
+            Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.dark_headToConstruction);
         }
 
         private static bool Mod_HasNeverEnteredMonsterton()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_enterTown);
-            else
-                return Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.dark_learnSong;
+            return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_enterTown);
         }
 
         public static bool Mod_IsTalkToOwlObjectiveNotCompleted()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_talkToOwl);
-            else
-                return Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.dark_enterDungeon;
+            return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_talkToOwl);
         }
 
         private static void Mod_PurchaseItem(string itemName, int price)
