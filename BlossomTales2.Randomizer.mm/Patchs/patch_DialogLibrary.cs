@@ -135,7 +135,7 @@ namespace BlossomTales2
 		    }
 		    else if (Game1.Globals.Witch_State < 4)
 		    {
-			    if (Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.jungles_morklaComplete)
+			    if (Mod_HasNotCompletedMorkla())
 			    {
 				    randomLines = new string[4] { "Witch: Please, feel free to use my cauldron anytime.", "Witch: You're too early for the next lesson. Come back later.", "Witch: It's not easy being a witch!", "Witch: Hope everything worked out with <N>Gruff and that <R>Health <R>Potion." };
 				    Game1.Dialoger.AddLine(randomLines[Game1.RandomNumber.Next(randomLines.Length)]);
@@ -167,7 +167,7 @@ namespace BlossomTales2
 		    }
 		    else if (Game1.Globals.Witch_State == 6)
 		    {
-			    if (Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.dark_headToConstruction)
+			    if (Mod_IsHeadToConstructionNotCompleted())
 			    {
 				    randomLines = new string[4] { "Witch: Please, feel free to use my cauldron anytime.", "Witch: You're too early for the next lesson. Come back later.", "Witch: It's not easy being a witch!", "Witch: You're on quite the adventure, aren't you?" };
 				    Game1.Dialoger.AddLine(randomLines[Game1.RandomNumber.Next(randomLines.Length)]);
