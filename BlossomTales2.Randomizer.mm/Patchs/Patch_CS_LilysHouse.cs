@@ -58,7 +58,7 @@ namespace BlossomTales2
             Running = false;
 
             //Uncomment to unlock everything
-            patch_Game1.UnlockAllForDebug();
+            //patch_Game1.UnlockAllForDebug();
         }
 
         private void Mod_Init()
