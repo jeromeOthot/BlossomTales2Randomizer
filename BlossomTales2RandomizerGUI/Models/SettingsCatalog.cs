@@ -79,13 +79,17 @@ public static class SettingsCatalog
 
         foreach (var value in Enum.GetValues(enumType))
         {
-            var flagValue = Convert.ToInt64(value);
+            long flagValue = Convert.ToInt64(value);
             if (flagValue <= 0 || (flagValue & (flagValue - 1)) != 0)
             {
                 continue;
             }
 
-            var flagName = Enum.GetName(enumType, value)!;
+            string flagName = Enum.GetName(enumType, value)!;
+
+            //Skip KeyPieces locations as we don't want to randomize progression in those chests.
+            if (flagName.Equals("KeyPieces"))
+                continue;
 
             definitions.Add(new SettingDefinition
             {
