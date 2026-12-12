@@ -6,7 +6,22 @@ namespace BlossomTales2
 {
     internal class patch_CS_JungleJigsaw : CS_JungleJigsaw
     {
-        public extern void orig_giveShovel();
+        public void focusOnArch()
+        {
+            Mod_SkipCameraFocusOnArch();
+        }
+
+        public void archtalk()
+        {
+            Mod_SkipRewardDialog();
+            foreach (LevelObject levelObject in Game1.CurrentLevel.LevelObjects)
+            {
+                if (levelObject is DragableGeneric)
+                {
+                    ((DragableGeneric)levelObject).Locked = true;
+                }
+            }
+        }
 
         public void giveShovel()
         {
@@ -15,6 +30,17 @@ namespace BlossomTales2
             Game1.player.HasMoved = false;
             Game1.Globals.ArchJungle_State = 3;
             Mod_GiveItem();
+        }
+
+        private void Mod_SkipCameraFocusOnArch()
+        {
+            archtalk();
+        }
+
+        private void Mod_SkipRewardDialog()
+        {
+            snapPuzzle();
+            giveShovel();
         }
 
         private void Mod_GiveItem()
