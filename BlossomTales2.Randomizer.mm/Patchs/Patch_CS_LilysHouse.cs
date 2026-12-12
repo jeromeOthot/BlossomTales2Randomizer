@@ -46,10 +46,7 @@ namespace BlossomTales2
         public extern void orig_endCutScene();
         public void endCutScene()
         {
-            //Set open world state
-            Game1.Globals.MainQuestObjective = Globaler.MainGameObjective.lab_openDoor;
-            Game1.Globals.blossomInvasionState = 2;
-            Game1.Globals.Engineer_State = 1;
+            Mod_SetOpenWorldState();
 
             //Remaining original code of the method after removing the intro.
             giveControlToPlayer(lily, false, 3);
@@ -90,6 +87,14 @@ namespace BlossomTales2
         private void Mod_SkipToEndCutscene()
         {
             tweener.Timer(0.2f).OnComplete(endCutScene);
+        }
+
+        private void Mod_SetOpenWorldState()
+        {
+            Game1.Globals.MainQuestObjective = Globaler.MainGameObjective.lab_openDoor;
+            Game1.Globals.blossomInvasionState = 2;
+            Game1.Globals.Engineer_State = 1;
+            Game1.Globals.Stan_State = 1;
         }
     }
 }
