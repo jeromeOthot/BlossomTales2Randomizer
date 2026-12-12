@@ -75,6 +75,10 @@ namespace BlossomTales2
             if (puppetList.Count > 0)
                 targetPuppet = puppetList[0];
 
+            tweener.Timer(0.01f).OnComplete(delegate
+            {
+                Game1.SwitchBGMusic("BT2_Inn", 1);
+            });
             tweener.Timer(0.5f).OnComplete(equipShield);
         }
 
