@@ -107,8 +107,7 @@ namespace BlossomTales2
                 }
 
                 pretalk = false;
-                Game1.Dialoger.AddLine("Raider: You saved me! Thank you so much! Maybe I'll see you in town.");
-                Game1.Dialoger.AddLine("Raider: Oh, and be careful; the <N>Sunkiss <N>Canyons have always been a treacherous place.", moveNPC);
+                Mod_SkipDialog();
             });
         }
 
@@ -130,6 +129,11 @@ namespace BlossomTales2
         private void Mod_CompleteBridgeObjective()
         {
             Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.canyons_getBow);
+        }
+
+        private void Mod_SkipDialog()
+        {
+            moveNPC();
         }
     }
 }
