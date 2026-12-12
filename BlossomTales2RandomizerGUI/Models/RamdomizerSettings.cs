@@ -12,8 +12,6 @@ namespace BlossomTales2Randomizer.Models
 
         public class Gameplay
         {
-            public static bool SkipCutscenes = true;
-            public static bool OpenWorldState = true;
             public static LocationPools LocationPools = LocationPools.AllExceptKeyPieces;
 
             [NullableBoolChoices("Random", "horse", "pig")]
