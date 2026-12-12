@@ -29,7 +29,7 @@ namespace BlossomTales2
             Game1.CurrentLevel.LevelObjects.Add(new CollisionRect(new Vector3(1248f, 0f, 448f)));
             orchidTomb.play("closed");
 
-            if (Mod_CanInteractWithTomb())
+            if (Mod_HasNotDefeatedOrchidGhost())
             {
                 return;
             }
@@ -94,7 +94,18 @@ namespace BlossomTales2
             });
         }
 
-        private bool Mod_CanInteractWithTomb()
+        public void fadeOut()
+        {
+            Game1.fadeController.flashScreen(Color.Black, null, 0f, 1f, 2f, reverse: false, 0);
+            tweener.Timer(2f).OnComplete(delegate
+            {
+                Game1.FadeOut = true;
+                Game1.TransitionType = Game1.Transitions.FadeBlack;
+                Mod_SkipChrysJailCutscene();
+            });
+        }
+
+        private bool Mod_HasNotDefeatedOrchidGhost()
         {
             return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.intro_enterCatacombs);
         }
@@ -114,7 +125,18 @@ namespace BlossomTales2
         private void Mod_SkipMorklaCutscene()
         {
             Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.intro_enterCatacombs);
-            fadeOut(); //TODO: Skip la cutscene du minotaure et sortir du donjon.
+            orchidVanish();
+        }
+
+        private void Mod_SkipChrysJailCutscene()
+        {
+            //Copied from CS_ChrysJail.loadMap()
+            Game1.FadeOut = true;
+            Game1.TransitionType = Game1.Transitions.FadeBlack;
+            Game1.FadeAlpha = 255;
+            Game1.FadeNewDoorNumber = 1;
+            Game1.FadeNewLevelName = "overworld-20x18.tmx";
+            Game1.player.RemovePlayerControls = false;
         }
     }
 }
