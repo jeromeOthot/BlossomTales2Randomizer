@@ -1,7 +1,14 @@
-﻿using BlossomTales2.Extensions;
+﻿using System;
+using BlossomTales2.Extensions;
 using BlossomTales2.Randomizer.mm;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
+using Mono.Cecil;
+using Mono.Cecil.Cil;
+using MonoMod;
+using MonoMod.Cil;
+using MonoMod.InlineRT;
+using MonoMod.Utils;
 
 namespace BlossomTales2
 {
@@ -43,6 +50,10 @@ namespace BlossomTales2
             }
         }
 
+        [MonoModIgnore]
+        [PatchCSOrchidGhostWakeOrchid]
+        public extern void wakeOrchid();
+
         public void howDareYou()
         {
             //Skip dialog
@@ -61,7 +72,6 @@ namespace BlossomTales2
             Mod_OrchidGiveItem("_heart");
             tweener.Timer(3f).OnComplete(delegate
             {
-                Game1.Gui.HideHud = true;
                 //Skip dialogs
                 openTomb();
             });
@@ -96,13 +106,7 @@ namespace BlossomTales2
 
         public void fadeOut()
         {
-            Game1.fadeController.flashScreen(Color.Black, null, 0f, 1f, 2f, reverse: false, 0);
-            tweener.Timer(2f).OnComplete(delegate
-            {
-                Game1.FadeOut = true;
-                Game1.TransitionType = Game1.Transitions.FadeBlack;
-                Mod_SkipChrysJailCutscene();
-            });
+            Mod_SkipChrysJailCutscene();
         }
 
         private bool Mod_HasNotDefeatedOrchidGhost()
@@ -137,6 +141,43 @@ namespace BlossomTales2
             Game1.FadeNewDoorNumber = 1;
             Game1.FadeNewLevelName = "overworld-20x18.tmx";
             Game1.player.RemovePlayerControls = false;
+        }
+    }
+}
+
+namespace MonoMod
+{
+    [MonoModCustomMethodAttribute(nameof(MonoModRules.PatchCSOrchidGhostWakeOrchid))]
+    class PatchCSOrchidGhostWakeOrchidAttribute : Attribute
+    {
+    }
+
+    static partial class MonoModRules
+    {
+        public static void PatchCSOrchidGhostWakeOrchid(ILContext context, CustomAttribute attrib)
+        {
+            TypeDefinition csOrchidGhostType = MonoModRule.Modder.FindType("BlossomTales2.CS_OrchidGhost").Resolve();
+            MethodDefinition wakeOrchidLambda = csOrchidGhostType.FindMethod("<wakeOrchid>b__6_0");
+            new ILContext(wakeOrchidLambda).Invoke(PatchCSOrchidGhostWakeOrchidLambda);
+        }
+
+        public static void PatchCSOrchidGhostWakeOrchidLambda(ILContext context)
+        {
+            TypeDefinition orchidGhostType = MonoModRule.Modder.FindType("BlossomTales2.CS_OrchidGhost").Resolve();
+            MethodDefinition howDareYouMethod = orchidGhostType.FindMethod("howDareYou");
+
+            ILCursor cursor = new ILCursor(context);
+            //Find L.121
+            //Game1.Dialoger.AddLine("<E>Old King: *yawn*", howDareYou);
+            cursor.GotoNext(MoveType.Before,
+                instr => instr.MatchLdsfld("BlossomTales2.Game1", "Dialoger"),
+                instr => instr.MatchLdstr("<E>Old King: *yawn*"));
+
+            //Replace with
+            //howDareYou();
+            cursor.RemoveRange(6);
+            cursor.Emit(OpCodes.Ldarg_0);
+            cursor.Emit(OpCodes.Callvirt, howDareYouMethod);
         }
     }
 }
