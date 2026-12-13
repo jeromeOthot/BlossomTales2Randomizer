@@ -56,8 +56,7 @@ namespace BlossomTales2
 
         public void howDareYou()
         {
-            //Skip dialog
-            SwitchWithBoss();
+            Mod_SkipToBoss();
         }
 
         public void talkOrchid()
@@ -112,6 +111,14 @@ namespace BlossomTales2
         private bool Mod_HasNotDefeatedOrchidGhost()
         {
             return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.intro_enterCatacombs);
+        }
+
+        private void Mod_SkipToBoss()
+        {
+            //I have to add a delay to fix issues when the boss is defeated.
+            //I don't really know what the issue is, probably some value that is not properly set when
+            //switching to the boss object too quickly.
+            tweener.Timer(0.5f).OnComplete(SwitchWithBoss);
         }
 
         private void Mod_OrchidGiveItem(string locationName)
