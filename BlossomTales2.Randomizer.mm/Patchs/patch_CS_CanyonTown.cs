@@ -1,5 +1,6 @@
 ﻿using BlossomTales2.Randomizer.mm;
 using Microsoft.Xna.Framework;
+using MonoMod;
 
 namespace BlossomTales2
 {
@@ -21,16 +22,26 @@ namespace BlossomTales2
                 puppets.Add(beggar);
                 puppetList.Add(beggar);
             }
-            //Remove the mayor cutscene initialization
+            //Removed the mayor cutscene initialization
+        }
+
+        public void beggarComplete()
+        {
+            Game1.player.RemovePlayerControls = true;
+            Mod_SkipBeggarDialog();
+        }
+
+        [MonoModPatch("<transformBeggar>b__5_1")]
+        public void transformBeggarLambda()
+        {
+            Mod_SkipFairyDialog();
         }
 
         public void giveHeart()
         {
             Mod_GiveItem();
-            tweener.Timer(3f).OnBegin(delegate
-            {
-                Game1.Dialoger.AddLine("Beggar Fairy: Farewell.", flyAway);
-            });
+            const float mod_Timer = 2f;
+            tweener.Timer(mod_Timer).OnBegin(Mod_SkipFairyPostItemDialog);
         }
 
         private void Mod_GiveItem()
@@ -38,6 +49,21 @@ namespace BlossomTales2
             Vector3 positionOffset = beggar.getPosition();
             positionOffset.Y = 0f;
             RandomizerSingleton.Instance.GiveItemAtLocation(beggar.name, positionOffset);
+        }
+
+        private void Mod_SkipBeggarDialog()
+        {
+            transformBeggar();
+        }
+
+        private void Mod_SkipFairyDialog()
+        {
+            giveHeart();
+        }
+
+        private void Mod_SkipFairyPostItemDialog()
+        {
+            flyAway();
         }
     }
 }
