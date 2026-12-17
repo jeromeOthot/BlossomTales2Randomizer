@@ -46,6 +46,11 @@ namespace BlossomTales2
             focusCameraOnTarget(new Vector2(Game1.CurrentLevel.Width * 32, 480f), 2f, raiseWater);
         }
 
+        public void goPlayer()
+        {
+            Mod_SkipPreFightDialog();
+        }
+
         private void Mod_MovePlayerPosition()
         {
             if (Game1.player.Position.Z > 480f)
@@ -60,6 +65,11 @@ namespace BlossomTales2
         private bool Mod_HasOpenedChest()
         {
             return Game1Extensions.HasLevelPermaObject("Chest");
+        }
+
+        private void Mod_SkipPreFightDialog()
+        {
+            startFight();
         }
     }
 }
