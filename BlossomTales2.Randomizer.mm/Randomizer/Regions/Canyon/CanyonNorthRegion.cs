@@ -59,6 +59,28 @@ namespace BlossomTales2.Randomizer.mm.Canyon
                     inventory => inventory.CanyonBonesCount >= 20,
                     ItemType.Crystal,
                     LocationPool.LongFetchQuests),
+
+                //Dojo Master
+                new Location(new LocationId("overworld-16x19.tmx", "Skill_1", Vector3.Zero),
+                    "Dojo Master Skill 01",
+                    inventory => true,
+                    ItemType.WhirldWind,
+                    LocationPool.LongFetchQuests),
+                new Location(new LocationId("overworld-16x19.tmx", "Skill_2", Vector3.Zero),
+                    "Dojo Master Skill 02",
+                    inventory => true,
+                    ItemType.JumpSlash,
+                    LocationPool.LongFetchQuests),
+                new Location(new LocationId("overworld-16x19.tmx", "Skill_3", Vector3.Zero),
+                    "Dojo Master Skill 03",
+                    inventory => true,
+                    ItemType.SwordDash,
+                    LocationPool.LongFetchQuests),
+                new Location(new LocationId("overworld-16x19.tmx", "Skill_4", Vector3.Zero),
+                    "Dojo Master Skill 04",
+                    inventory => true,
+                    ItemType.OrbBlast,
+                    LocationPool.LongFetchQuests),
             };
         }
     }

@@ -77,6 +77,12 @@ namespace BlossomTales2.Randomizer.mm
 
         public void GiveItem(ItemData itemData)
         {
+            if (itemData.IsCombatScroll(itemData))
+            {
+                Game1.player.LearnCombatSwordSkill(itemData);
+                return;
+            }
+
             if (itemData.TryConvertToEquipableItem(out EquipableItem.ItemList item))
             {
                 Game1.player.GiveItemReflection(item);
@@ -125,6 +131,16 @@ namespace BlossomTales2.Randomizer.mm
 
         public void RandomizeLocations()
         {
+            if (RandomizerSettings.GamePlay.RandomizeCombatSkill.HasValue && RandomizerSettings.GamePlay.RandomizeCombatSkill.Value)
+            {
+                GameLogger.LogInfo("RandomizeCombatSkill !!");
+            }
+
+            if (RandomizerSettings.GamePlay.LocationPools.HasFlag(LocationPool.DojoMaster))
+            {
+                GameLogger.LogInfo("Dojo master can be item prog !!");
+            }
+
             uint seed = RandomizerSettings.SeedNumber.HasValue ? RandomizerSettings.SeedNumber.Value : (uint)Environment.TickCount;
             if (seed == 0)
             {

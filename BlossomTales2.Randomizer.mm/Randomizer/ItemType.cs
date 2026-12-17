@@ -100,6 +100,8 @@ namespace BlossomTales2.Randomizer.mm
         CombatScroll,
         MinotaurCoin,
         Falcon,
+
+        //Songs
         [Description("Minuet of the Desert")]
         OpenSesame,
         [Description("Aria to the Morning")]
@@ -110,8 +112,16 @@ namespace BlossomTales2.Randomizer.mm
         CallHorse,
         [Description("Overture of the Wise")]
         GrandpaHint,
-        //Logic flags
-        MorklaBoss,
+
+        //Combat sword skills
+        [Description("WhirldWind sword skill")]
+        WhirldWind,
+        [Description("JumpSlash sword skill")]
+        JumpSlash,
+        [Description("SwordDash sword skill")]
+        SwordDash,
+        [Description("OrbBlast sword skill")]
+        OrbBlast,
     }
 
     public static class ItemTypeExtensions
