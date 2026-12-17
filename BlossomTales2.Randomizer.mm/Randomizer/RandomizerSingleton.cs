@@ -131,7 +131,7 @@ namespace BlossomTales2.Randomizer.mm
 
         public void RandomizeLocations()
         {
-            if (RandomizerSettings.RandomizeCombatSkill.HasValue && RandomizerSettings.RandomizeCombatSkill.Value)
+            if (RandomizerSettings.GamePlay.RandomizeCombatSkill.HasValue && RandomizerSettings.GamePlay.RandomizeCombatSkill.Value)
             {
                 GameLogger.LogInfo("RandomizeCombatSkill !!");
             }

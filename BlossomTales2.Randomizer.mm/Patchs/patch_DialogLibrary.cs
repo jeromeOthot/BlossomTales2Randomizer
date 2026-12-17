@@ -475,7 +475,7 @@ namespace BlossomTales2
             //Si on donne les scrolls au dojo master
             else
             {
-                if (RandomizerSettings.RandomizeCombatSkill.HasValue && RandomizerSettings.RandomizeCombatSkill.Value)
+                if (RandomizerSettings.GamePlay.RandomizeCombatSkill.HasValue && RandomizerSettings.GamePlay.RandomizeCombatSkill.Value)
                 {
                     DojoMasterGiveItem();
                 }

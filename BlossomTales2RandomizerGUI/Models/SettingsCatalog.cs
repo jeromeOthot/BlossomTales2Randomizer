@@ -9,7 +9,7 @@ public static class SettingsCatalog
     // here are appended after these, in whatever order reflection returns them.
     private static readonly string[] CategoryDisplayOrder =
     {
-        nameof(RamdomizerSettings.GameplaySetting),
+        nameof(RamdomizerSettings.ItemLocalisationSetting),
     };
 
     public static readonly List<SettingDefinition> Definitions = BuildFromRandomizerSettings();
@@ -28,8 +28,10 @@ public static class SettingsCatalog
 
         foreach (var categoryType in categoryTypes)
         {
-            var categoryKey = TrimSettingSuffix(categoryType.Name);
-            var categoryLabel = Humanize(categoryKey);
+            var className = TrimSettingSuffix(categoryType.Name);
+            var categoryLabel = Humanize(className);
+            var categoryKey = categoryType.GetCustomAttribute<JsonGroupAttribute>()?.Name ?? className;
+            var legacyCategoryKey = categoryKey == className ? null : className;
 
             foreach (var field in categoryType.GetFields(BindingFlags.Public | BindingFlags.Static))
             {
@@ -41,6 +43,7 @@ public static class SettingsCatalog
                         Label = Humanize(field.Name),
                         Category = categoryLabel,
                         CategoryKey = categoryKey,
+                        LegacyCategoryKey = legacyCategoryKey,
                         FieldName = field.Name,
                         DefaultValue = (bool)field.GetValue(null)!,
                     });
@@ -53,6 +56,7 @@ public static class SettingsCatalog
                         Label = Humanize(field.Name),
                         Category = categoryLabel,
                         CategoryKey = categoryKey,
+                        LegacyCategoryKey = legacyCategoryKey,
                         FieldName = field.Name,
                         Choices = field.GetCustomAttribute<NullableBoolChoicesAttribute>()
                                   ?? new NullableBoolChoicesAttribute("Random", "False", "True"),
@@ -61,7 +65,7 @@ public static class SettingsCatalog
                 }
                 else if (field.FieldType.IsEnum && field.FieldType.IsDefined(typeof(FlagsAttribute), false))
                 {
-                    AddFlagDefinitions(definitions, categoryKey, categoryLabel, field);
+                    AddFlagDefinitions(definitions, categoryKey, legacyCategoryKey, categoryLabel, field);
                 }
             }
         }
@@ -72,7 +76,8 @@ public static class SettingsCatalog
     // A [Flags] enum field becomes one checkbox per single-bit value. None and combined
     // values (e.g. AllExceptKeyPieces) get no checkbox of their own.
     private static void AddFlagDefinitions(
-        List<SettingDefinition> definitions, string categoryKey, string categoryLabel, FieldInfo field)
+        List<SettingDefinition> definitions, string categoryKey, string? legacyCategoryKey,
+        string categoryLabel, FieldInfo field)
     {
         var enumType = field.FieldType;
         var current = Convert.ToInt64(field.GetValue(null));
@@ -93,6 +98,7 @@ public static class SettingsCatalog
                 Label = Humanize(flagName),
                 Category = categoryLabel,
                 CategoryKey = categoryKey,
+                LegacyCategoryKey = legacyCategoryKey,
                 FieldName = field.Name,
                 FlagsEnumType = enumType,
                 FlagValue = flagValue,

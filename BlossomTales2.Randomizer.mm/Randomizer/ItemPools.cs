@@ -86,7 +86,7 @@ namespace BlossomTales2.Randomizer.mm
                 progressionItemsPool.AddRange(CreatePool(s_fetchQuestItems));
 
             if (RandomizerSettings.GamePlay.LocationPools.HasFlag(LocationPool.DojoMaster) &&
-                (RandomizerSettings.RandomizeCombatSkill.HasValue && RandomizerSettings.RandomizeCombatSkill.Value))
+                (RandomizerSettings.GamePlay.RandomizeCombatSkill.HasValue && RandomizerSettings.GamePlay.RandomizeCombatSkill.Value))
             {
                 progressionItemsPool.AddRange(CreatePool(s_combatSkillItems));
             }
@@ -101,7 +101,7 @@ namespace BlossomTales2.Randomizer.mm
                 usefulItemsPool.AddRange(CreatePool(s_fetchQuestItems));
 
             if(!RandomizerSettings.GamePlay.LocationPools.HasFlag(LocationPool.DojoMaster) &&
-               (RandomizerSettings.RandomizeCombatSkill.HasValue && RandomizerSettings.RandomizeCombatSkill.Value) )
+               (RandomizerSettings.GamePlay.RandomizeCombatSkill.HasValue && RandomizerSettings.GamePlay.RandomizeCombatSkill.Value) )
             {
                 usefulItemsPool.AddRange(CreatePool(s_combatSkillItems));
             }

@@ -81,6 +81,13 @@ public static class SettingsStore
                 root[categoryDefs.Key] = group;
             }
 
+            // The group was renamed: the old one (e.g. "ItemLocalisation") would otherwise
+            // stay in the file next to the new one.
+            if (categoryDefs.First().LegacyCategoryKey is { } legacyKey)
+            {
+                root.Remove(legacyKey);
+            }
+
             foreach (var fieldDefs in categoryDefs.GroupBy(d => d.FieldName))
             {
                 group[fieldDefs.Key] = ToJsonValue(fieldDefs.ToList(), values);
@@ -120,7 +127,13 @@ public static class SettingsStore
     {
         value = false;
 
-        if (root[def.CategoryKey] is not JsonObject group || !group.ContainsKey(def.FieldName))
+        var group = root[def.CategoryKey] as JsonObject;
+        if (group is null && def.LegacyCategoryKey is { } legacyKey)
+        {
+            group = root[legacyKey] as JsonObject;
+        }
+
+        if (group is null || !group.ContainsKey(def.FieldName))
         {
             return false;
         }
