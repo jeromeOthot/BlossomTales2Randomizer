@@ -71,11 +71,26 @@ namespace BlossomTales2.Randomizer.mm
             { ItemType.KeyPiece3, 1},
         };
 
+        private static readonly IReadOnlyDictionary<ItemType, int> s_combatSkillItems = new Dictionary<ItemType, int>()
+        {
+            { ItemType.JumpSlash, 1 },
+            { ItemType.WhirldWind, 1 },
+            { ItemType.OrbBlast, 1 },
+            { ItemType.SwordDash, 1 },
+        };
+
         public static IReadOnlyCollection<ItemType> CreateProgressionItemsPool()
         {
             List<ItemType> progressionItemsPool = CreatePool(s_progressionItems);
             if(RandomizerSettings.GamePlay.LocationPools.HasFlag(LocationPool.LongFetchQuests))
                 progressionItemsPool.AddRange(CreatePool(s_fetchQuestItems));
+
+            if (RandomizerSettings.GamePlay.LocationPools.HasFlag(LocationPool.DojoMaster) &&
+                (RandomizerSettings.RandomizeCombatSkill.HasValue && RandomizerSettings.RandomizeCombatSkill.Value))
+            {
+                progressionItemsPool.AddRange(CreatePool(s_combatSkillItems));
+            }
+
             return progressionItemsPool;
         }
 
@@ -84,6 +99,13 @@ namespace BlossomTales2.Randomizer.mm
             List<ItemType> usefulItemsPool = CreatePool(s_usefulItems);
             if(!RandomizerSettings.GamePlay.LocationPools.HasFlag(LocationPool.LongFetchQuests))
                 usefulItemsPool.AddRange(CreatePool(s_fetchQuestItems));
+
+            if(!RandomizerSettings.GamePlay.LocationPools.HasFlag(LocationPool.DojoMaster) &&
+               (RandomizerSettings.RandomizeCombatSkill.HasValue && RandomizerSettings.RandomizeCombatSkill.Value) )
+            {
+                usefulItemsPool.AddRange(CreatePool(s_combatSkillItems));
+            }
+
             return usefulItemsPool;
         }
 

@@ -131,6 +131,16 @@ namespace BlossomTales2.Randomizer.mm
 
         public void RandomizeLocations()
         {
+            if (RandomizerSettings.RandomizeCombatSkill.HasValue && RandomizerSettings.RandomizeCombatSkill.Value)
+            {
+                GameLogger.LogInfo("RandomizeCombatSkill !!");
+            }
+
+            if (RandomizerSettings.GamePlay.LocationPools.HasFlag(LocationPool.DojoMaster))
+            {
+                GameLogger.LogInfo("Dojo master can be item prog !!");
+            }
+
             uint seed = RandomizerSettings.SeedNumber.HasValue ? RandomizerSettings.SeedNumber.Value : (uint)Environment.TickCount;
             if (seed == 0)
             {
