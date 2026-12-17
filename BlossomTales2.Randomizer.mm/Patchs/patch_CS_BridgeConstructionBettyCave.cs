@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using BlossomTales2.Extensions;
-using BlossomTales2.Randomizer.mm;
 using Microsoft.Xna.Framework;
 using MonoMod;
 
@@ -8,24 +7,14 @@ namespace BlossomTales2
 {
     public class patch_CS_BridgeConstructionBettyCave : CS_BridgeConstructionBettyCave
     {
-        public extern void orig_ctor();
-        public extern void orig_speakBetty();
-
+        //Private fields to make the code compile.
         private bool hasCompleted;
         private int minoTimer;
 
         [MonoModConstructor]
         public void ctor()
         {
-            //Base
-            CutSceneName = "";
-            tweener = new Tweener();
-            Running = true;
-            puppets = new List<Puppet>();
-            CameraPosition = Vector2.Zero;
-            mapHeight = Game1.CurrentLevel.Height * 64;
-            mapCenter = new Vector2(Game1.CurrentLevel.Width * 64 / 2, Game1.CurrentLevel.Height * 64 / 2);
-            puppetList = new List<Puppet>();
+            Mod_BaseCtor();
 
             if (Mod_IsObjectiveNotSaveBetty())
             {
@@ -47,16 +36,13 @@ namespace BlossomTales2
             moveLily();
         }
 
+        public extern void orig_speakBetty();
         public void speakBetty()
         {
             Globaler.MainGameObjective mainGameObjective = Game1.Globals.MainQuestObjective;
             orig_speakBetty();
-
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-            {
-                Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.dark_saveBetty);
-                Game1.Globals.MainQuestObjective = mainGameObjective;
-            }
+            Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.dark_saveBetty);
+            Game1.Globals.MainQuestObjective = mainGameObjective;
         }
 
         public override void Update(GameTime gameTime)
@@ -88,7 +74,24 @@ namespace BlossomTales2
                     enemy.Update(gameTime);
                 }
             }
-            //base.Update()
+
+            Mod_BaseUpdate(gameTime);
+        }
+
+        private void Mod_BaseCtor()
+        {
+            CutSceneName = "";
+            tweener = new Tweener();
+            Running = true;
+            puppets = new List<Puppet>();
+            CameraPosition = Vector2.Zero;
+            mapHeight = Game1.CurrentLevel.Height * 64;
+            mapCenter = new Vector2(Game1.CurrentLevel.Width * 64 / 2, Game1.CurrentLevel.Height * 64 / 2);
+            puppetList = new List<Puppet>();
+        }
+
+        private void Mod_BaseUpdate(GameTime gameTime)
+        {
             tweener.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
             if (focusCam)
             {
@@ -107,18 +110,12 @@ namespace BlossomTales2
 
         private bool Mod_IsObjectiveNotSaveBetty()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return !(Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_headToConstruction) && !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_saveBetty));
-            else
-                return Game1.Globals.MainQuestObjective != Globaler.MainGameObjective.dark_saveBetty;
+            return !(Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_headToConstruction) && !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_saveBetty));
         }
 
         private bool Mod_IsObjectiveSaveBetty()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_headToConstruction) && !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_saveBetty);
-            else
-                return Game1.Globals.MainQuestObjective == Globaler.MainGameObjective.dark_saveBetty;
+            return Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_headToConstruction) && !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_saveBetty);
         }
     }
 }

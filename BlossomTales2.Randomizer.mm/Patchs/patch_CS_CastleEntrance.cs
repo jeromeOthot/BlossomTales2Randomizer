@@ -1,13 +1,9 @@
 ﻿using BlossomTales2.Extensions;
-using BlossomTales2.Randomizer.mm;
 
 namespace BlossomTales2
 {
     public class patch_CS_CastleEntrance : CS_CastleEntrance
     {
-        public extern void orig_talk();
-        public extern void orig_goPlayer();
-
         internal void talk()
         {
             if (Mod_HasNotSeenCastleEntranceCutscene())
@@ -22,24 +18,18 @@ namespace BlossomTales2
             }
         }
 
+        public extern void orig_goPlayer();
         public void goPlayer()
         {
             Globaler.MainGameObjective mainGameObjective = Game1.Globals.MainQuestObjective;
             orig_goPlayer();
-
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-            {
-                Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.lab_headToTop);
-                Game1.Globals.MainQuestObjective = mainGameObjective;
-            }
+            Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.lab_headToTop);
+            Game1.Globals.MainQuestObjective = mainGameObjective;
         }
 
         private bool Mod_HasNotSeenCastleEntranceCutscene()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.lab_findCastleEntrance);
-            else
-                return Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.lab_headToTop;
+            return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.lab_findCastleEntrance);
         }
     }
 }

@@ -32,10 +32,7 @@ namespace BlossomTales2
     {
         public static bool Mod_HasNotOpenedMorkla()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.jungles_crabsCaughtMorkla);
-            else
-                return Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.jungles_morklaEnter;
+            return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.jungles_crabsCaughtMorkla);
         }
     }
 }

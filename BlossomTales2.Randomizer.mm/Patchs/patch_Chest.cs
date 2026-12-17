@@ -13,6 +13,7 @@ namespace BlossomTales2
 {
     internal class patch_Chest : Chest
     {
+        //Empty constructor for compilation
         public patch_Chest(Vector3 position) : base(position)
         {
         }
@@ -37,16 +38,14 @@ namespace BlossomTales2
 
         private static void HandleSpecialChests(Chest chest)
         {
+            //Logic adapted from Chest.Update()
             if (chest.IDNumber == 2)
             {
                 chest.opendoors = true;
             }
             else if (chest.IDNumber == 10)
             {
-                if (RandomizerSettings.GamePlay.OpenWorldState)
-                    Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.jungles_getBombs);
-                else
-                    Game1.Globals.MainQuestObjective = Globaler.MainGameObjective.jungles_talkToMorkla;
+                Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.jungles_getBombs);
             }
             else if (chest.IDNumber == 11)
             {
@@ -56,11 +55,6 @@ namespace BlossomTales2
                     Game1.playSoundCue("blank154");
                     Game1.WaterLevelUp = true;
                 }
-            }
-            else if (chest.IDNumber == 14)
-            {
-                if (!RandomizerSettings.GamePlay.OpenWorldState && Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.lab_findCastleEntrance)
-                    Game1.Globals.MainQuestObjective = Globaler.MainGameObjective.lab_findCastleEntrance;
             }
             else if (chest.IDNumber == 21)
             {
@@ -94,8 +88,8 @@ namespace MonoMod
             MethodDefinition modGiveItemMethod = modChestType.FindMethod("Mod_GiveItem");
 
             ILCursor cursor = new ILCursor(context);
-            //Find
-            //if (this.Frame > 6 ...)
+            //Find L.203
+            //if (this.Frame > 6 && this.opendoors)
             cursor.GotoNext(MoveType.Before,
                 instr => instr.MatchLdarg(0),
                 instr => instr.MatchLdfld("BlossomTales2.LevelObject", "Frame"),
@@ -103,7 +97,7 @@ namespace MonoMod
                 instr => instr.MatchBle(out ILLabel label)
             );
             int endIndex = cursor.Index;
-            //Find
+            //Find L.129
             //if (this.IDNumber == 0)
             cursor.GotoPrev(MoveType.Before,
                 instr => instr.MatchLdarg(0),
@@ -111,8 +105,9 @@ namespace MonoMod
                 instr => instr.MatchBrtrue(out ILLabel label)
             );
             int startIndex = cursor.Index;
-            //Replace
-            //ModChest.Mod_GiveItem(this)
+            //Remove all from L.129 to L.202
+            //and replace with
+            //ModChest.Mod_GiveItem(this);
             cursor.RemoveRange(endIndex - startIndex);
             cursor.Emit(OpCodes.Ldarg_0);
             cursor.Emit(OpCodes.Call, modGiveItemMethod);

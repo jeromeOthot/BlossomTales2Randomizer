@@ -6,9 +6,6 @@ namespace BlossomTales2
 {
     internal class patch_CS_OctopusBoss : CS_OctopusBoss
     {
-        public extern void orig_shutDoor();
-        public extern void orig_switchMaps();
-
         public override void Init()
         {
             if (!Game1.Globals.Def_BossOctopus)
@@ -35,10 +32,8 @@ namespace BlossomTales2
 
         public void shutDoor()
         {
-            if(RandomizerSettings.GamePlay.SkipCutscenes)
-                throwRock();
-            else
-                orig_shutDoor();
+            //Skip dialog
+            throwRock();
         }
 
         public void raiseOctopus()
@@ -57,10 +52,10 @@ namespace BlossomTales2
             tweener.Timer(1f).OnComplete(delegate
             {
                 Mod_RaiseOctopusDialog();
-                tweener.Timer(1f).Repeat(1).OnBegin(delegate
-                {
-                    Game1.playSoundCue("blank147");
-                });
+                // tweener.Timer(1f).Repeat(1).OnBegin(delegate
+                // {
+                //     Game1.playSoundCue("blank147");
+                // });
             });
         }
 
@@ -76,23 +71,7 @@ namespace BlossomTales2
         internal void achoo()
         {
             Game1.player.RemovePlayerControls = true;
-            Mod_CompleteGetEyesObjective();
-            if (RandomizerSettings.GamePlay.SkipCutscenes)
-            {
-                tweener.Timer(1f).OnComplete(switchMaps);
-            }
-            else
-            {
-                Game1.playSoundCue("blank112");
-                Game1.Dialoger.AddLine("<P>Morkla: Ahh...", achoo2);
-            }
-        }
-
-        //only here so that the code compile.
-        internal void achoo2()
-        {
-            Game1.playSoundCue("blank112");
-            Game1.Dialoger.AddLine("<P>Morkla: Ahh...", switchMaps);
+            Mod_PostBossAchoo();
         }
 
         internal void switchMaps()
@@ -101,44 +80,39 @@ namespace BlossomTales2
             Game1.TransitionType = Game1.Transitions.FadeBlack;
             Game1.FadeAlpha = 1;
             Game1.FadeNewLevelName = "jungles-24x20.tmx";
-            if (RandomizerSettings.GamePlay.SkipCutscenes)
-            {
-                Game1.FadeAlpha = 255;
-                Game1.FadeNewDoorNumber = 4;
-                Game1.FadeNewDoorType = 0;
-                Game1.player.RemovePlayerControls = false;
-                Game1.fadeController.Clear();
-                Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.jungles_morklaComplete);
-            }
+            Mod_SwitchMaps();
         }
 
         private void Mod_RaiseOctopusDialog()
         {
-            if(RandomizerSettings.GamePlay.SkipCutscenes)
-                finalOctoDialog();
-            else
-                Game1.Dialoger.AddLine("Octopus: Freeeeeshhhh fleeeesshhhhhh.", grandpaAgain);
+            finalOctoDialog();
         }
 
         private void Mod_FinalOctoDialog()
         {
-            if(RandomizerSettings.GamePlay.SkipCutscenes)
-                goPlayer();
-            else
-                Game1.Dialoger.AddLine("Octopus: Squeeeeeeze, teeeeaaaar, devoouuuur.", goPlayer);
+             goPlayer();
         }
 
-        private void Mod_CompleteGetEyesObjective()
+        private void Mod_PostBossAchoo()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.jungles_morklaGetEyes);
-            else
-                Game1.Globals.MainQuestObjective = Globaler.MainGameObjective.jungles_morklaComplete;
+            Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.jungles_morklaGetEyes);
+            tweener.Timer(1f).OnComplete(switchMaps);
         }
 
         private bool Mod_HasOpenedBossChest()
         {
             return Game1Extensions.HasLevelPermaObject("Chest");
+        }
+
+        private void Mod_SwitchMaps()
+        {
+            //Skipping the cutscene and exit the dungeon like a regular map.
+            Game1.FadeAlpha = 255;
+            Game1.FadeNewDoorNumber = 4;
+            Game1.FadeNewDoorType = 0;
+            Game1.player.RemovePlayerControls = false;
+            Game1.fadeController.Clear();
+            Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.jungles_morklaComplete);
         }
     }
 }

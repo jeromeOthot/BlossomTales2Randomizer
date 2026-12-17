@@ -13,13 +13,10 @@ namespace BlossomTales2
 {
     public class patch_CS_Owl : CS_Owl
     {
+        //Private fields to make the code compile.
         private Puppet owlHead;
         private Puppet z1;
         private Puppet z2;
-
-        public extern void orig_wakeOwl();
-        public extern void orig_giveBoomerang();
-        public extern void orig_endScene();
 
         [MonoModIgnore]
         [PatchCSOwlInit]
@@ -55,16 +52,13 @@ namespace BlossomTales2
             tweener.Timer(3f).OnComplete(talkMore);
         }
 
+        public extern void orig_endScene();
         public void endScene()
         {
             Globaler.MainGameObjective mainGameObjective = Game1.Globals.MainQuestObjective;
             orig_endScene();
-
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-            {
-                Game1.Globals.MainQuestObjective = mainGameObjective;
-                Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.dark_talkToOwl);
-            }
+            Game1.Globals.MainQuestObjective = mainGameObjective;
+            Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.dark_talkToOwl);
         }
 
         private void Mod_GiveItem()
@@ -77,10 +71,7 @@ namespace BlossomTales2
     {
         public static bool Mod_IsTalkToOwlObjectiveNotCompleted()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_talkToOwl);
-            else
-                return Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.dark_enterDungeon;
+            return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_talkToOwl);
         }
     }
 }
@@ -98,8 +89,8 @@ namespace MonoMod
             MethodDefinition mod_IsTalkToOwlObjectiveNotCompleted = modCsOwlType.FindMethod("Mod_IsTalkToOwlObjectiveNotCompleted");
 
             ILCursor cursor = new ILCursor(context);
-            //Find
-            //Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.dark_enterDungeon
+            //Find L.127
+            //if (Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.dark_enterDungeon)
             ILLabel returnLabel = null;
             cursor.GotoNext(MoveType.Before,
                 instr => instr.MatchLdsfld("BlossomTales2.Game1", "Globals"),
@@ -108,7 +99,7 @@ namespace MonoMod
                 instr => instr.MatchBlt(out returnLabel)
             );
             //Replace with
-            //ModCSOwl.Mod_IsTalkToOwlObjectiveNotComplete()
+            //if (ModCSOwl.Mod_IsTalkToOwlObjectiveNotComplete())
             cursor.RemoveRange(4);
             cursor.Emit(OpCodes.Call, mod_IsTalkToOwlObjectiveNotCompleted);
             cursor.Emit(OpCodes.Brtrue, returnLabel);

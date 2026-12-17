@@ -16,6 +16,9 @@ namespace BlossomTales2
         {
             switch (dialogPointer)
             {
+                case 73:
+                    WitchDialog();
+                    break;
                 case 81:
                     MorklaDialog();
                     break;
@@ -224,6 +227,90 @@ namespace BlossomTales2
             }
         }
 
+        private static void WitchDialog()
+        {
+            //Added case when you don't have a bottle.
+            if (Game1.Globals.Witch_State < 2)
+            {
+                if (Game1.CutSceneController != null && Game1.CutSceneController is CS_WitchHut)
+                {
+                    ((CS_WitchHut)Game1.CutSceneController).DidYouBring();
+                }
+            }
+            else if (Game1.Globals.Witch_State < 3 && Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.jungles_headToTown)
+		    {
+			    Game1.Globals.Witch_State = 3;
+			    Game1.Dialoger.AddLine("Witch: Yes?");
+			    Game1.Dialoger.AddLine("Lily: I need help making <R>Nomnom <R>Juice. <B>Gruff won't let me pass his bridge without it.");
+			    Game1.Dialoger.AddLine("Witch: That putrid troll is always sick. It's what he deserves! He ate my cat, you know!");
+			    Game1.Dialoger.AddLine("Witch: <R>Nomnom <R>Juice is what he calls a <R>Health <R>Potion.");
+		    }
+		    else if (Game1.Globals.Witch_State < 4)
+		    {
+			    if (Mod_HasNotCompletedMorkla())
+			    {
+				    randomLines = new string[4] { "Witch: Please, feel free to use my cauldron anytime.", "Witch: You're too early for the next lesson. Come back later.", "Witch: It's not easy being a witch!", "Witch: Hope everything worked out with <N>Gruff and that <R>Health <R>Potion." };
+				    Game1.Dialoger.AddLine(randomLines[Game1.RandomNumber.Next(randomLines.Length)]);
+			    }
+			    else if (!Game1.Globals.BorrowedJar)
+			    {
+				    if (Game1.CutSceneController != null && Game1.CutSceneController is CS_WitchHut)
+				    {
+					    ((CS_WitchHut)Game1.CutSceneController).continueLessonB();
+				    }
+			    }
+			    else
+			    {
+				    Game1.Globals.Witch_State = 4;
+				    Game1.Dialoger.AddLine("Witch: Hello again, are you back for your second lesson?");
+				    Game1.Dialoger.AddLine("Witch: Before we begin, please return the <B>bottle you borrowed from me.", "returnBottle", new string[2] { "Return bottle", "Can't yet" });
+			    }
+		    }
+		    else if (Game1.Globals.Witch_State == 4)
+		    {
+			    Game1.Dialoger.AddLine("Witch: Before we begin, please return the <B>bottle you borrowed from me.", "returnBottle", new string[2] { "Return bottle", "Can't yet" });
+		    }
+		    else if (Game1.Globals.Witch_State == 5)
+		    {
+			    if (Game1.CutSceneController != null && Game1.CutSceneController is CS_WitchHut)
+			    {
+				    ((CS_WitchHut)Game1.CutSceneController).continueLesson1b();
+			    }
+		    }
+		    else if (Game1.Globals.Witch_State == 6)
+		    {
+			    if (Mod_IsHeadToConstructionNotCompleted())
+			    {
+				    randomLines = new string[4] { "Witch: Please, feel free to use my cauldron anytime.", "Witch: You're too early for the next lesson. Come back later.", "Witch: It's not easy being a witch!", "Witch: You're on quite the adventure, aren't you?" };
+				    Game1.Dialoger.AddLine(randomLines[Game1.RandomNumber.Next(randomLines.Length)]);
+			    }
+			    else
+			    {
+				    Game1.Globals.Witch_State = 7;
+				    Game1.Dialoger.AddLine("Witch: Hello again! Right on time for the third and final lesson.");
+				    Game1.Dialoger.AddLine("Witch: Before we begin, I noticed you aren't actually on my course registry.");
+				    Game1.Dialoger.AddLine("Witch: I don't know how it happened, but you have not paid the course fee.");
+				    Game1.Dialoger.AddLine("Witch: I'm going to need that <Y>150 <Y>gold before we continue.", "payCourseFee", new string[2] { "Pay course fee", "Not right now" });
+			    }
+		    }
+		    else if (Game1.Globals.Witch_State == 7)
+		    {
+			    Game1.Dialoger.AddLine("Witch: I don't know how it happened, but you have not paid the course fee.");
+			    Game1.Dialoger.AddLine("Witch: I'm going to need that <Y>150 <Y>gold before we continue.", "payCourseFee", new string[2] { "Pay course fee", "Not right now" });
+		    }
+		    else if (Game1.Globals.Witch_State == 8)
+		    {
+			    if (Game1.CutSceneController != null && Game1.CutSceneController is CS_WitchHut)
+			    {
+				    ((CS_WitchHut)Game1.CutSceneController).continueLesson3b();
+			    }
+		    }
+		    else if (Game1.Globals.Witch_State == 10)
+		    {
+			    Game1.Dialoger.AddLine("Witch: Hope the lessons I taught you are coming in helpful.");
+		    }
+        }
+
         private static void MorklaDialog()
         {
             if (Mod_ShouldFishCrabs())
@@ -247,10 +334,7 @@ namespace BlossomTales2
             }
             else if (Mod_ShouldPlayLowerMorklaDialog())
             {
-                if(RandomizerSettings.GamePlay.SkipCutscenes)
-                    LineTrigger("lowerMorkla", 0);
-                else
-                    Game1.Dialoger.AddLine("<P>Morkla: You need a key to enter the labyrinth. I ate it long ago.", "lowerMorkla");
+                Mod_LowerMorkla();
             }
             else
             {
@@ -899,30 +983,22 @@ namespace BlossomTales2
 
         private static bool Mod_ShouldFishCrabs()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.jungles_fishCrabsMorkla);
-            else
-                return Game1.Globals.MainQuestObjective == Globaler.MainGameObjective.jungles_fishCrabsMorkla;
+            return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.jungles_fishCrabsMorkla);
         }
 
         private static bool Mod_ShouldPlayLowerMorklaDialog()
         {
-            if(RandomizerSettings.GamePlay.OpenWorldState)
-            {
-                return Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.jungles_fishCrabsMorkla) && !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.jungles_crabsCaughtMorkla);
-            }
-            else
-            {
-                return Game1.Globals.MainQuestObjective == Globaler.MainGameObjective.jungles_crabsCaughtMorkla;
-            }
+            return Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.jungles_fishCrabsMorkla) && !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.jungles_crabsCaughtMorkla);
         }
 
         private static bool Mod_HasNotCompletedMorkla()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.jungles_morklaComplete);
-            else
-                return Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.jungles_morklaComplete;
+            return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.jungles_morklaComplete);
+        }
+
+        private static void Mod_LowerMorkla()
+        {
+            LineTrigger("lowerMorkla", 0);
         }
 
         private static bool Mod_HasReceivedBlacksmithItem()
@@ -932,42 +1008,27 @@ namespace BlossomTales2
 
         private static bool Mod_IsSaveBettyNotCompleted()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_saveBetty);
-            else
-                return Game1.Globals.MainQuestObjective <= Globaler.MainGameObjective.dark_saveBetty;
+            return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_saveBetty);
         }
 
         private static bool Mod_IsHeadToConstructionNotCompleted()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_headToConstruction);
-            else
-                return Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.dark_saveBetty;
+            return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_headToConstruction);
         }
 
         private static void Mod_CompleteHeadToConstructionObjective()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.dark_headToConstruction);
-            else
-                Game1.Globals.MainQuestObjective = Globaler.MainGameObjective.dark_saveBetty;
+            Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.dark_headToConstruction);
         }
 
         private static bool Mod_HasNeverEnteredMonsterton()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_enterTown);
-            else
-                return Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.dark_learnSong;
+            return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_enterTown);
         }
 
         public static bool Mod_IsTalkToOwlObjectiveNotCompleted()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_talkToOwl);
-            else
-                return Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.dark_enterDungeon;
+            return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_talkToOwl);
         }
 
         private static void Mod_PurchaseItem(string itemName, int price)

@@ -7,13 +7,13 @@ namespace BlossomTales2
 {
     public class patch_CS_BossScientist : CS_BossScientist
     {
+        //Private fields so that the code compile
         private Puppet coilLeft;
         private Puppet coilLeftLight;
         private Puppet coilRight;
         private Puppet coilRightLight;
         private Puppet table;
 
-         public extern void orig_changeLevel();
 
         public override void Init()
         {
@@ -53,51 +53,39 @@ namespace BlossomTales2
         {
             Game1.Gui.HideHud = true;
             Game1.player.Direction = 3;
-            if (RandomizerSettings.GamePlay.SkipCutscenes)
-            {
-                tweener.Timer(1f).OnComplete(changeLevel);
-            }
-            else
-            {
-                Game1.Narrator.AddLine("Grandpa: At long last, <B>Lily possessed all three of the fabled key pieces!", 12);
-                Game1.Narrator.AddLine("Grandpa: Well aware of her progress, the <A>Minotaur <A>King began setting his crafty plans in motion.", 12, changeLevel);
-            }
+            Mod_SkipPostFightDialog();
         }
 
         public void changeLevel()
         {
-            if (!RandomizerSettings.GamePlay.SkipCutscenes)
-            {
-                orig_changeLevel();
-                Mod_CompleteScientistObjective();
-                return;
-            }
-
             Game1.player.CamOffset = Vector2.Zero;
             Game1.player.HasMoved = false;
-            //Copy-pasted from CS_GolemForge.loadMap
             Game1.FadeOut = true;
-            Game1.FadeAlpha = 255;
+            Game1.FadeAlpha = 1;
             Game1.TransitionType = Game1.Transitions.FadeBlack;
-            Game1.FadeNewLevelName = "overworld-25x16.tmx";
-            Game1.FadeNewDoorNumber = 1;
-            Game1.FadeNewDoorType = 0;
-            Game1.player.RemovePlayerControls = false;
-            Game1.fadeController.Clear();
-            Mod_CompleteScientistObjective();
-        }
-
-        private void Mod_CompleteScientistObjective()
-        {
-            if(RandomizerSettings.GamePlay.OpenWorldState)
-                Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.dark_fightScientist);
-            else
-                Game1.Globals.MainQuestObjective = Globaler.MainGameObjective.lab_talkToBlacksmith;
+            Mod_SkipMinotaurCutscene();
         }
 
         private bool Mod_HasOpenedBossChest()
         {
             return Game1Extensions.HasLevelPermaObject("Chest");
+        }
+
+        private void Mod_SkipPostFightDialog()
+        {
+            tweener.Timer(1f).OnComplete(changeLevel);
+        }
+
+        private void Mod_SkipMinotaurCutscene()
+        {
+            //Copy-pasted from CS_GolemForge.loadMap
+            Game1.FadeAlpha = 255;
+            Game1.FadeNewLevelName = "overworld-25x16.tmx";
+            Game1.FadeNewDoorNumber = 1;
+            Game1.FadeNewDoorType = 0;
+            Game1.player.RemovePlayerControls = false;
+            Game1.fadeController.Clear();
+            Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.dark_fightScientist);
         }
     }
 }

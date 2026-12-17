@@ -1,6 +1,5 @@
 ﻿using System;
 using BlossomTales2.Extensions;
-using BlossomTales2.Randomizer.mm;
 using Microsoft.Xna.Framework;
 using Mono.Cecil;
 using Mono.Cecil.Cil;
@@ -13,9 +12,11 @@ namespace BlossomTales2
 {
     public class patch_BossCyclops : BossCyclops
     {
+        //Empty constructor for compilation
         public patch_BossCyclops(Vector3 position) : base(position)
         {
         }
+
         [MonoModIgnore]
         [PatchBossCyclopsUpdate]
         public extern void Update(GameTime gameTime);
@@ -25,17 +26,7 @@ namespace BlossomTales2
     {
         public static void Mod_CompleteCyclopsObjective()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-            {
-                Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.lab_enterLabyrinth);
-            }
-            else
-            {
-                if (Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.lab_getMirrorShield)
-                {
-                    Game1.Globals.MainQuestObjective = Globaler.MainGameObjective.lab_getMirrorShield;
-                }
-            }
+            Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.lab_enterLabyrinth);
         }
     }
 }
@@ -53,8 +44,9 @@ namespace MonoMod
             MethodDefinition mod_CompleteCyclopsObjectiveMethod = modBossCyclopsType.FindMethod("Mod_CompleteCyclopsObjective");
 
             ILCursor cursor = new ILCursor(context);
-            //Find
+            //Find L.97
             //if (Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.lab_getMirrorShield)
+            //    Game1.Globals.MainQuestObjective = Globaler.MainGameObjective.lab_getMirrorShield;
             cursor.GotoNext(MoveType.Before,
                 instr => instr.MatchLdsfld("BlossomTales2.Game1", "Globals"),
                 instr => instr.MatchLdfld("BlossomTales2.Globaler", "MainQuestObjective"),
@@ -62,7 +54,7 @@ namespace MonoMod
                 instr => instr.MatchBge(out ILLabel label)
             );
             //Replace with
-            //ModBossCyclops.Mod_CompleteCyclopsObjective()
+            //ModBossCyclops.Mod_CompleteCyclopsObjective();
             cursor.RemoveRange(7);
             cursor.Emit(OpCodes.Call, mod_CompleteCyclopsObjectiveMethod);
         }

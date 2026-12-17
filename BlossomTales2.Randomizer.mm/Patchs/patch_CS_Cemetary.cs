@@ -2,20 +2,16 @@
 using BlossomTales2.Randomizer.mm;
 using Microsoft.Xna.Framework;
 using System.Linq;
+using System.Reflection;
 
 namespace BlossomTales2
 {
     internal class patch_CS_Cemetery : CS_Cemetery
     {
+        //Private fields to make the code compile.
         private Puppet lanternGuy;
         private Puppet doorPuppet;
         private Puppet ghostDrink;
-
-        public extern void orig_Init();
-        public extern void orig_wakeUpLanternGuy();
-        public extern void orig_giveLantern();
-        public extern void orig_openDoor();
-        public extern void orig_runOff();
 
         public override void Init()
         {
@@ -36,6 +32,8 @@ namespace BlossomTales2
             Mod_HandleDoorAndTorches();
         }
 
+        //Rework of the original Init to handle the door and torches,
+        //because the original code was very coupled with the progression.
         private void Mod_HandleDoorAndTorches()
         {
             if (!Game1Extensions.HasLevelPermaObject("tombDoor"))
@@ -68,6 +66,8 @@ namespace BlossomTales2
             }
         }
 
+        //Rework of the original Init to handle the lantern guy,
+        //because the original code was very coupled with the progression.
         private void Mod_HandleLanternGuy()
         {
             if (!Game1Extensions.HasLevelPermaObject("lanternGuy"))
@@ -86,15 +86,13 @@ namespace BlossomTales2
 
         public void wakeUpLanternGuy()
         {
-            if (RandomizerSettings.GamePlay.SkipCutscenes)
-                giveLantern();
-            else
-                orig_wakeUpLanternGuy();
+            //Skip dialog
+            Game1.player.RemovePlayerControls = true;
+            giveLantern();
         }
 
         public void giveLantern()
         {
-            Game1.player.RemovePlayerControls = true;
             lanternGuy.play("stand");
             Mod_GiveLanternItem();
             for (int i = 0; i < Game1.CurrentLevel.Lights.Count; i++)
@@ -106,19 +104,10 @@ namespace BlossomTales2
             }
 
             EraseNPCStuff();
-            if (RandomizerSettings.GamePlay.SkipCutscenes)
-            {
-                tweener.Timer(2f).OnComplete(runOff);
-            }
-            else
-            {
-                tweener.Timer(2f).OnComplete(delegate
-                {
-                    Game1.Dialoger.AddLine("Traveler: I'm getting out of here before you wake up something truly terrifying!", runOff);
-                });
-            }
+            Mod_SkipLanternDialog();
         }
 
+        public extern void orig_runOff();
         public void runOff()
         {
             orig_runOff();
@@ -131,35 +120,26 @@ namespace BlossomTales2
             Game1Extensions.AddLevelPermaObject(lanternGuy.name, lanternGuy.getPosition());
         }
 
+        private void Mod_SkipLanternDialog()
+        {
+            tweener.Timer(2f).OnComplete(runOff);
+        }
+
+        public extern void orig_openDoor();
         private void openDoor()
         {
             Globaler.MainGameObjective mainGameObjective = Game1.Globals.MainQuestObjective;
             orig_openDoor();
 
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                Game1.Globals.MainQuestObjective = mainGameObjective;
+            Game1.Globals.MainQuestObjective = mainGameObjective;
             Game1Extensions.AddLevelPermaObject(doorPuppet.name, doorPuppet.getPosition());
         }
 
-        //TODO: Find a way to call base method, without reflection if possible.
+        //This method exists only to make the code compile.
+        private extern void orig_EraseNPCStuff();
         private void EraseNPCStuff()
         {
-            for (int i = 0; i < Game1.CurrentLevel.LevelObjects.Count; i++)
-            {
-                if (Game1.CurrentLevel.LevelObjects[i] is CollisionRect && Game1.CurrentLevel.LevelObjects[i].Position.X == 1004f && Game1.CurrentLevel.LevelObjects[i].Position.Z == 672f)
-                {
-                    Game1.CurrentLevel.LevelObjects.RemoveAt(i);
-                    i--;
-                }
-            }
-
-            for (int j = 0; j < Game1.CurrentLevel.Lights.Count; j++)
-            {
-                if (Game1.CurrentLevel.Lights[j].position.X == 740f)
-                {
-                    Game1.CurrentLevel.Lights.RemoveAt(j);
-                }
-            }
+            orig_EraseNPCStuff();
         }
 
         public void giveEnergyPiece()
@@ -171,7 +151,6 @@ namespace BlossomTales2
 
         private void Mod_GiveGhostItem()
         {
-
             RandomizerSingleton.Instance.GiveItemAtLocation(ghostDrink.name, Vector3.Zero);
         }
     }

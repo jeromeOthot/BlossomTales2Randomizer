@@ -1,11 +1,11 @@
 ﻿using BlossomTales2.Extensions;
-using BlossomTales2.Randomizer.mm;
 using Microsoft.Xna.Framework;
 
 namespace BlossomTales2
 {
     public class patch_CS_VampireBoss : CS_VampireBoss
     {
+        //Private fields to make the code compile.
         private bool inited;
         private Puppet coffinOpen;
 
@@ -46,10 +46,7 @@ namespace BlossomTales2
 
         private bool Mod_HasNotCompletedVampireObjective()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_headToVlad);
-            else
-                return Game1.Globals.MainQuestObjective <= Globaler.MainGameObjective.dark_headToVlad;
+            return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_headToVlad);
         }
 
         private bool Mod_HasOpenedChest()

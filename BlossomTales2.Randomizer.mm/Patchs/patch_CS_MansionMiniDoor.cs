@@ -1,7 +1,4 @@
-﻿// Licensed to the .NET Foundation under one or more agreements.
-// The .NET Foundation licenses this file to you under the MIT license.
-
-using System;
+﻿using System;
 using BlossomTales2.Extensions;
 using BlossomTales2.Randomizer.mm;
 using Microsoft.Xna.Framework;
@@ -16,11 +13,10 @@ namespace BlossomTales2
 {
     public class patch_CS_MansionMiniDoor : CS_MansionMiniDoor
     {
+        //Private fields to make the code compile.
         private Puppet door;
         private int doorState;
         private bool checkRect = true;
-
-        public extern void orig_Init();
 
         public override void Init()
         {
@@ -42,10 +38,7 @@ namespace BlossomTales2
 
         private bool Mod_IsMansionMiniBossDoorOpened()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_openMiniBossDoor);
-            else
-                return Game1.Globals.MainQuestObjective > Globaler.MainGameObjective.dark_openMiniBossDoor;
+            return Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_openMiniBossDoor);
         }
     }
 
@@ -53,10 +46,7 @@ namespace BlossomTales2
     {
         public static void Mod_CompleteOpenMiniDoor()
         {
-            if(RandomizerSettings.GamePlay.OpenWorldState)
-                Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.dark_openMiniBossDoor);
-            else
-                Game1.Globals.MainQuestObjective = Globaler.MainGameObjective.dark_headToVlad;
+            Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.dark_openMiniBossDoor);
         }
     }
 }
@@ -74,7 +64,7 @@ namespace MonoMod
             MethodDefinition mod_CompleteOpenMiniDoorMethod = modCSMansionMiniDoorType.FindMethod("Mod_CompleteOpenMiniDoor");
 
             ILCursor cursor = new ILCursor(context);
-            //Find
+            //Find L.66
             //Game1.Globals.MainQuestObjective = Globaler.MainGameObjective.dark_headToVlad;
             cursor.GotoNext(MoveType.Before,
                 instr => instr.MatchLdsfld("BlossomTales2.Game1", "Globals"),
@@ -82,7 +72,7 @@ namespace MonoMod
                 instr => instr.MatchStfld("BlossomTales2.Globaler", "MainQuestObjective")
             );
             //Replace with
-            //ModCSMansionMiniDoor.Mod_CompleteOpenMiniDoor()
+            //ModCSMansionMiniDoor.Mod_CompleteOpenMiniDoor();
             cursor.RemoveRange(3);
             cursor.Emit(OpCodes.Call, mod_CompleteOpenMiniDoorMethod);
         }

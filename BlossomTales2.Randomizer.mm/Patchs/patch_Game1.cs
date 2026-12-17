@@ -181,9 +181,7 @@ namespace BlossomTales2
     {
         public static bool Mod_ShouldLoadDarklandsParty()
         {
-            return RandomizerSettings.GamePlay.OpenWorldState
-                ? Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_fightScientist)
-                : Game1.Globals.MainQuestObjective > Globaler.MainGameObjective.dark_fightScientist;
+            return Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_fightScientist);
         }
     }
 }
@@ -235,7 +233,8 @@ namespace MonoMod
                 instr => instr.MatchNewobj<CS_CanyonBard>()
             );
 
-            //Remove Globals.MainQuestObjective <= Globaler.MainGameObjective.canyons_headToBard
+            //Remove this part in the line above
+            //&& Game1.Globals.MainQuestObjective <= Globaler.MainGameObjective.canyons_headToBard
             cursor.Index -= 4;
             cursor.RemoveRange(4);
         }
@@ -248,7 +247,8 @@ namespace MonoMod
                 instr => instr.MatchNewobj<CS_Falcon>()
             );
 
-            //Remove !Game1.player.Inventory.Contains(EquipableItem.ItemList.Falcon)
+            //Remove this part in the line above
+            //&& !Game1.player.Inventory.Contains(EquipableItem.ItemList.Falcon)
             cursor.Index -= 5;
             cursor.RemoveRange(5);
         }
@@ -263,6 +263,11 @@ namespace MonoMod
             cursor.GotoNext(MoveType.Before,
                 instr => instr.MatchCall("Microsoft.Xna.Framework.Game", "get_IsActive"));
 
+            //Remove these lines that check if the current window is active.
+            //else if (this.IsActive)
+            //{
+            //    if (!Game1.IsActiveWindow || Game1.SteamOverlayShowing)
+            //        return;
             cursor.Index -= 9;
             cursor.RemoveRange(15);
         }

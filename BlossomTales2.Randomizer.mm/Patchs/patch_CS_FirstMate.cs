@@ -1,12 +1,10 @@
 ﻿using BlossomTales2.Extensions;
-using BlossomTales2.Randomizer.mm;
 using Microsoft.Xna.Framework;
 
 namespace BlossomTales2
 {
     internal class patch_CS_FirstMate : CS_FirstMate
     {
-
         public override void Init()
         {
             if (Mod_ShouldStartMonkeyFight())
@@ -19,16 +17,18 @@ namespace BlossomTales2
                 Game1.player.EnteringDoor = false;
                 Game1.player.EnteringDoorAmount = 0;
                 tweener.Timer(0.5f).OnComplete(closeGate);
-                tweener.Timer(1.2f).OnComplete(firstDialog);
+                tweener.Timer(1.2f).OnComplete(Mod_SkipCutscene);
             }
         }
 
-        public bool Mod_ShouldStartMonkeyFight()
+        private bool Mod_ShouldStartMonkeyFight()
         {
-            if (RandomizerSettings.GamePlay.OpenWorldState)
-                return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.jungles_getBombs);
-            else
-                return Game1.Globals.MainQuestObjective <= Globaler.MainGameObjective.jungles_getBombs;
+            return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.jungles_getBombs);
+        }
+
+        private void Mod_SkipCutscene()
+        {
+            goPlayer();
         }
     }
 }
