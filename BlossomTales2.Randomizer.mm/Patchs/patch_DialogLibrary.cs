@@ -36,6 +36,9 @@ namespace BlossomTales2
                 case 109:
                     FarmerConnyDialog();
                     break;
+                case 145:
+                    TrollHunterDialog();
+                    break;
                 case 175:
                     ChipmunkKingDialog();
                     break;
@@ -415,6 +418,31 @@ namespace BlossomTales2
             }
         }
 
+        private static void TrollHunterDialog()
+        {
+            if (Game1.Globals.trollHunterState == 0)
+			{
+				Game1.Globals.trollHunterState = 1;
+                //Removed some dialogs.
+				Game1.Dialoger.AddLine("Hunter Conner: Return to me when you've caught the beastly troll! Now then, I have some weenies to roast!");
+			}
+			else if (Game1.Globals.trollHunterState == 1)
+			{
+				randomLines = new string[4] { "Hunter Conner: You must be silent as a mouse and quick as a catch the troll! Be sure to have your wits about you!", "Hunter Conner: Every time I get close to the wild troll, he vanishes like a puff of smoke!", "Hunter Conner: If you can catch the elusive troll, I will create a very powerful <R>Bow for you!", "Hunter Conner: Search the areas around my camp for the beast. I know he must be somewhere nearby." };
+				Game1.Dialoger.AddLine(randomLines[Game1.RandomNumber.Next(randomLines.Length)]);
+			}
+			else if (Game1.Globals.trollHunterState == 2)
+			{
+				Game1.Globals.trollHunterState = 3;
+                Mod_HunterGiveTribow();
+            }
+			else if (Game1.Globals.trollHunterState == 3)
+			{
+				randomLines = new string[3] { "Hunter Conner: Dunker and I are going to roast some weenies later!", "Hunter Conner: Who'd ever thought I'd be friends with a troll!", "Hunter Conner: Oi! Dunker, my lad! Let's go fishing later!" };
+				Game1.Dialoger.AddLine(randomLines[Game1.RandomNumber.Next(randomLines.Length)]);
+			}
+        }
+
         private static void ChipmunkKingDialog()
         {
             const string mod_giveChipmunkItemEvent = "giveChipmunkItem";
@@ -755,6 +783,11 @@ namespace BlossomTales2
         {
             Game1.player.ChangeGoldAmountReflection(price * -1);
             RandomizerSingleton.Instance.GiveItemAtLocation(itemName, Vector3.Zero);
+        }
+
+        private static void Mod_HunterGiveTribow()
+        {
+            LineTrigger("giveTriBow",0);
         }
     }
 }
