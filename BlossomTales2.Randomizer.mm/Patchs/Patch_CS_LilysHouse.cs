@@ -95,6 +95,7 @@ namespace BlossomTales2
             Game1.Globals.blossomInvasionState = 2;
             Game1.Globals.Engineer_State = 1;
             Game1.Globals.Stan_State = 1;
+            Game1.Globals.FishTrader_State = 1;
         }
     }
 }
