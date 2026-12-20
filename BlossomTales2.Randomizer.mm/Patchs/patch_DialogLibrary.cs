@@ -51,6 +51,9 @@ namespace BlossomTales2
                 case 175:
                     ChipmunkKingDialog();
                     break;
+                case 209:
+                    GhostBenjaminDialog();
+                    break;
                 case 210:
                     GhostRoseDialog();
                     break;
@@ -514,6 +517,29 @@ namespace BlossomTales2
                     "Chipmunk King: The realm of the Chipmunks has been restored by your donation of <R>100 <R>Apples!"
                 };
                 Game1.Dialoger.AddLine(randomLines[Game1.RandomNumber.Next(randomLines.Length)]);
+            }
+        }
+
+        private static void GhostBenjaminDialog()
+        {
+            //Moved quest completion to the top to skip first dialog.
+            if (Mod_CanCompleteGhostBenjaminQuest())
+            {
+                Game1.Dialoger.AddLine("Benjamin: A deal is a deal! May my <G>Energy <G>Crystal serve you well in your future adventures.", "removeGgiveC");
+            }
+            else if (Game1.Globals.Benjamin_State == 0)
+            {
+                Game1.Globals.Benjamin_State = 1;
+                //Removed dialogs
+                Game1.Dialoger.AddLine("Benjamin: If you fetch me <D>10 <D>Blue <D>Gems I would be willing to part with my precious rare <G>Energy <G>Crystal!");
+            }
+            else if (Game1.Globals.Benjamin_State == 10)
+            {
+                Game1.Dialoger.AddLine("Benjamin: Thanks for the trade.");
+            }
+            else
+            {
+                Game1.Dialoger.AddLine("Benjamin: Did you get me <D>10 <D>Blue <D>Gems?");
             }
         }
 
