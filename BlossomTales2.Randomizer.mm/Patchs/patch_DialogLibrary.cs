@@ -36,6 +36,12 @@ namespace BlossomTales2
                 case 109:
                     FarmerConnyDialog();
                     break;
+                case 140:
+                    CampCupGameDialog();
+                    break;
+                case 141:
+                    WinCampCupGameDialog();
+                    break;
                 case 145:
                     TrollHunterDialog();
                     break;
@@ -391,6 +397,32 @@ namespace BlossomTales2
             {
                 Game1.Dialoger.AddLine("Farmer Conny: Now I can finally get back to work.");
             }
+        }
+
+        private static void CampCupGameDialog()
+        {
+            if (Game1.Globals.CampCups_State == 0)
+            {
+                //Removed dialogs.
+                Game1.Dialoger.AddLine("Carnival Worker: Only <Y>15 <Y>gold <Y>coins to play.", "camp_cups_intro", new string[2] { "Play", "No" });
+            }
+            else if (Game1.Globals.CampCups_State == 1)
+            {
+                Game1.Dialoger.AddLine("Carnival Worker: You have to select a cup.");
+            }
+            else if (Game1.Globals.CampCups_State == 2)
+            {
+                Game1.Dialoger.AddLine("Carnival Worker: Want to try again? Only another <Y>15 <Y>gold <Y>coins.", "camp_cups_again", new string[2] { "Play", "No" });
+            }
+            else if (Game1.Globals.CampCups_State == 10)
+            {
+                Game1.Dialoger.AddLine("Carnival Worker: I give up, you are the best.");
+            }
+        }
+
+        private static void WinCampCupGameDialog()
+        {
+            Mod_GiveCupItem();
         }
 
         private static void TrollHunterDialog()
@@ -772,6 +804,11 @@ namespace BlossomTales2
         private static void Mod_SkipFarmerItemDialog()
         {
             LineTrigger("giveFarmerItem", 0);
+        }
+
+        private static void Mod_GiveCupItem()
+        {
+            LineTrigger("camp_cups_goldcoin", 0);
         }
     }
 }
