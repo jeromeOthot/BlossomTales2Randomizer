@@ -373,20 +373,15 @@ namespace BlossomTales2
 
         private static void FarmerConnyDialog()
         {
-            const string mod_giveFarmerItemFlag = "giveFarmerItem";
-
             if (Game1.Globals.SpiderFarmer_State < 2)
             {
                 Game1.Dialoger.AddLine("Farmer Conny: Those dag nabbit spiders!");
-                Game1.Dialoger.AddLine(
-                    "Farmer Conny: I had to move all my chickens inside the mill or they'd be eaten!");
+                Game1.Dialoger.AddLine("Farmer Conny: I had to move all my chickens inside the mill or they'd be eaten!");
             }
             else if (Game1.Globals.SpiderFarmer_State == 2)
             {
                 Game1.Globals.SpiderFarmer_State = 3;
-                Game1.Dialoger.AddLine("Farmer Conny: You did it! Oh, I am so glad!");
-                Game1.Dialoger.AddLine("Farmer Conny: Please, take this as a token of my appreciation.",
-                    mod_giveFarmerItemFlag);
+                Mod_SkipFarmerItemDialog();
             }
             else if (Game1.Globals.SpiderFarmer_State == 3)
             {
@@ -772,6 +767,11 @@ namespace BlossomTales2
         private static void Mod_SkipGiveBowDialog()
         {
             LineTrigger("giveBow",0);
+        }
+
+        private static void Mod_SkipFarmerItemDialog()
+        {
+            LineTrigger("giveFarmerItem", 0);
         }
     }
 }
