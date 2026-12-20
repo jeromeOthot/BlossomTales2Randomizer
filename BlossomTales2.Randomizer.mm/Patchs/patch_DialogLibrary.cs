@@ -648,7 +648,6 @@ namespace BlossomTales2
 
         private static void GiveAcorns()
         {
-            Game1.Globals.TreeLord_State = 1;
             GiveNpcItem("treeLordGiftAcorns");
         }
 
