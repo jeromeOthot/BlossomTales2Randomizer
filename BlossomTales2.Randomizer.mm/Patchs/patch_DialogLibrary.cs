@@ -451,7 +451,7 @@ namespace BlossomTales2
         private static void GhostRejuvPotionDialog()
         {
             //Mod moved item check to top to skip dialog.
-            if (Game1.player.Inventory.Contains(EquipableItem.ItemList.Jar_Resurrection))
+            if (Mod_CanCompleteGhostRejuvQuest())
             {
                 ((CS_Cemetery)Game1.CutSceneController).rejuvPotionFound();
             }
@@ -546,7 +546,7 @@ namespace BlossomTales2
         private static void GhostRoseDialog()
         {
             //Mod move the give necklace to the top to skip dialogs.
-            if (Game1.player.Inventory_NE.Contains(EquipableItem.ItemList.HeartNecklace))
+            if (Mod_CanCompleteGhostRoseQuest())
             {
                 Mod_SkipGhostRoseRewardDialog();
             }
@@ -886,6 +886,21 @@ namespace BlossomTales2
         private static void Mod_SkipGhostRoseRewardDialog()
         {
             LineTrigger("removeNgiveH", 0);
+        }
+
+        private static bool Mod_CanCompleteGhostRejuvQuest()
+        {
+            return Game1.Globals.ghostRejuvPotionState < 2 && Game1.player.Inventory.Contains(EquipableItem.ItemList.Jar_Resurrection);
+        }
+
+        private static bool Mod_CanCompleteGhostBenjaminQuest()
+        {
+            return Game1.Globals.Benjamin_State < 10 && Game1.player.Count_Gems > 9;
+        }
+
+        private static bool Mod_CanCompleteGhostRoseQuest()
+        {
+            return Game1.Globals.Rose_State < 10 && Game1.player.Inventory_NE.Contains(EquipableItem.ItemList.HeartNecklace);
         }
     }
 }
