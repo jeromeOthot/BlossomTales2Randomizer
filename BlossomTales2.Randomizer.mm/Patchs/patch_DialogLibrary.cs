@@ -243,19 +243,15 @@ namespace BlossomTales2
         {
             if (Mod_IsSaveBettyNotCompleted())
             {
-                Game1.Dialoger.AddLine("Barb: Oh, hey! Sorry, but the bridge is out!");
-                Game1.Dialoger.AddLine("Barb: My co-worker Betty disappeared, and she had all the nails!");
-                Game1.Dialoger.AddLine("Barb: Please, Miss Knight! Find Betty so we can finish the bridge!");
+                //Removed some dialogs
                 if (Mod_IsHeadToConstructionNotCompleted())
                 {
-                    Game1.Dialoger.AddLine(
-                        "Barb: I saw her last just <R>South of here poking around a cave! Please hurry!", "updateMap");
+                    Game1.Dialoger.AddLine("Barb: I saw her last just <R>South of here poking around a cave! Please hurry!", "updateMap");
                     Mod_CompleteHeadToConstructionObjective();
                 }
                 else
                 {
-                    Game1.Dialoger.AddLine(
-                        "Barb: I saw her last just <R>South of here poking around a cave! Please hurry!");
+                    Game1.Dialoger.AddLine("Barb: I saw her last just <R>South of here poking around a cave! Please hurry!");
                 }
             }
             else
