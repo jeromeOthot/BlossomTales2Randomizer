@@ -351,18 +351,7 @@ namespace BlossomTales2
         {
             if (Game1.player.ghostTimer > 0 && Mod_HasNeverEnteredMonsterton())
             {
-                if (Game1.Globals.lastGhoulixerLevelName == Game1.LevelName && Game1.player.ghostTimer > 10000)
-                {
-                    Game1.Dialoger.AddLine("Ghost Guard: Oh my gosh! I just saw you die!!!");
-                    Game1.Dialoger.AddLine("Ghost Guard: That was quite the specter-cle! But don't panic; death is just a part of life — or soul they say.");
-                    Game1.Dialoger.AddLine("Ghost Guard: Please, come in, come in. You boo-long with us now!", "moveGhostGuard");
-                }
-                else
-                {
-                    Game1.Dialoger.AddLine("Ghost Guard: Greetings. Woke up on the wrong side of the grass, did ya?");
-                    Game1.Dialoger.AddLine("Ghost Guard: It's OK because now you're one of us!");
-                    Game1.Dialoger.AddLine("Ghost Guard: You are one of us, right?", "ghostGuard", new string[2] { "BoOoOoOo!", "Ooooohhhh!" });
-                }
+                Mod_SkipGhostGuardDialog();
             }
             else if (Mod_HasNeverEnteredMonsterton())
             {
@@ -809,6 +798,11 @@ namespace BlossomTales2
         private static void Mod_GiveCupItem()
         {
             LineTrigger("camp_cups_goldcoin", 0);
+        }
+
+        private static void Mod_SkipGhostGuardDialog()
+        {
+            LineTrigger("moveGhostGuard", 0);
         }
     }
 }
