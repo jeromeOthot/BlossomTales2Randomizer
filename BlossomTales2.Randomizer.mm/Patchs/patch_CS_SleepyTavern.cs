@@ -7,9 +7,34 @@ namespace BlossomTales2
     public class patch_CS_SleepyTavern : CS_SleepyTavern
     {
         //Private fields to make the code compile.
+        private Puppet sleepyGuy;
+        private Puppet Z;
+        private Puppet Zz;
+        private Puppet Zzz;
         private Puppet bard;
         private bool showSheet;
         private bool shownotes;
+
+        public void wakeUp()
+        {
+            Game1.Globals.sleepyManState = 1;
+            tweener.CancelAndComplete();
+            Z.Alive = false;
+            Zz.Alive = false;
+            Zzz.Alive = false;
+            sleepyGuy.play("idleDown");
+            sleepyGuy.jump();
+            sleepyGuy.bounce();
+            tweener.Timer(1f).OnComplete(delegate
+            {
+                Game1.Dialoger.AddLine("Rumple: Oh hey! I feel so refreshed!");
+                //Removed dialogs
+                if (!Game1.player.Inventory.Contains(EquipableItem.ItemList.Shovel))
+                {
+                    Game1.Dialoger.AddLine("Rumple: Whoa now! You don't have a <R>Shovel! You're going to need one, kid!");
+                }
+            });
+        }
 
         internal void bardDialog()
         {
