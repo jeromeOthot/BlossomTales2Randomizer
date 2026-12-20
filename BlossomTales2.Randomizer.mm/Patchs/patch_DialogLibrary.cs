@@ -48,6 +48,9 @@ namespace BlossomTales2
                 case 175:
                     ChipmunkKingDialog();
                     break;
+                case 210:
+                    GhostRoseDialog();
+                    break;
                 default:
                     orig_NPC_RunLine(number, dialogPointer, position);
                     break;
@@ -488,6 +491,29 @@ namespace BlossomTales2
             }
         }
 
+        private static void GhostRoseDialog()
+        {
+            //Mod move the give necklace to the top to skip dialogs.
+            if (Game1.player.Inventory_NE.Contains(EquipableItem.ItemList.HeartNecklace))
+            {
+                Mod_SkipGhostRoseRewardDialog();
+            }
+            else if (Game1.Globals.Rose_State == 0)
+            {
+                Game1.Globals.Rose_State = 1;
+                Game1.Dialoger.AddLine("Rose: Oh no! Where is it?! I've lost my <R>Heart <R>Shaped <R>Necklace!");
+                //Removed dialogs.
+            }
+            else if (Game1.Globals.Rose_State == 10)
+            {
+                Game1.Dialoger.AddLine("Rose: Thank you so much for returning my necklace.");
+            }
+            else
+            {
+                Game1.Dialoger.AddLine("Rose: Have you found my <R>Heart <R>Shaped <R>Necklace? I threw it in the ocean just <R>South of here.");
+            }
+        }
+
         private static void BuyItemEvent(string Event, int choice)
         {
             switch (choice)
@@ -803,6 +829,11 @@ namespace BlossomTales2
         private static void Mod_SkipGhostGuardDialog()
         {
             LineTrigger("moveGhostGuard", 0);
+        }
+
+        private static void Mod_SkipGhostRoseRewardDialog()
+        {
+            LineTrigger("removeNgiveH", 0);
         }
     }
 }
