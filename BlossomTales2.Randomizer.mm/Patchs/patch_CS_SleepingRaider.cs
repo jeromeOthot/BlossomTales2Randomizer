@@ -14,6 +14,7 @@ namespace BlossomTales2
     public class patch_CS_SleepingRaider : CS_SleepingRaider
     {
         //Private fields so that the code compile
+        private Puppet sleepingRaider;
         private Puppet bard;
         private bool showSheet;
         private bool shownotes;
@@ -21,6 +22,20 @@ namespace BlossomTales2
         [MonoModIgnore]
         [PatchCSSleepingRaiderInit]
         public extern override void Init();
+
+        internal void talkBard()
+        {
+            Game1.SwitchBGMusic("stop");
+            Game1.Gui.HideHud = true;
+            Game1.player.LockPosition = true;
+            Game1.player.LockDirection = true;
+            Game1.player.RemovePlayerControls = true;
+            if (Game1.player.ghostTimer > 0)
+            {
+                Game1.player.DeGhostMe();
+            }
+            Mod_SkipPreLessonDialog();
+        }
 
         public void startLesson()
         {
@@ -43,6 +58,23 @@ namespace BlossomTales2
             jumpOff();
         }
 
+        public void bardTalkLast()
+        {
+            bard.play("kill");
+            NPC_2 nPC_ = new NPC_2(bard.getPosition());
+            nPC_.IDNumber = 48;
+            nPC_.linePointer = 115;
+            nPC_.Se = bard.Se;
+            Game1.CurrentLevel.LevelObjects.Add(nPC_);
+            sleepingRaider.play("kill");
+            NPC_2 nPC_2 = new NPC_2(sleepingRaider.getPosition());
+            nPC_2.IDNumber = 45;
+            nPC_2.linePointer = 114;
+            nPC_2.Se = sleepingRaider.Se;
+            Game1.CurrentLevel.LevelObjects.Add(nPC_2);
+            Mod_SkipLastDialog();
+        }
+
         public void goPlayer()
         {
             focusCam = false;
@@ -55,6 +87,16 @@ namespace BlossomTales2
             Game1.SwitchBGMusic();
             Game1.player.HasMoved = false;
             Game1.player.CamOffset = Vector2.Zero;
+        }
+
+        private void Mod_SkipPreLessonDialog()
+        {
+            startLesson();
+        }
+
+        private void Mod_SkipLastDialog()
+        {
+            goPlayer();
         }
 
         private void Mod_GiveSong()
