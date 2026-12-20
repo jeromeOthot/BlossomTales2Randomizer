@@ -45,6 +45,9 @@ namespace BlossomTales2
                 case 145:
                     TrollHunterDialog();
                     break;
+                case 169:
+                    GhostRejuvPotionDialog();
+                    break;
                 case 175:
                     ChipmunkKingDialog();
                     break;
@@ -440,6 +443,29 @@ namespace BlossomTales2
 				randomLines = new string[3] { "Hunter Conner: Dunker and I are going to roast some weenies later!", "Hunter Conner: Who'd ever thought I'd be friends with a troll!", "Hunter Conner: Oi! Dunker, my lad! Let's go fishing later!" };
 				Game1.Dialoger.AddLine(randomLines[Game1.RandomNumber.Next(randomLines.Length)]);
 			}
+        }
+
+        private static void GhostRejuvPotionDialog()
+        {
+            //Mod moved item check to top to skip dialog.
+            if (Game1.player.Inventory.Contains(EquipableItem.ItemList.Jar_Resurrection))
+            {
+                ((CS_Cemetery)Game1.CutSceneController).rejuvPotionFound();
+            }
+            else if (Game1.Globals.ghostRejuvPotionState == 0)
+            {
+                Game1.Globals.ghostRejuvPotionState = 1;
+                //Removed dialog
+                Game1.Dialoger.AddLine("Ghost: Please! Oh please! Would you go and find me a <R>Rejuvenation <R>Potion so that I may return to life?");
+            }
+            else if (Game1.Globals.ghostRejuvPotionState == 1 && !Game1.player.Inventory.Contains(EquipableItem.ItemList.Jar_Resurrection))
+            {
+                Game1.Dialoger.AddLine("Ghost: Please! Oh please! Would you go and find me a <R>Rejuvenation <R>Potion so that I may return to life?");
+            }
+            else if (Game1.Globals.ghostRejuvPotionState == 2)
+            {
+                Game1.Dialoger.AddLine("Villager: Thank you again! It feels good to be alive!!!");
+            }
         }
 
         private static void ChipmunkKingDialog()
