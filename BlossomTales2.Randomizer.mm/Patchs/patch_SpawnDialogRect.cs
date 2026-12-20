@@ -34,10 +34,9 @@ namespace MonoMod
             //Find L.102
             //Game1.Dialoger.AddLine("Ghost: A living soul to hear our song!");
             cursor.GotoNext(MoveType.Before,
+                instr => instr.MatchLdsfld("BlossomTales2.Game1", "Dialoger"),
                 instr => instr.MatchLdstr("Ghost: A living soul to hear our song!")
             );
-            //move to the first instruction of the section
-            cursor.Index -= 1;
             //Remove both
             //Game1.Dialoger.AddLine("Ghost: A living soul to hear our song!");
             //Game1.Dialoger.AddLine("Ghost: Sing along with us, Miss Knight!");
