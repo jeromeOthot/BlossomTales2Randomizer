@@ -9,6 +9,15 @@ namespace BlossomTales2
         //Private field to make code compile.
         private Puppet lily;
 
+        public extern void orig_lowerLilyInShip();
+        public void lowerLilyInShip()
+        {
+            orig_lowerLilyInShip();
+
+            //Randomize enemies instead of choosing.
+            foreach (Enemy enemy in Game1.CurrentLevel.Enemies)
+                enemy.Row = Game1.RandomNumber.Next(0,2);
+        }
 
         [MonoModPatch("<lowerLilyInShip>b__7_1")]
         public void lowerLilyInShipLambda()
