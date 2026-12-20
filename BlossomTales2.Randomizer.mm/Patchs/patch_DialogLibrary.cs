@@ -106,6 +106,7 @@ namespace BlossomTales2
                 case "race_crystal":
                     GiveRaceCrystalEvent();
                     break;
+                case "treeLord_help":
                 case "treeLord_giveSeeds":
                     GiveAcorns();
                     break;

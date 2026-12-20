@@ -1,4 +1,3 @@
-using System;
 using BlossomTales2.Extensions;
 using BlossomTales2.Randomizer.mm;
 using Microsoft.Xna.Framework;
@@ -7,12 +6,11 @@ namespace BlossomTales2
 {
     public class patch_CS_TreeLord : CS_TreeLord
     {
-
         internal void treeLordSpeak()
         {
             if (!Mod_HaveReceivedSeedItem())
             {
-                Game1.Dialoger.AddLine("Tree Lord: Lo and behold, a true knight blessed by King Orchid himself. Have you come to aid me?", "treeLord_help", new string[2] { "Yes", "No" });
+                Mod_SkipSeedDialog();
             }
             else if (Mod_HaveNotPlantedAllTrees())
             {
@@ -21,7 +19,7 @@ namespace BlossomTales2
             }
             else if (Game1.Globals.TreeLord_State == 10)
             {
-                Game1.Dialoger.AddLine("Tree Lord: Excellent work! My kind now has a fighting chance. Please accept this with my blessing, knight.", giveHeart);
+                Mod_SkipHeartDialog();
             }
             else if (Game1.Globals.TreeLord_State == 11)
             {
@@ -49,6 +47,16 @@ namespace BlossomTales2
         private bool Mod_HaveNotPlantedAllTrees()
         {
             return Game1.Globals.TreeLord_State < 10;
+        }
+
+        private void Mod_SkipSeedDialog()
+        {
+            DialogLibrary.LineTrigger("treeLord_help", 1);
+        }
+
+        private void Mod_SkipHeartDialog()
+        {
+            giveHeart();
         }
     }
 }
