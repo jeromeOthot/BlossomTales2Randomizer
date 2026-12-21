@@ -201,14 +201,13 @@ namespace BlossomTales2
 			    {
 				    Game1.Globals.Witch_State = 7;
 				    Game1.Dialoger.AddLine("Witch: Hello again! Right on time for the third and final lesson.");
-				    Game1.Dialoger.AddLine("Witch: Before we begin, I noticed you aren't actually on my course registry.");
-				    Game1.Dialoger.AddLine("Witch: I don't know how it happened, but you have not paid the course fee.");
+				    //Removed dialogs
 				    Game1.Dialoger.AddLine("Witch: I'm going to need that <Y>150 <Y>gold before we continue.", "payCourseFee", new string[2] { "Pay course fee", "Not right now" });
 			    }
 		    }
 		    else if (Game1.Globals.Witch_State == 7)
 		    {
-			    Game1.Dialoger.AddLine("Witch: I don't know how it happened, but you have not paid the course fee.");
+			    //Removed dialogs
 			    Game1.Dialoger.AddLine("Witch: I'm going to need that <Y>150 <Y>gold before we continue.", "payCourseFee", new string[2] { "Pay course fee", "Not right now" });
 		    }
 		    else if (Game1.Globals.Witch_State == 8)
