@@ -36,6 +36,9 @@ namespace BlossomTales2
                 case 109:
                     FarmerConnyDialog();
                     break;
+                case 116:
+                    CanyonArchaeologistDialog();
+                    break;
                 case 125:
                     ColiseumClerkDialog();
                     break;
@@ -400,6 +403,43 @@ namespace BlossomTales2
             {
                 Game1.Dialoger.AddLine("Farmer Conny: Now I can finally get back to work.");
             }
+        }
+
+        private static void CanyonArchaeologistDialog()
+        {
+            if (Game1.Globals.Archaeologist_State == 0)
+			{
+				Game1.Globals.Archaeologist_State = 1;
+
+				//Removed dialogs
+				Game1.Dialoger.AddLine("Archeologist: My only hope is to find all 20 lost bones...");
+				if (Game1.player.Count_CanyonBones > 19)
+				{
+					Game1.Globals.Archaeologist_State = 2;
+                    Mod_GiveBonesDialog();
+				}
+			}
+			else if (Game1.Globals.Archaeologist_State == 1)
+			{
+				if (Game1.player.Count_CanyonBones > 19)
+				{
+					Game1.Globals.Archaeologist_State = 2;
+                    Mod_GiveBonesDialog();
+				}
+				else if (Game1.player.Count_CanyonBones > 0)
+				{
+					Game1.Dialoger.AddLine("Archeologist: Thanks for finding some of the missing bones. I'm afraid this archeological find is worthless without every piece.");
+					Game1.Dialoger.AddLine("Archeologist: I need a complete specimen to present to my colleagues! And more importantly, to outdo my brother.");
+				}
+				else
+				{
+					Game1.Dialoger.AddLine("Archeologist: Yup, I'm missing 20 bones exactly.");
+				}
+			}
+			else if (Game1.Globals.Archaeologist_State == 2)
+			{
+				Game1.Dialoger.AddLine("Archeologist: Now I just have to remember where each piece went.");
+			}
         }
 
         private static void ColiseumClerkDialog()
@@ -954,6 +994,11 @@ namespace BlossomTales2
         private static void Mod_SkipGhostRoseRewardDialog()
         {
             LineTrigger("removeNgiveH", 0);
+        }
+
+        private static void Mod_GiveBonesDialog()
+        {
+            LineTrigger("archGiveCrystal", 0);
         }
 
         private static bool Mod_CanCompleteGhostRejuvQuest()
