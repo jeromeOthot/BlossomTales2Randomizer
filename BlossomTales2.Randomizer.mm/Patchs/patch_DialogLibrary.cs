@@ -54,6 +54,9 @@ namespace BlossomTales2
                 case 150:
                     QueenBeeDialog();
                     break;
+                case 158:
+                    LighthouseKeeperDialog();
+                    break;
                 case 169:
                     GhostRejuvPotionDialog();
                     break;
@@ -545,6 +548,41 @@ namespace BlossomTales2
             else if (Game1.Globals.QueenBee_State == 2)
             {
                 Game1.Dialoger.AddLine("Queen Bee: Thank you again, kind knight! My bees are forever in your debt.");
+            }
+        }
+
+        private static void LighthouseKeeperDialog()
+        {
+            if (Game1.Globals.Lighthouse_State == 0)
+            {
+                Game1.Globals.Lighthouse_State = 1;
+                //Removed dialogs
+                Game1.Dialoger.AddLine("Keeper Tegan: Tell ya what, if you fish me up some grub, I'll let you in on a little secret.", "tradeMenu_Lighthouse");
+            }
+            else if (Game1.Globals.Lighthouse_State == 1)
+            {
+                //Removed dialogs
+                Game1.Dialoger.AddLine("Keeper Tegan: Did you get have any luck with the fish!?", "tradeMenu_Lighthouse");
+            }
+            else if (Game1.Globals.Lighthouse_State == 2)
+            {
+                Game1.Globals.Lighthouse_State = 3;
+                //Removed dialogs
+                Game1.Dialoger.AddLine("Keeper Tegan: The map showed 5 trees arranged in a X. The treasure was buried at the base.");
+            }
+            else if (Game1.Globals.Lighthouse_State == 3)
+            {
+                Game1.Dialoger.AddLine("Keeper Tegan: Thank you again for all the fish! Did you find the treasure?");
+                Game1.Dialoger.AddLine("Keeper Tegan: On the map the buried treasure was at the base of 5 trees arranged in an X.");
+            }
+            else if (Game1.Globals.Lighthouse_State == 4)
+            {
+                Game1.Dialoger.AddLine("Keeper Tegan: You found the treasure but you didn't open it?");
+                Game1.Dialoger.AddLine("Keeper Tegan: I understand. You are worried about the pirate curse. It's probably not worth the risk.");
+            }
+            else if (Game1.Globals.Lighthouse_State == 5)
+            {
+                Game1.Dialoger.AddLine("Keeper Tegan: Make good use of that pirate booty!");
             }
         }
 
