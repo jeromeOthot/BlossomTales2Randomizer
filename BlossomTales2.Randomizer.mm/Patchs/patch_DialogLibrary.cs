@@ -51,6 +51,9 @@ namespace BlossomTales2
                 case 145:
                     TrollHunterDialog();
                     break;
+                case 150:
+                    QueenBeeDialog();
+                    break;
                 case 169:
                     GhostRejuvPotionDialog();
                     break;
@@ -528,6 +531,23 @@ namespace BlossomTales2
 			}
         }
 
+        private static void QueenBeeDialog()
+        {
+            if (Game1.player.Count_Honeycombs > 9)
+            {
+                Mod_GiveBeeReward();
+            }
+            else if (Game1.Globals.QueenBee_State == 1)
+            {
+                Game1.Dialoger.AddLine("Queen Bee: Please, Miss Knight! Return our <R>10 <R>Honeycombs stolen from us and I'll grant you a sweet reward!");
+                Game1.Dialoger.AddLine("Queen Bee: The Furcoons probably hide them away all over the place!");
+            }
+            else if (Game1.Globals.QueenBee_State == 2)
+            {
+                Game1.Dialoger.AddLine("Queen Bee: Thank you again, kind knight! My bees are forever in your debt.");
+            }
+        }
+
         private static void GhostRejuvPotionDialog()
         {
             //Mod moved item check to top to skip dialog.
@@ -987,6 +1007,11 @@ namespace BlossomTales2
         private static void Mod_GiveBonesDialog()
         {
             LineTrigger("archGiveCrystal", 0);
+        }
+
+        private static void Mod_GiveBeeReward()
+        {
+            LineTrigger("giveBeePendant", 0);
         }
 
         private static void Mod_SkipChipmunkDialog()
