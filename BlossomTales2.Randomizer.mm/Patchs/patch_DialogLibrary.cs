@@ -36,6 +36,9 @@ namespace BlossomTales2
                 case 109:
                     FarmerConnyDialog();
                     break;
+                case 125:
+                    ColiseumClerkDialog();
+                    break;
                 case 140:
                     CampCupGameDialog();
                     break;
@@ -127,6 +130,9 @@ namespace BlossomTales2
                     break;
                 case "randomRollChests":
                     ChestMinigame_giveItem(choice);
+                    break;
+                case "colosseum_enterTournament":
+                    EnterTournament(choice);
                     break;
                 default:
                     orig_LineTrigger(Event, choice);
@@ -394,6 +400,41 @@ namespace BlossomTales2
             else if (Game1.Globals.SpiderFarmer_State == 4)
             {
                 Game1.Dialoger.AddLine("Farmer Conny: Now I can finally get back to work.");
+            }
+        }
+
+        private static void ColiseumClerkDialog()
+        {
+            if (Game1.Globals.Colosseum_State == 0)
+            {
+                Game1.Globals.Colosseum_State = 1;
+                //Remove dialogs.
+                Game1.Dialoger.AddLine("Guard: It costs <Y>50 <Y>gold <Y>coins to enter. Would you like to participate in the tournament?", "colosseum_enterTournament", new string[2] { "Yes", "No" });
+            }
+            else if (Game1.Globals.Colosseum_State == 1)
+            {
+                Game1.Dialoger.AddLine("Guard: Hello again. Did you change your mind? <Y>50 <Y>gold <Y>coins to enter the tournament.", "colosseum_enterTournament", new string[2] { "Pay", "No" });
+            }
+            else if (Game1.Globals.Colosseum_State == 2)
+            {
+                Game1.Dialoger.AddLine("Guard: You've already paid the fee. Just walk through the door there. Don't be nervous.", "colosseum_openDoor");
+            }
+            else if (Game1.Globals.Colosseum_State == 3)
+            {
+                Game1.Dialoger.AddLine("Guard: No shame in dropping out. Nobody makes it all 10 rounds. <Y>50 <Y>gold <Y>coins to try again.", "colosseum_enterTournament", new string[2] { "Pay", "No" });
+            }
+            else if (Game1.Globals.Colosseum_State == 4)
+            {
+                Game1.Globals.Colosseum_State = 5;
+                Game1.Dialoger.AddLine("Guard: Ouch! Saw you go down. But glad you are back! <Y>50 <Y>gold <Y>coins to try again.", "colosseum_enterTournament", new string[2] { "Pay", "No" });
+            }
+            else if (Game1.Globals.Colosseum_State == 10)
+            {
+                Game1.Dialoger.AddLine("Guard: Congratulations on your victory in the arena! Enjoy your retirement.");
+            }
+            else
+            {
+                Game1.Dialoger.AddLine("Guard: You're back! Do you want to enter the tournament? Still just <Y>50 <Y>gold <Y>coins to participate.", "colosseum_enterTournament", new string[2] { "Pay", "No" });
             }
         }
 
@@ -786,7 +827,35 @@ namespace BlossomTales2
                   Game1.Dialoger.AddLine("Gambling Gabby: Come back if you're feeling lucky.");
                   break;
               }
+        }
+
+        private static void EnterTournament(int choice)
+        {
+            if (choice == 1)
+            {
+                if (Game1.player.Gold >= 50)
+                {
+                    Game1.player.ChangeGoldAmountReflection(-50);
+                    foreach (LevelObject levelObject2 in Game1.CurrentLevel.LevelObjects)
+                    {
+                        if (levelObject2 is DoorGate)
+                        {
+                            levelObject2.Velocity.Y = 0f;
+                        }
+                    }
+                    Game1.Globals.Colosseum_State = 2;
+                    //Removed dialog
+                }
+                else
+                {
+                    Game1.Dialoger.AddLine("Guard: Come back when you have <Y>50 <Y>gold <Y>coins.");
+                }
             }
+            else
+            {
+                Game1.Dialoger.AddLine("Guard: That's probably for the best.");
+            }
+        }
 
         private static void RemoveGemsGiveCrystalEvent()
         {
