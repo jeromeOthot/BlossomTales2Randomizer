@@ -1,6 +1,4 @@
-﻿using System.Collections.Generic;
-using System.Drawing.Drawing2D;
-using System.Reflection;
+﻿using System.Reflection;
 using Microsoft.Xna.Framework;
 
 namespace BlossomTales2.Randomizer.mm
@@ -58,8 +56,8 @@ namespace BlossomTales2.Randomizer.mm
             const int startIndexSong = 56;
             int itemIndex = (int)newSong;
             Game1.playSoundCue("blank098");
-            Game1.Particles.Add(new P_GetItem(Game1.player.Position + new Vector3(0.0f, 100f, 0.0f), itemIndex + startIndexSong));
-            Game1.Particles.Add(new GetItemLight(Game1.player.Position));
+            Game1.Particles.Add(new P_GetItem(player.Position + new Vector3(0.0f, 100f, 0.0f), itemIndex + startIndexSong));
+            Game1.Particles.Add(new GetItemLight(player.Position));
         }
 
         public static void LearnCombatSwordSkill(this Player player, ItemData itemData)
@@ -71,30 +69,30 @@ namespace BlossomTales2.Randomizer.mm
             switch (itemData.ToString())
             {
                 case "WhirldWind":
-                    Game1.player.Inventory_NE.Add((EquipableItem.ItemList)patch_EquipableItem.ItemList.WhirldWind);
-                    Game1.player.CombatMove_Spin = true;
+                    player.Inventory_NE.Add((EquipableItem.ItemList)patch_EquipableItem.ItemList.WhirldWind);
+                    player.CombatMove_Spin = true;
                     skillIconIndex = 1;
                     break;
                 case "JumpSlash":
-                    Game1.player.Inventory_NE.Add((EquipableItem.ItemList)patch_EquipableItem.ItemList.JumpSlash);
-                    Game1.player.CombatMove_Pound = true;
+                    player.Inventory_NE.Add((EquipableItem.ItemList)patch_EquipableItem.ItemList.JumpSlash);
+                    player.CombatMove_Pound = true;
                     skillIconIndex = 2;
                     break;
                 case "SwordDash":
-                    Game1.player.Inventory_NE.Add((EquipableItem.ItemList)patch_EquipableItem.ItemList.SwordDash);
-                    Game1.player.CombatMove_Roll = true;
+                    player.Inventory_NE.Add((EquipableItem.ItemList)patch_EquipableItem.ItemList.SwordDash);
+                    player.CombatMove_Roll = true;
                     skillIconIndex = 3;
                     break;
                 case "OrbBlast":
-                    Game1.player.Inventory_NE.Add((EquipableItem.ItemList)patch_EquipableItem.ItemList.OrbBlast);
-                    Game1.player.CombatMove_Blast = true;
+                    player.Inventory_NE.Add((EquipableItem.ItemList)patch_EquipableItem.ItemList.OrbBlast);
+                    player.CombatMove_Blast = true;
                     skillIconIndex = 4;
                     break;
             }
 
             Game1.playSoundCue("blank098");
-            Game1.Particles.Add(new P_GetItem(Game1.player.Position + new Vector3(0.0f, 100f, 0.0f), startIndexSkills + skillIconIndex));
-            Game1.Particles.Add(new GetItemLight(Game1.player.Position));
+            Game1.Particles.Add(new P_GetItem(player.Position + new Vector3(0.0f, 100f, 0.0f), startIndexSkills + skillIconIndex));
+            Game1.Particles.Add(new GetItemLight(player.Position));
 
         }
     }

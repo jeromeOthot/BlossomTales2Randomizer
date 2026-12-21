@@ -32,8 +32,10 @@ namespace BlossomTales2.Randomizer.mm
 
         public bool IsCombatScroll(ItemData itemData)
         {
-            string itemName = itemData.ToString();
-            return itemName == "WhirldWind" || itemName == "JumpSlash" || itemName == "SwordDash" || itemName == "OrbBlast";
+            return itemData.Item == ItemType.WhirldWind ||
+                   itemData.Item == ItemType.JumpSlash ||
+                   itemData.Item == ItemType.SwordDash ||
+                   itemData.Item == ItemType.OrbBlast;
         }
 
         public override string ToString()
