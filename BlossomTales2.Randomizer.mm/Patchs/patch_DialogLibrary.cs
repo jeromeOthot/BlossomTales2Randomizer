@@ -553,38 +553,26 @@ namespace BlossomTales2
 
         private static void ChipmunkKingDialog()
         {
-            const string mod_giveChipmunkItemEvent = "giveChipmunkItem";
-
             if (Game1.Globals.Chipmunk_State == 0)
             {
                 Game1.Globals.Chipmunk_State = 1;
-                Game1.Dialoger.AddLine("Chipmunk King: Welcome to the realm of the mighty Chipmunks!");
-                Game1.Dialoger.AddLine("Chipmunk King: Stand fast! Are thou friend or foe?!");
-                Game1.Dialoger.AddLine("Chipmunk King: Friend, you say?! I challenge you to prove your allegiance!");
-                Game1.Dialoger.AddLine(
-                    "Chipmunk King: Bring me <R>100 <R>Apples from across our land. Only then shall you be considered Chipmunk Friend!");
+                //Removed dialogs.
+                Game1.Dialoger.AddLine("Chipmunk King: Bring me <R>100 <R>Apples from across our land. Only then shall you be considered Chipmunk Friend!");
             }
             else if (Game1.Globals.Chipmunk_State == 1)
             {
-                Game1.Dialoger.AddLine(
-                    "Chipmunk King: Does thou have the <R>100 <R>Apples to prove your undying allegiance to the Chipmunk Realm?!");
+                //Removed dialog
                 if (Game1.player.Items_Count[8] >= 100)
                 {
                     Game1.Globals.Chipmunk_State = 2;
-                    Game1.Dialoger.AddLine(
-                        "Chipmunk King: A brave knight you are! Behold chipmunks! The tall one has brought <R>100 <R>Apples!");
-                    Game1.Dialoger.AddLine(
-                        "Chipmunk King: Truly you are friend to the Chipmunks! Forever shall our friendship endure.");
-                    Game1.Dialoger.AddLine("Chipmunk King: Take this as a token of our appreciation.",
-                        mod_giveChipmunkItemEvent);
+                    //Removed dialog
+                    Game1.player.tweener.Timer(0.1f).OnComplete(Mod_SkipChipmunkDialog);
                     Game1.player.RemoveIngredientReflection(EquipableItem.IngredientList.Apple, 100);
                 }
                 else
                 {
-                    Game1.Dialoger.AddLine(
-                        "Chipmunk King: Nay! The tall one has failed our royal request for <R>100 <R>Apples!");
-                    Game1.Dialoger.AddLine(
-                        "Chipmunk King: Begone, I say! Begone and do not return until your task is complete!");
+                    Game1.Dialoger.AddLine("Chipmunk King: Nay! The tall one has failed our royal request for <R>100 <R>Apples!");
+                    Game1.Dialoger.AddLine("Chipmunk King: Begone, I say! Begone and do not return until your task is complete!");
                 }
             }
             else if (Game1.Globals.Chipmunk_State == 2)
@@ -999,6 +987,11 @@ namespace BlossomTales2
         private static void Mod_GiveBonesDialog()
         {
             LineTrigger("archGiveCrystal", 0);
+        }
+
+        private static void Mod_SkipChipmunkDialog()
+        {
+            LineTrigger("giveChipmunkItem", 0);
         }
 
         private static bool Mod_CanCompleteGhostRejuvQuest()
