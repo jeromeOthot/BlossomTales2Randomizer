@@ -50,6 +50,19 @@ namespace BlossomTales2
             inited = true;
         }
 
+        public void talk()
+        {
+            foreach (LevelObject levelObject in Game1.CurrentLevel.LevelObjects)
+            {
+                if (levelObject is RaisingWall && levelObject.IDNumber == 9)
+                {
+                    levelObject.Size.Y = 1f;
+                }
+            }
+
+            Mod_SkipPreFightTalk();
+        }
+
         private bool Mod_HasNotDefeatedCyclops()
         {
             return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.lab_enterLabyrinth);
@@ -58,6 +71,11 @@ namespace BlossomTales2
         private bool Mod_HasOpenedChest()
         {
             return Game1Extensions.HasLevelPermaObject("Chest");
+        }
+
+        private void Mod_SkipPreFightTalk()
+        {
+            startFight();
         }
     }
 }
