@@ -146,6 +146,14 @@ namespace BlossomTales2
                 case "colosseum_enterTournament":
                     EnterTournament(choice);
                     break;
+                //The Room easter egg triggers
+                case "giveFlowers":
+                    Game1.player.GiveIngredientReflection(EquipableItem.IngredientList.Willow, 12);
+                    break;
+                case "giveMoney":
+                    Game1.player.ChangeGoldAmountReflection(-18);
+                    break;
+                //end easter egg.
                 default:
                     orig_LineTrigger(Event, choice);
                     break;
@@ -510,6 +518,7 @@ namespace BlossomTales2
 			else if (Game1.Globals.FlowerShop_State == 0)
 			{
 				Game1.Globals.FlowerShop_State = 1;
+                Mod_TheRoomEasterEgg();
             }
 			else if (Game1.Globals.FlowerShop_State == 10)
             {
@@ -1119,6 +1128,22 @@ namespace BlossomTales2
         private static bool Mod_CanCompleteGhostRoseQuest()
         {
             return Game1.Globals.Rose_State < 10 && Game1.player.Inventory_NE.Contains(EquipableItem.ItemList.HeartNecklace);
+        }
+
+        private static void Mod_TheRoomEasterEgg()
+        {
+            Game1.Dialoger.AddLine("Lily: Hiii.");
+            Game1.Dialoger.AddLine("Flo: Can I help you?");
+            Game1.Dialoger.AddLine("Lily: Yea, can I have a dozen red roses please?");
+            Game1.Dialoger.AddLine("Flo: Oh hi <B>Lily, I didn't know it was you.");
+            Game1.Dialoger.AddLine("Flo: Here you go.", "giveFlowers");
+            Game1.Dialoger.AddLine("Lily: That's meee.");
+            Game1.Dialoger.AddLine("Lily: How much is it?");
+            Game1.Dialoger.AddLine("Flo: It'll be <Y>18 <Y>gold <Y>coins.", "giveMoney");
+            Game1.Dialoger.AddLine("Lily: Here you gooo, keep the change. \nHi doggie.");
+            Game1.Dialoger.AddLine("Flo: You're my favorite customer.");
+            Game1.Dialoger.AddLine("Lily: Thanks a lot, byyye.");
+            Game1.Dialoger.AddLine("Flo: Ba-bye..");
         }
     }
 }
