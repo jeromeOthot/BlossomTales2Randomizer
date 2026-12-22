@@ -42,6 +42,9 @@ namespace BlossomTales2
                 case 125:
                     ColiseumClerkDialog();
                     break;
+                case 135:
+                    FlowerShopDialog();
+                    break;
                 case 140:
                     CampCupGameDialog();
                     break;
@@ -481,6 +484,47 @@ namespace BlossomTales2
             {
                 Game1.Dialoger.AddLine("Guard: You're back! Do you want to enter the tournament? Still just <Y>50 <Y>gold <Y>coins to participate.", "colosseum_enterTournament", new string[2] { "Pay", "No" });
             }
+        }
+
+        private static void FlowerShopDialog()
+        {
+            if (Game1.Globals.Postal_DeliveryStatus == 1 && Game1.Globals.Postal_DeliveryMap == Game1.LevelName)
+			{
+				Game1.Globals.Postal_DeliveryStatus = 5;
+				Vector3 vector2 = Vector3.Zero;
+				foreach (LevelObject levelObject16 in Game1.CurrentLevel.LevelObjects)
+				{
+					if (levelObject16 is NPC_2)
+					{
+						vector2 = levelObject16.Position;
+					}
+				}
+				Game1.Particles.Add(new P_GiveNPCItem(Game1.player.Position, 30, vector2 + new Vector3(0f, 32f, 0f)));
+				if (Game1.player.Inventory_NE.Contains(EquipableItem.ItemList.Letter))
+				{
+					Game1.player.Inventory_NE.Remove(EquipableItem.ItemList.Letter);
+				}
+				Game1.Dialoger.AddLine("Flo: My permit approval!! It finally came!");
+				Game1.Dialoger.AddLine("Flo: I took a leaf of faith opening my shop before it arrived. Thanks so mulch for the delivery!");
+			}
+			else if (Game1.Globals.FlowerShop_State == 0)
+			{
+				Game1.Globals.FlowerShop_State = 1;
+            }
+			else if (Game1.Globals.FlowerShop_State == 10)
+            {
+                Mod_SkipFlowerRewardDialog();
+            }
+			else if (Game1.Globals.FlowerShop_State == 11)
+			{
+				Game1.Globals.FlowerShop_State = 12;
+				Game1.Dialoger.AddLine("Flo: Thanks again for collecting all those flowers for me! Do you have any more you'd like to sell?", "sellFlowers");
+			}
+			else
+			{
+				randomLines = new string[5] { "Flo: Do you have any flowers you'd like to sell me?", "Flo: I pay top coin and no I'm not dandelion!", "Flo: Well aren't you a buttercup! What flowers do you have today?!", "Flo: Yes, I pay good coin for flowers! Get clover it!", "Flo: Flowers make my daisy! Have you any for sale!" };
+				Game1.Dialoger.AddLine(randomLines[Game1.RandomNumber.Next(randomLines.Length)], "sellFlowers");
+			}
         }
 
         private static void CampCupGameDialog()
@@ -1055,6 +1099,11 @@ namespace BlossomTales2
         private static void Mod_SkipChipmunkDialog()
         {
             LineTrigger("giveChipmunkItem", 0);
+        }
+
+        private static void Mod_SkipFlowerRewardDialog()
+        {
+            LineTrigger("giveFlowerHeart", 0);
         }
 
         private static bool Mod_CanCompleteGhostRejuvQuest()
