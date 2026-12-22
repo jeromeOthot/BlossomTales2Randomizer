@@ -99,6 +99,7 @@ namespace BlossomTales2
             Game1.Globals.FlowerShop_State = 1;
             Game1.Globals.Archaeologist_State = 1;
             Game1.Globals.Chipmunk_State = 1;
+            Game1.Globals.GolemForge_State = 1;
             Game1.Globals.playedGenieIntro = true;
         }
     }
