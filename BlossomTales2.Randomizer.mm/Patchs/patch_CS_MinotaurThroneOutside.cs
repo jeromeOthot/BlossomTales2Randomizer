@@ -91,6 +91,25 @@ namespace BlossomTales2
             Mod_SkipMk2Dialog();
         }
 
+        public void lilyKneel()
+        {
+            lily = new Puppet("lily", Game1.player.Position);
+            Game1.player.StopDrawing = true;
+            Game1.player.StopUpdating = true;
+            puppetList.Add(lily);
+            puppets.Add(lily);
+            lily.play("kneel");
+            Mod_SkipToChrysLookUp();
+        }
+
+        public void chrysLookUp()
+        {
+            puppetList.Add(lily);
+            puppets.Add(lily);
+            chrys.play("lookUpDead");
+            Mod_SkipToOwl();
+        }
+
         private void Mod_SkipGetUpLilyDialog()
         {
             moveOrbToPosition();
@@ -139,6 +158,16 @@ namespace BlossomTales2
         private void Mod_SkipWalkOverChrys()
         {
             tweener.Timer(5f).OnComplete(pickUpKing);
+        }
+
+        private void Mod_SkipToChrysLookUp()
+        {
+            chrysLookUp();
+        }
+
+        private void Mod_SkipToOwl()
+        {
+            goOwl();
         }
 
         [MonoModPatch("<>c")]
