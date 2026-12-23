@@ -89,6 +89,14 @@ namespace BlossomTales2
             Mod_SkipPerformance();
         }
 
+        public void finishBardDialog()
+        {
+            Game1.player.ClearPlayer();
+            Game1.player.Direction = 3;
+            Game1.player.SongTimer = 0;
+            Mod_SkipFinishDialog();
+        }
+
         private bool Mod_HasItem()
         {
             return Game1Extensions.HasLevelPermaObject("bard_song");
@@ -109,6 +117,11 @@ namespace BlossomTales2
         private void Mod_SkipPerformance()
         {
             tweener.Timer(2f).OnComplete(finishBardDialog);
+        }
+
+        private void Mod_SkipFinishDialog()
+        {
+            goPlayer();
         }
     }
 }

@@ -46,6 +46,11 @@ namespace BlossomTales2
             }
         }
 
+        public void genieTalk()
+        {
+            Mod_SkipGenieTalk();
+        }
+
         public void postFight()
         {
             Game1.Gui.HideHud = true;
@@ -70,6 +75,11 @@ namespace BlossomTales2
         private bool Mod_HasOpenedBossChest()
         {
             return Game1Extensions.HasLevelPermaObject("Chest");
+        }
+
+        private void Mod_SkipGenieTalk()
+        {
+            startTheFight();
         }
 
         private void Mod_SkipPostFightDialogs()

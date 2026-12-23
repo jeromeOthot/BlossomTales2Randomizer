@@ -35,6 +35,26 @@ namespace BlossomTales2
             }
         }
 
+        private void talk()
+        {
+            Mod_SkipTalkDialog();
+        }
+
+        public void moveForward()
+        {
+            Game1.player.MoveToPosition(new Vector3(1216f, 0f, 896f), 1);
+            tweener.Timer(0.5f).OnComplete(delegate
+            {
+                tweener.Timer(1.2f).Repeat(2).OnBegin(delegate
+                {
+                    Game1.playSoundCue("blank152");
+                    Game1.Camera.Shake(8f, 0.95f);
+                    door.bounce();
+                });
+                Mod_SkipMoveForwardDialog();
+            });
+        }
+
         public extern void orig_goPlayer();
         public void goPlayer()
         {
@@ -47,6 +67,16 @@ namespace BlossomTales2
         private bool Mod_IsEnterDungeonObjectiveCompleted()
         {
             return Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_enterDungeon);
+        }
+
+        private void Mod_SkipTalkDialog()
+        {
+            moveForward();
+        }
+
+        private void Mod_SkipMoveForwardDialog()
+        {
+            openDoor();
         }
     }
 }

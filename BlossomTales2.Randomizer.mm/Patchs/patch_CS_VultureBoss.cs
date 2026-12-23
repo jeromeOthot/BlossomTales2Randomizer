@@ -1,5 +1,6 @@
 ﻿using BlossomTales2.Extensions;
 using Microsoft.Xna.Framework;
+using MonoMod;
 
 namespace BlossomTales2
 {
@@ -46,6 +47,16 @@ namespace BlossomTales2
             }
         }
 
+        [MonoModPatch("<dropVulture>b__4_0")]
+        public void DropVultureLambda()
+        {
+            if (Game1.CurrentLevel.Enemies.Count > 0)
+            {
+                Game1.CurrentLevel.Enemies[0].bounce(4.2f, 0.1f);
+            }
+            Mod_SkipDialog();
+        }
+
         public override void Update(GameTime gameTime)
         {
             if (focusCam && Mod_HasOpenedChest() && Game1.player.CurrentAnimation != Player.Animations.GetItem)
@@ -65,6 +76,11 @@ namespace BlossomTales2
         private bool Mod_HasCompletedVultureObjective()
         {
             return Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.canyons_headToVulture);
+        }
+
+        private void Mod_SkipDialog()
+        {
+            startFight();
         }
 
         private bool Mod_HasOpenedChest()
