@@ -153,13 +153,13 @@ namespace BlossomTales2
                 case "dojo_firstAttack":
                     Mod_FirstAttack(choice);
 					break;
-			case "dojo_secondAttack":
+			    case "dojo_secondAttack":
                     Mod_SecondAttack(choice);
                     break;
-			case "dojo_thirdAttack":
+			    case "dojo_thirdAttack":
                     Mod_ThirdAttack(choice);
                     break;
-			case "dojo_lastAttack":
+			    case "dojo_lastAttack":
                     Mod_LastAttack(choice);
                     break;
                 case "colosseum_enterTournament":
@@ -1042,16 +1042,19 @@ namespace BlossomTales2
         {
             if (Game1.Globals.DojoDani_State == 2)
 			{
+                //Removed dialogs
 				Game1.Narrator.AddLine("Grandpa: Well, the special attack that will help <B>Lily the most is ...", 12, "dojo_firstAttack", new string[2] { "Ground Pound", "Whirlwind" });
 			}
 			else if (Game1.Globals.DojoDani_State == 3)
 			{
 				if (Game1.player.CombatMove_Pound)
 				{
+                    //Removed dialogs
 					Game1.Narrator.AddLine("Grandpa: The combat scroll revealed a secret move called the ...", 12, "dojo_secondAttack", new string[2] { "Whirlwind", "Dash Strike" });
 				}
 				else
 				{
+                    //Removed dialogs
 					Game1.Narrator.AddLine("Grandpa: The combat scroll revealed a secret move called the ...", 12, "dojo_secondAttack", new string[2] { "Ground Pound", "Dash Strike" });
 				}
 			}
@@ -1059,14 +1062,17 @@ namespace BlossomTales2
 			{
 				if (!Game1.player.CombatMove_Pound)
 				{
+                    //Removed dialogs
 					Game1.Narrator.AddLine("Grandpa: Well kids, the combat scroll revealed a secret move called the ...", 12, "dojo_thirdAttack", new string[2] { "Ground Pound", "Orb Blast" });
 				}
 				if (!Game1.player.CombatMove_Roll)
 				{
+                    //Removed dialogs
 					Game1.Narrator.AddLine("Grandpa: Well kids, the combat scroll revealed a secret move called the ...", 12, "dojo_thirdAttack", new string[2] { "Dash Strike", "Orb Blast" });
 				}
 				if (!Game1.player.CombatMove_Spin)
 				{
+                    //Removed dialogs
 					Game1.Narrator.AddLine("Grandpa: Well kids, the combat scroll revealed a secret move called the ...", 12, "dojo_thirdAttack", new string[2] { "Whirlwind", "Orb Blast" });
 				}
 			}
@@ -1097,6 +1103,7 @@ namespace BlossomTales2
             {
             	Game1.player.CombatMove_Pound = true;
                 Game1.player.LearnCombatSwordSkill(new ItemData(ItemType.JumpSlash));
+                Game1.Dialoger.AddLine("Dojo Dani: Hold down # until your roundhouse is charged, then release and immediately press # again.");
             }
             else
             {
