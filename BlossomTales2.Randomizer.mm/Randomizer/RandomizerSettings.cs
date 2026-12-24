@@ -15,6 +15,7 @@ namespace BlossomTales2.Randomizer.mm
             public LocationPool LocationPools = LocationPool.None;
             public bool? Mount = null;
             public bool? Instrument = null;
+            public bool? RandomizeCombatSkill = null;
         }
 
         public static void Load(string path)
@@ -33,6 +34,7 @@ namespace BlossomTales2.Randomizer.mm
             {
                 SeedNumber = loaded.SeedNumber;
                 UnlockAll = loaded.UnlockAll;
+
                 if (loaded.GamePlay != null)
                 {
                     GamePlay = loaded.GamePlay;
@@ -51,6 +53,8 @@ namespace BlossomTales2.Randomizer.mm
         {
             public uint? SeedNumber { get; set; }
             public bool? UnlockAll { get; set; }
+
+            public bool? RandomizeCombatSkill { get; set; }
 
             public GamePlaySettings GamePlay { get; set; }
         }

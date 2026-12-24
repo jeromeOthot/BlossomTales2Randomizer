@@ -1,4 +1,5 @@
-﻿using BlossomTales2.Extensions;
+﻿using System.Threading;
+using BlossomTales2.Extensions;
 using BlossomTales2.Randomizer.mm;
 using Microsoft.Xna.Framework;
 
@@ -53,6 +54,9 @@ namespace BlossomTales2
                     break;
                 case 145:
                     TrollHunterDialog();
+                    break;
+			case 147:
+                    DojoMasterDialog();
                     break;
                 case 150:
                     QueenBeeDialog();
@@ -142,6 +146,21 @@ namespace BlossomTales2
                     break;
                 case "randomRollChests":
                     ChestMinigame_giveItem(choice);
+                    break;
+                case "dojo_combatScroll":
+                    Mod_DojoMasterGiveCombatSkills();
+                    break;
+                case "dojo_firstAttack":
+                    Mod_FirstAttack(choice);
+					break;
+			    case "dojo_secondAttack":
+                    Mod_SecondAttack(choice);
+                    break;
+			    case "dojo_thirdAttack":
+                    Mod_ThirdAttack(choice);
+                    break;
+			    case "dojo_lastAttack":
+                    Mod_LastAttack(choice);
                     break;
                 case "colosseum_enterTournament":
                     EnterTournament(choice);
@@ -420,6 +439,121 @@ namespace BlossomTales2
             {
                 Game1.Dialoger.AddLine("Farmer Conny: Now I can finally get back to work.");
             }
+        }
+
+        private static void DojoMasterDialog()
+        {
+            //Quete du courrier livraison du paquet.
+            if (Game1.Globals.Postal_DeliveryMap == Game1.LevelName && Game1.Globals.Postal_DeliveryStatus == 2)
+            {
+                if (Game1.Globals.Postal_DeliveryTimer > 0)
+                {
+                    Game1.Globals.Postal_DeliveryTimer = -3000;
+                    Game1.Globals.Postal_DeliveryStatus = 5;
+                    Vector3 vector9 = Vector3.Zero;
+                    foreach (LevelObject levelObject17 in Game1.CurrentLevel.LevelObjects)
+                    {
+                        if (levelObject17 is NPC_2)
+                        {
+                            vector9 = levelObject17.Position;
+                        }
+                    }
+                    Game1.Particles.Add(new P_GiveNPCItem(Game1.player.Position, 38, vector9 + new Vector3(0f, 32f, 0f)));
+                    if (Game1.player.Inventory_NE.Contains(EquipableItem.ItemList.Package))
+                    {
+                        Game1.player.Inventory_NE.Remove(EquipableItem.ItemList.Package);
+                    }
+                }
+                else
+                {
+                    Game1.Globals.Postal_DeliveryStatus = 3;
+                    Game1.Dialoger.AddLine("Dojo Dani: Thanks for trying, but you're too late. Return to the post office and pick up another one.");
+                }
+            }
+            //Si on donne les scrolls au dojo master
+            else
+            {
+                if (RandomizerSettings.GamePlay.RandomizeCombatSkill.HasValue && RandomizerSettings.GamePlay.RandomizeCombatSkill.Value)
+                {
+                    DojoMasterGiveItem();
+                }
+                else
+                {
+                    Orig_DojoMasterGiveItem();
+                }
+            }
+        }
+
+        private static void DojoMasterGiveItem()
+        {
+            if (Game1.Globals.DojoDani_State < 4)
+            {
+                RandomizerSingleton singleton = RandomizerSingleton.Instance;
+
+                var item = singleton.GetItemAtLocation("overworld-16x19.tmx", $"Skill_{Game1.Globals.DojoDani_State+1}", Vector3.Zero);
+
+                singleton.GiveItem(item);
+                Game1.player.RemoveItem_NEReflection(EquipableItem.ItemList.CombatScroll);
+                Game1.Globals.DojoDani_State++;
+            }
+        }
+
+        private static void Orig_DojoMasterGiveItem()
+        {
+			if (Game1.Globals.DojoDani_State == 0)
+			{
+				Game1.Globals.DojoDani_State = 1;
+				if (Game1.player.Count_CombatScrolls > 0)
+                {
+                    Game1.Dialoger.AddLine("Dojo Dani: I see you found another <R>Combat <R>Scroll! I can decipher it for you.", "dojo_combatScroll");
+					Game1.Globals.DojoDani_State = 2;
+				}
+				else
+				{
+					Game1.Dialoger.AddLine("Dojo Dani: If you find any <R>Combat <R>Scrolls out there, bring them to me straight away!");
+					Game1.Dialoger.AddLine("Dojo Dani: I will teach you new moves that will make you a better warrior!");
+				}
+			}
+			else if (Game1.Globals.DojoDani_State == 1)
+			{
+				if (Game1.player.Count_CombatScrolls > 0)
+				{
+                    Game1.Dialoger.AddLine("Dojo Dani: I see you found another <R>Combat <R>Scroll! I can decipher it for you.", "dojo_combatScroll");
+					Game1.Globals.DojoDani_State = 2;
+				}
+				else
+				{
+					Game1.Dialoger.AddLine("Dojo Dani: Have you come by any <R>Combat <R>Scrolls yet?");
+					Game1.Dialoger.AddLine("Dojo Dani: Keep an eye out for them! I know there has to be some out there!");
+				}
+			}
+			else if (Game1.Globals.DojoDani_State == 5)
+			{
+				if (Game1.player.Count_CombatScrolls > 0)
+				{
+                    Game1.Dialoger.AddLine("Dojo Dani: I see you found another <R>Combat <R>Scroll! I can decipher it for you.", "dojo_combatScroll");
+				}
+				else
+				{
+					Game1.Dialoger.AddLine("Dojo Dani: Keep an eye out for the last <R>Combat <R>Scrolls!");
+				}
+			}
+			else if (Game1.Globals.DojoDani_State == 10)
+			{
+				Game1.Dialoger.AddLine("Dojo Dani: Congrats! You've learnt all the special attacks, but knowledge is nothing without experience.");
+				Game1.Dialoger.AddLine("Dojo Dani: And remember to consult the scrolls if you are having trouble performing a special attack.");
+			}
+			else if (Game1.Globals.DojoDani_State > 1)
+			{
+				if (Game1.player.Count_CombatScrolls > 0)
+				{
+					Game1.Dialoger.AddLine("Dojo Dani: I see you found another <R>Combat <R>Scroll! I can decipher it for you.", "dojo_combatScroll");
+                    return;
+				}
+				Game1.Dialoger.AddLine("Dojo Dani: Keep an eye out for those <R>Combat <R>Scrolls!");
+				Game1.Dialoger.AddLine("Dojo Dani: And don't forget, you can consult the scrolls if you forget how to perform a special attack.");
+			}
+			return;
         }
 
         private static void CanyonArchaeologistDialog()
@@ -902,6 +1036,178 @@ namespace BlossomTales2
         private static void GiveAcorns()
         {
             GiveNpcItem("treeLordGiftAcorns");
+        }
+
+        private static void Mod_DojoMasterGiveCombatSkills()
+        {
+            if (Game1.Globals.DojoDani_State == 2)
+			{
+                //Removed dialogs
+				Game1.Narrator.AddLine("Grandpa: Well, the special attack that will help <B>Lily the most is ...", 12, "dojo_firstAttack", new string[2] { "Ground Pound", "Whirlwind" });
+			}
+			else if (Game1.Globals.DojoDani_State == 3)
+			{
+				if (Game1.player.CombatMove_Pound)
+				{
+                    //Removed dialogs
+					Game1.Narrator.AddLine("Grandpa: The combat scroll revealed a secret move called the ...", 12, "dojo_secondAttack", new string[2] { "Whirlwind", "Dash Strike" });
+				}
+				else
+				{
+                    //Removed dialogs
+					Game1.Narrator.AddLine("Grandpa: The combat scroll revealed a secret move called the ...", 12, "dojo_secondAttack", new string[2] { "Ground Pound", "Dash Strike" });
+				}
+			}
+			else if (Game1.Globals.DojoDani_State == 4)
+			{
+				if (!Game1.player.CombatMove_Pound)
+				{
+                    //Removed dialogs
+					Game1.Narrator.AddLine("Grandpa: Well kids, the combat scroll revealed a secret move called the ...", 12, "dojo_thirdAttack", new string[2] { "Ground Pound", "Orb Blast" });
+				}
+				if (!Game1.player.CombatMove_Roll)
+				{
+                    //Removed dialogs
+					Game1.Narrator.AddLine("Grandpa: Well kids, the combat scroll revealed a secret move called the ...", 12, "dojo_thirdAttack", new string[2] { "Dash Strike", "Orb Blast" });
+				}
+				if (!Game1.player.CombatMove_Spin)
+				{
+                    //Removed dialogs
+					Game1.Narrator.AddLine("Grandpa: Well kids, the combat scroll revealed a secret move called the ...", 12, "dojo_thirdAttack", new string[2] { "Whirlwind", "Orb Blast" });
+				}
+			}
+			else if (Game1.Globals.DojoDani_State == 5)
+			{
+				if (!Game1.player.CombatMove_Pound)
+				{
+					Game1.Dialoger.AddLine("Dojo Dani: The pictures in this scroll show a powerful attack called the Ground Pound.", "dojo_lastAttack");
+				}
+				if (!Game1.player.CombatMove_Roll)
+				{
+					Game1.Dialoger.AddLine("Dojo Dani: The pictures in this scroll show a powerful attack called the Dash Strike.", "dojo_lastAttack");
+				}
+				if (!Game1.player.CombatMove_Spin)
+				{
+					Game1.Dialoger.AddLine("Dojo Dani: The pictures in this scroll show a powerful attack called the Whirlwind.", "dojo_lastAttack");
+				}
+				if (!Game1.player.CombatMove_Blast)
+				{
+					Game1.Dialoger.AddLine("Dojo Dani: The pictures in this scroll show a powerful attack called the Orb Blast.", "dojo_lastAttack");
+				}
+			}
+        }
+
+        private static void Mod_FirstAttack(int choice)
+        {
+            if (choice == 1)
+            {
+            	Game1.player.CombatMove_Pound = true;
+                Game1.player.LearnCombatSwordSkill(new ItemData(ItemType.JumpSlash));
+                Game1.Dialoger.AddLine("Dojo Dani: Hold down # until your roundhouse is charged, then release and immediately press # again.");
+            }
+            else
+            {
+                Game1.player.LearnCombatSwordSkill(new ItemData(ItemType.WhirldWind));
+            	Game1.player.CombatMove_Spin = true;
+            	Game1.Dialoger.AddLine("Dojo Dani: To perform, hold down # until your roundhouse is charged, then release and immediately press {.");
+            }
+            Game1.player.RemoveItem_NEReflection(EquipableItem.ItemList.CombatScroll);
+            MoveScrolls();
+            Game1.Globals.DojoDani_State = 3;
+        }
+
+        private static void Mod_SecondAttack(int choice)
+        {
+            if (choice == 1)
+            {
+                if (!Game1.player.CombatMove_Pound)
+                {
+                    Game1.player.LearnCombatSwordSkill(new ItemData(ItemType.JumpSlash));
+                    Game1.player.CombatMove_Pound = true;
+                    Game1.Dialoger.AddLine("Dojo Dani: Hold down # until your roundhouse is charged, then release and immediately press # again.");
+                }
+                else
+                {
+                    Game1.player.LearnCombatSwordSkill(new ItemData(ItemType.WhirldWind));
+                    Game1.player.CombatMove_Spin = true;
+                    Game1.Dialoger.AddLine("Dojo Dani: To perform, hold down # until your roundhouse is charged, then release and immediately press {.");
+                }
+            }
+            else
+            {
+                Game1.player.LearnCombatSwordSkill(new ItemData(ItemType.SwordDash));
+                Game1.player.CombatMove_Roll = true;
+                Game1.Dialoger.AddLine("Dojo Dani: Press ^ to roll. While rolling, press # to strike.");
+            }
+            Game1.player.RemoveItem_NEReflection(EquipableItem.ItemList.CombatScroll);
+            MoveScrolls();
+            Game1.Globals.DojoDani_State = 4;
+        }
+
+        private static void Mod_ThirdAttack(int choice)
+        {
+            if (choice == 1)
+            {
+                if (!Game1.player.CombatMove_Pound)
+                {
+                    Game1.player.LearnCombatSwordSkill(new ItemData(ItemType.JumpSlash));
+                    Game1.player.CombatMove_Pound = true;
+                    Game1.Dialoger.AddLine("Dojo Dani: Hold down # until your roundhouse is charged, then release and immediately press # again.");
+                }
+                else if (!Game1.player.CombatMove_Spin)
+                {
+                    Game1.player.LearnCombatSwordSkill(new ItemData(ItemType.WhirldWind));
+                    Game1.player.CombatMove_Spin = true;
+                    Game1.Dialoger.AddLine("Dojo Dani: To perform, hold down # until your roundhouse is charged, then release and immediately press {.");
+                }
+                else if (!Game1.player.CombatMove_Roll)
+                {
+                    Game1.player.LearnCombatSwordSkill(new ItemData(ItemType.SwordDash));
+                    Game1.player.CombatMove_Roll = true;
+                    Game1.Dialoger.AddLine("Dojo Dani: Press ^ to roll. While rolling, press # to strike.");
+                }
+            }
+            else
+            {
+                Game1.player.LearnCombatSwordSkill(new ItemData(ItemType.OrbBlast));
+                Game1.player.CombatMove_Blast = true;
+                Game1.Dialoger.AddLine("Dojo Dani: To perform, hold down # until your roundhouse is charged, then release and immediately press $.");
+            }
+            Game1.player.RemoveItem_NEReflection(EquipableItem.ItemList.CombatScroll);
+            MoveScrolls();
+            Game1.Globals.DojoDani_State = 5;
+        }
+
+        private static void Mod_LastAttack(int choice)
+        {
+            if (!Game1.player.CombatMove_Pound)
+            {
+                Game1.player.LearnCombatSwordSkill(new ItemData(ItemType.JumpSlash));
+                Game1.player.CombatMove_Pound = true;
+                Game1.Dialoger.AddLine("Dojo Dani: Hold down # until your roundhouse is charged, then release and immediately press # again.");
+            }
+            else if (!Game1.player.CombatMove_Spin)
+            {
+                Game1.player.LearnCombatSwordSkill(new ItemData(ItemType.WhirldWind));
+                Game1.player.CombatMove_Spin = true;
+                Game1.Dialoger.AddLine("Dojo Dani: To perform, hold down # until your roundhouse is charged, then release and immediately press {.");
+            }
+            else if (!Game1.player.CombatMove_Roll)
+            {
+                Game1.player.LearnCombatSwordSkill(new ItemData(ItemType.SwordDash));
+                Game1.player.CombatMove_Roll = true;
+                Game1.Dialoger.AddLine("Dojo Dani: Press ^ to roll. While rolling, press # to strike.");
+            }
+            else if (!Game1.player.CombatMove_Blast)
+            {
+                Game1.player.LearnCombatSwordSkill(new ItemData(ItemType.OrbBlast));
+                Game1.player.CombatMove_Blast = true;
+                Game1.Dialoger.AddLine("Dojo Dani: To perform, hold down # until your roundhouse is charged, then release and immediately press $.");
+            }
+            Game1.player.RemoveItem_NEReflection(EquipableItem.ItemList.CombatScroll);
+            MoveScrolls();
+            Game1.Globals.DojoDani_State = 10;
+            Game1.Achievementer.CheckAchievment(10);
         }
 
         private static void ChestMinigame_giveItem(int choice)

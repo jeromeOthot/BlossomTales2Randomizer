@@ -13,5 +13,6 @@ public enum LocationPools
     LongFetchQuests = 1 << 6,
     AnimalStatues = 1 << 7,
     MailDelivery = 1 << 8,
+    DojoMasters = 1 << 9,
     AllExceptKeyPieces = ~KeyPieces,
 }

@@ -30,6 +30,14 @@ namespace BlossomTales2.Randomizer.mm
             return Enum.TryParse(Item.ToString(), out song);
         }
 
+        public bool IsCombatScroll(ItemData itemData)
+        {
+            return itemData.Item == ItemType.WhirldWind ||
+                   itemData.Item == ItemType.JumpSlash ||
+                   itemData.Item == ItemType.SwordDash ||
+                   itemData.Item == ItemType.OrbBlast;
+        }
+
         public override string ToString()
         {
             return Item.ToString();
