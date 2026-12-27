@@ -3,6 +3,7 @@ using BlossomTales2.Randomizer.mm;
 using Microsoft.Xna.Framework;
 using System.Linq;
 using System.Reflection;
+using MonoMod;
 
 namespace BlossomTales2
 {
@@ -107,6 +108,11 @@ namespace BlossomTales2
             Mod_SkipLanternDialog();
         }
 
+        public void rejuvPotionFound()
+        {
+            Mod_SkipPotionDialog();
+        }
+
         public extern void orig_runOff();
         public void runOff()
         {
@@ -152,6 +158,29 @@ namespace BlossomTales2
         private void Mod_GiveGhostItem()
         {
             RandomizerSingleton.Instance.GiveItemAtLocation(ghostDrink.name, Vector3.Zero);
+        }
+
+        private void Mod_SkipPotionDialog()
+        {
+            drinkPotion();
+        }
+
+        [MonoModPatch("<>c__DisplayClass14_0")]
+        class patch_DrinkPotionLambda
+        {
+            [MonoModPatch("<>4__this")]
+            private CS_Cemetery _this;
+
+            [MonoModPatch("<drinkPotion>b__3")]
+            public void DrinkPotionLambda()
+            {
+                Mod_SkipDialog();
+            }
+
+            private void Mod_SkipDialog()
+            {
+                _this.giveEnergyPiece();
+            }
         }
     }
 }

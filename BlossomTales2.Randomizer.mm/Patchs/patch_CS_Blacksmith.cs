@@ -6,10 +6,9 @@ namespace BlossomTales2
 {
     internal class patch_CS_Blacksmith : CS_Blacksmith
     {
-        private Puppet blacksmith = new Puppet("fake blacksmith", Vector3.Zero);
-        private Puppet bowBuild = new Puppet("fake bow", Vector3.Zero);
-
-        private extern void orig_giveBow();
+        //Private fields to make the code compile.
+        private Puppet blacksmith;
+        private Puppet bowBuild;
 
         public void giveBow()
         {

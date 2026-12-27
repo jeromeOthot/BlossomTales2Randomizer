@@ -106,13 +106,9 @@ namespace BlossomTales2
 		    }
         }
 
-        public extern void orig_youDidIt();
-        public void youDidIt()
+        public void completed()
         {
-            Globaler.MainGameObjective mainGameObjective = Game1.Globals.MainQuestObjective;
-            orig_youDidIt();
-            Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.dark_crossBridge);
-            Game1.Globals.MainQuestObjective = mainGameObjective;
+            Mod_SkipBettySavedDialog();
         }
 
         private void Mod_BaseCtor()
@@ -156,6 +152,11 @@ namespace BlossomTales2
         private bool Mod_IsCrossBridgeCompleted()
         {
             return Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_crossBridge);
+        }
+
+        private void Mod_SkipBettySavedDialog()
+        {
+            Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.dark_crossBridge);
         }
     }
 }

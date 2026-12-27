@@ -1,5 +1,12 @@
-﻿using BlossomTales2.Randomizer.mm;
+﻿using System;
+using BlossomTales2.Randomizer.mm;
 using Microsoft.Xna.Framework;
+using Mono.Cecil;
+using Mono.Cecil.Cil;
+using MonoMod;
+using MonoMod.Cil;
+using MonoMod.InlineRT;
+using MonoMod.Utils;
 
 namespace BlossomTales2
 {
@@ -216,6 +223,53 @@ namespace BlossomTales2
         {
             itemToGet = RandomizerSingleton.Instance.GetItemAtLocation(string.Empty, itemId, Vector3.Zero);
             youGet = (EquipableItem.ItemList)itemToGet.Item;
+        }
+
+        [MonoModIgnore]
+        [PatchTradePopupUpdate]
+        public extern void Update(GameTime gameTime);
+
+        public void Mod_GiveItem()
+        {
+            RandomizerSingleton.Instance.GiveItem(itemToGet);
+        }
+    }
+}
+
+namespace MonoMod
+{
+    [MonoModCustomMethodAttribute(nameof(MonoModRules.PatchTradePopupUpdate))]
+    class PatchTradePopupUpdateAttribute : Attribute
+    {
+    }
+
+    static partial class MonoModRules
+    {
+        public static void PatchTradePopupUpdate(ILContext context, CustomAttribute attrib)
+        {
+            TypeDefinition modPatchTradePopupType = MonoModRule.Modder.FindType("BlossomTales2.TradePopup").Resolve();
+            MethodDefinition mod_GiveItem = modPatchTradePopupType.FindMethod("Mod_GiveItem");
+            ILCursor cursor = new ILCursor(context);
+            //Find L.276
+            //Game1.player.GiveItem(youGet);
+            cursor.GotoNext(MoveType.Before,
+                instr => instr.MatchCallvirt("BlossomTales2.Player", "GiveItem")
+            );
+            cursor.Index -= 4;
+
+            //Replace with
+            //Mod_GiveItem();
+            cursor.RemoveRange(5);
+
+            ILLabel branch = cursor.MarkLabel();
+            cursor.Emit(OpCodes.Ldarg_0);
+            cursor.Emit(OpCodes.Callvirt, mod_GiveItem);
+
+
+            //Update branch
+            cursor.Index -= 9;
+            cursor.Remove();
+            cursor.Emit(OpCodes.Bne_Un_S, branch);
         }
     }
 }

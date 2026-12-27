@@ -10,6 +10,7 @@ namespace BlossomTales2
         //Private fields to make the code compile.
         private bool hasCompleted;
         private int minoTimer;
+        private Puppet betty;
 
         [MonoModConstructor]
         public void ctor()
@@ -36,13 +37,18 @@ namespace BlossomTales2
             moveLily();
         }
 
-        public extern void orig_speakBetty();
+        public void goBetty()
+        {
+            betty.bounce();
+            Mod_SkipPreFightDialog();
+        }
+
         public void speakBetty()
         {
-            Globaler.MainGameObjective mainGameObjective = Game1.Globals.MainQuestObjective;
-            orig_speakBetty();
-            Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.dark_saveBetty);
-            Game1.Globals.MainQuestObjective = mainGameObjective;
+            Game1.player.Direction = 1;
+            betty.play("idleDown");
+            betty.bounce();
+            Mod_SpeakBetty();
         }
 
         public override void Update(GameTime gameTime)
@@ -116,6 +122,17 @@ namespace BlossomTales2
         private bool Mod_IsObjectiveSaveBetty()
         {
             return Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_headToConstruction) && !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.dark_saveBetty);
+        }
+
+        private void Mod_SkipPreFightDialog()
+        {
+            howl();
+        }
+
+        private void Mod_SpeakBetty()
+        {
+            leaveBetty();
+            Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.dark_saveBetty);
         }
     }
 }

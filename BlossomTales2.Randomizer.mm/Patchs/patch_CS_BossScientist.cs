@@ -49,6 +49,16 @@ namespace BlossomTales2
             Game1.CurrentLevel.LevelObjects.Add(chest);
         }
 
+        public void talk()
+        {
+            Mod_SkipIntroDialog();
+        }
+
+        public void talk4()
+        {
+            Mod_SkipTurnDialog();
+        }
+
         public void postFight()
         {
             Game1.Gui.HideHud = true;
@@ -69,6 +79,16 @@ namespace BlossomTales2
         private bool Mod_HasOpenedBossChest()
         {
             return Game1Extensions.HasLevelPermaObject("Chest");
+        }
+
+        private void Mod_SkipIntroDialog()
+        {
+            turnScientist();
+        }
+
+        private void Mod_SkipTurnDialog()
+        {
+            startFight();
         }
 
         private void Mod_SkipPostFightDialog()

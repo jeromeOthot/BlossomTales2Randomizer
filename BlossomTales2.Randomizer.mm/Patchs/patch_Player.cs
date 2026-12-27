@@ -476,8 +476,8 @@ namespace BlossomTales2
 
         public static bool Mod_CanFishNecklace()
         {
-            bool vanillaCondition = Game1.LevelName == "jungles-22x22.tmx" && Game1.Globals.Rose_State == 1 &&
-                                    Game1.player.Position.Z > 1472.0 && Game1.player.Position.X > 1600.0;
+            bool modRoseState = Game1.Globals.Rose_State >= 1; //To prevent being locked if we give the necklace first.
+            bool vanillaCondition = Game1.LevelName == "jungles-22x22.tmx" && modRoseState && Game1.player.Position.Z > 1472.0 && Game1.player.Position.X > 1600.0;
             bool modCondition = !Game1Extensions.HasLevelPermaObject("necklaceFish");
             return vanillaCondition && modCondition;
         }

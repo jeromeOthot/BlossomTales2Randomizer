@@ -39,9 +39,7 @@ namespace BlossomTales2
                 tweener.Timer(1f).OnComplete(delegate
                 {
                     Game1.player.Direction = 1;
-                    Game1.Dialoger.AddLine("Great Owl: HoOoOoOo.......oOo?!");
-                    Game1.Dialoger.AddLine("Great Owl: What a dream. I must have dozed off waiting for the girl who made the wish.");
-                    Game1.Dialoger.AddLine("Great Owl: Oh, it's you! Did you awaken me? Good. I might have slept for another decade.", kidsInterupt);
+                    Mod_SkipDialog();
                 });
             }
         }
@@ -49,7 +47,14 @@ namespace BlossomTales2
         public void giveBoomerang()
         {
             Mod_GiveItem();
-            tweener.Timer(3f).OnComplete(talkMore);
+            const float mod_duration = 2f;
+
+            tweener.Timer(mod_duration).OnComplete(talkMore);
+        }
+
+        public void talkMore()
+        {
+            Mod_SkipPostItemDialog();
         }
 
         public extern void orig_endScene();
@@ -64,6 +69,16 @@ namespace BlossomTales2
         private void Mod_GiveItem()
         {
             RandomizerSingleton.Instance.GiveItemAtLocation("owl", Vector3.Zero);
+        }
+
+        private void Mod_SkipDialog()
+        {
+            giveBoomerang();
+        }
+
+        private void Mod_SkipPostItemDialog()
+        {
+            endScene();
         }
     }
 

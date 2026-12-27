@@ -1,4 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
+using MonoMod;
 
 namespace BlossomTales2
 {
@@ -33,19 +34,14 @@ namespace BlossomTales2
                 Game1.player.RemovePlayerControls = true;
                 Game1.player.MoveToPosition(new Vector3(1440f, 0f, 648 + offset), 1);
                 focusCameraOnTarget(new Vector2(1440f, 482f), 2f);
-                tweener.Timer(1f).OnComplete(delegate
-                {
-                    if (Game1.Globals.FirstLabyrinthVisit)
-                    {
-                        Game1.Narrator.AddLine("Grandpa: <B>Lily stood in awe as she beheld the great Labyrinth Gates for the first time.", 12);
-                    }
-                    Game1.Narrator.AddLine("Grandpa: She felt excitement but also doubt. What if the key didn't work?", 12);
-                    Game1.Narrator.AddLine("Chrys: WHAT?! Don't even mess like that, Grandpa!", 1);
-                    Game1.Narrator.AddLine("Lily: Seriously! All that for nothing? I can't even!", 11);
-                    Game1.Narrator.AddLine("Grandpa: Oh ho ho! Remember, kids, nothing is certain except death and back pain.", 12);
-                    Game1.Narrator.AddLine("Grandpa: Just then, <B>Lily felt the key come alive as if longing to perform its purpose!", 12, preRemoveKey);
-                });
+                tweener.Timer(1f).OnComplete(Mod_SkipKeyDialog);
             }
+        }
+
+        [MonoModPatch("<openDoor>b__14_4")]
+        private void OpenDoorLambda()
+        {
+            Mod_SkipOpenDoorDialog();
         }
 
         public void goPlayer()
@@ -62,10 +58,19 @@ namespace BlossomTales2
             }
         }
 
-
-        public bool Mod_HasAllKeyPieces()
+        private bool Mod_HasAllKeyPieces()
         {
             return Game1.player.KeyPiece1 &&  Game1.player.KeyPiece2 && Game1.player.KeyPiece3;
+        }
+
+        private void Mod_SkipKeyDialog()
+        {
+            preRemoveKey();
+        }
+
+        private void Mod_SkipOpenDoorDialog()
+        {
+            preGoPlayer();
         }
     }
 }

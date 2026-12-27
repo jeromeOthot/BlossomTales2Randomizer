@@ -28,6 +28,11 @@ namespace BlossomTales2
             Game1.CurrentLevel.LevelObjects.Add(chest);
         }
 
+        public void vampTalk()
+        {
+            Mod_SkipDialog();
+        }
+
         public override void Update(GameTime gameTime)
         {
             if (focusCam && Mod_HasOpenedChest() && Game1.player.CurrentAnimation != Player.Animations.GetItem)
@@ -52,6 +57,11 @@ namespace BlossomTales2
         private bool Mod_HasOpenedChest()
         {
             return Game1Extensions.HasLevelPermaObject("Chest");
+        }
+
+        private void Mod_SkipDialog()
+        {
+            startFight();
         }
 
         private void Mod_BaseUpdate(GameTime gameTime)

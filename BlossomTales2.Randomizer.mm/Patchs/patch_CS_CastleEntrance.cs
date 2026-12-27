@@ -4,32 +4,21 @@ namespace BlossomTales2
 {
     public class patch_CS_CastleEntrance : CS_CastleEntrance
     {
-        internal void talk()
+        internal void walkUp()
         {
-            if (Mod_HasNotSeenCastleEntranceCutscene())
-            {
-                Game1.Narrator.AddLine("Grandpa: Through dangers untold and hardships unnumbered...", 12);
-                Game1.Narrator.AddLine("Grandpa: <B>Lily had fought her way to the castle beyond the labyrinth gates.", 12);
-                Game1.Narrator.AddLine("Grandpa: She was ready to face anything inside, except one thing...", 12);
-                Game1.Narrator.AddLine("Lily: What, Grandpa?!", 11);
-                Game1.Narrator.AddLine("Chrys: TELL US!", 1);
-                Game1.Narrator.AddLine("Grandpa: The chance that she had arrived too late to take back her brother...", 12);
-                Game1.Narrator.AddLine("Lily / Chrys: *gasp*", 12, goPlayer);
-            }
+            Mod_SkipDialog();
         }
 
         public extern void orig_goPlayer();
         public void goPlayer()
         {
-            Globaler.MainGameObjective mainGameObjective = Game1.Globals.MainQuestObjective;
             orig_goPlayer();
-            Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.lab_headToTop);
-            Game1.Globals.MainQuestObjective = mainGameObjective;
+            Game1Extensions.MarkObjectiveComplete(Globaler.MainGameObjective.lab_findCastleEntrance);
         }
 
-        private bool Mod_HasNotSeenCastleEntranceCutscene()
+        private void Mod_SkipDialog()
         {
-            return !Game1Extensions.IsObjectiveCompleted(Globaler.MainGameObjective.lab_findCastleEntrance);
+            goPlayer();
         }
     }
 }
