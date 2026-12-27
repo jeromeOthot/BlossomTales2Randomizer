@@ -67,6 +67,22 @@ namespace BlossomTales2.Randomizer.mm
                     "Ledge Chest",
                     _ => true,
                     ItemType.GoldCoin),
+                //Witches recipes
+                new Location(new LocationId("witchHut.tmx", "recipe_1", Vector3.Zero),
+                    "Recipe 01",
+                    inventory => true,
+                    ItemType.RecipeHealth,
+                    LocationPool.Witches),
+                new Location(new LocationId("witchHut.tmx", "recipe_2", Vector3.Zero),
+                    "Recipe 02",
+                    inventory => true,
+                    ItemType.RecipeHealth,
+                    LocationPool.Witches),
+                new Location(new LocationId("witchHut.tmx", "recipe_3", Vector3.Zero),
+                    "Recipe 03",
+                    inventory => true,
+                    ItemType.RecipeHealth,
+                    LocationPool.Witches),
             };
         }
     }

@@ -15,6 +15,7 @@ namespace BlossomTales2.Randomizer.mm
             public LocationPool LocationPools = LocationPool.None;
             public bool? Mount = null;
             public bool? Instrument = null;
+            public bool? RandomizeRecipe = null;
         }
 
         public static void Load(string path)

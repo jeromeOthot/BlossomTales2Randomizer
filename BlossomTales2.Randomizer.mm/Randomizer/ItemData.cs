@@ -35,6 +35,11 @@ namespace BlossomTales2.Randomizer.mm
             return Item.ToString();
         }
 
+        public bool IsRecipe(ItemData itemData)
+        {
+            return itemData.Item.ToString().Contains("Recipe");
+        }
+
         private int GetSpriteIndex()
         {
             switch (Item)

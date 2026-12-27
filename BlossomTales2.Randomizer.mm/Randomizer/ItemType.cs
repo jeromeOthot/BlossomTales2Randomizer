@@ -112,6 +112,38 @@ namespace BlossomTales2.Randomizer.mm
         GrandpaHint,
         //Logic flags
         MorklaBoss,
+
+        //Combat sword skills
+        [Description("WhirldWind sword skill")]
+        WhirldWind,
+        [Description("JumpSlash sword skill")]
+        JumpSlash,
+        [Description("SwordDash sword skill")]
+        SwordDash,
+        [Description("OrbBlast sword skill")]
+        OrbBlast,
+
+        //Recipes
+        [Description("Recipe Health")]
+        RecipeHealth,
+        [Description("Recipe Rejuvenation")]
+        RecipeRejuvenation,
+        [Description("Recipe Mushroom Soup")]
+        RecipeMushroomSoup,
+        [Description("Recipe Dragonheart")]
+        RecipeDragonheart,
+        [Description("Recipe Speedster")]
+        RecipeSpeedster,
+        [Description("Recipe Slow Time")]
+        RecipeSlowTime,
+        [Description("Recipe Double Damage")]
+        RecipeDoubleDamage,
+        [Description("Recipe Bubble Shield")]
+        RecipeBubbleShield,
+        [Description("Recipe Ghoul-ixir")]
+        RecipeGhoulIxir,
+        [Description("Recipe Armor Orbs")]
+        RecipeArmorOrbs,
     }
 
     public static class ItemTypeExtensions

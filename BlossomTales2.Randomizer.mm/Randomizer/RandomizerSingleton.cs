@@ -77,6 +77,12 @@ namespace BlossomTales2.Randomizer.mm
 
         public void GiveItem(ItemData itemData)
         {
+            if (itemData.IsRecipe(itemData))
+            {
+                Game1.player.LearnRecipe(itemData);
+                return;
+            }
+
             if (itemData.TryConvertToEquipableItem(out EquipableItem.ItemList item))
             {
                 Game1.player.GiveItemReflection(item);

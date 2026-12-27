@@ -48,6 +48,7 @@ namespace BlossomTales2
 
         public void walkUp()
         {
+            GameLogger.LogInfo("walkUp");
             Game1.player.MoveToPosition(Game1.player.Position + new Vector3(0f, 0f, -100f), 1);
             tweener.Timer(1f).OnComplete(delegate
             {
@@ -66,7 +67,6 @@ namespace BlossomTales2
 
         public void DidYouBring()
         {
-            Game1.Dialoger.AddLine("Witch: Did you bring an <B>empty <B>bottle?");
             if (Mod_CheckHasJar())
             {
                 Game1.Dialoger.AddLine("Witch: Great! I'm glad someone read the course syllabus. Let's proceed.", Mod_HasJarDialog);
@@ -128,10 +128,25 @@ namespace BlossomTales2
 
         private void Mod_GiveRecipe1()
         {
-            Game1.Gui.AddGuiTicker(EquipableItem.IngredientList.NewRecipe, 1);
-            if (!Game1.Globals.Learned_Potions.Contains(EquipableItem.ItemList.Jar_Health))
+            GameLogger.LogInfo("Mod_GiveRecipe1");
+            if (RandomizerSettings.GamePlay.RandomizeRecipe.HasValue &&
+                RandomizerSettings.GamePlay.RandomizeRecipe.Value)
             {
-                Game1.Globals.Learned_Potions.Add(EquipableItem.ItemList.Jar_Health);
+                GameLogger.LogInfo("Setting true");
+                RandomizerSingleton singleton = RandomizerSingleton.Instance;
+                var item = singleton.GetItemAtLocation("witchHut.tmx", $"Recipe_1", Vector3.Zero);
+                singleton.GiveItem(item);
+            }
+            else
+            {
+                GameLogger.LogInfo("Setting FALSE");
+                Game1.Gui.AddGuiTicker(EquipableItem.IngredientList.NewRecipe, 1);
+                if (!Game1.Globals.Learned_Potions.Contains(EquipableItem.ItemList.Jar_Health))
+                {
+                    GameLogger.LogInfo("NEW RECIPE !!");
+                    Game1.Gui.AddGuiTicker(EquipableItem.IngredientList.NewRecipe, 1);
+                    Game1.Globals.Learned_Potions.Add(EquipableItem.ItemList.Jar_Health);
+                }
             }
             Game1.Globals.Witch_State = 2;
             Game1.Gui.HideHud = false;
@@ -140,20 +155,40 @@ namespace BlossomTales2
 
         private void Mod_GiveRecipe2()
         {
-            Game1.Gui.AddGuiTicker(EquipableItem.IngredientList.NewRecipe, 1);
-            if (!Game1.Globals.Learned_Potions.Contains(EquipableItem.ItemList.Jar_DoubleDamage))
+            if (RandomizerSettings.GamePlay.RandomizeRecipe.HasValue &&
+                RandomizerSettings.GamePlay.RandomizeRecipe.Value)
             {
-                Game1.Globals.Learned_Potions.Add(EquipableItem.ItemList.Jar_DoubleDamage);
+                RandomizerSingleton singleton = RandomizerSingleton.Instance;
+                var item = singleton.GetItemAtLocation("witchHut.tmx", $"Recipe_2", Vector3.Zero);
+                singleton.GiveItem(item);
+            }
+            else
+            {
+                Game1.Gui.AddGuiTicker(EquipableItem.IngredientList.NewRecipe, 1);
+                if (!Game1.Globals.Learned_Potions.Contains(EquipableItem.ItemList.Jar_DoubleDamage))
+                {
+                    Game1.Globals.Learned_Potions.Add(EquipableItem.ItemList.Jar_DoubleDamage);
+                }
             }
             continueLesson2();
         }
 
         public void Mod_GiveRecipe3()
         {
-            Game1.Gui.AddGuiTicker(EquipableItem.IngredientList.NewRecipe, 1);
-            if (!Game1.Globals.Learned_Potions.Contains(EquipableItem.ItemList.Jar_SlowTime))
+            if (RandomizerSettings.GamePlay.RandomizeRecipe.HasValue &&
+                RandomizerSettings.GamePlay.RandomizeRecipe.Value)
             {
-                Game1.Globals.Learned_Potions.Add(EquipableItem.ItemList.Jar_SlowTime);
+                RandomizerSingleton singleton = RandomizerSingleton.Instance;
+                var item = singleton.GetItemAtLocation("witchHut.tmx", $"Recipe_3", Vector3.Zero);
+                singleton.GiveItem(item);
+            }
+            else
+            {
+                Game1.Gui.AddGuiTicker(EquipableItem.IngredientList.NewRecipe, 1);
+                if (!Game1.Globals.Learned_Potions.Contains(EquipableItem.ItemList.Jar_SlowTime))
+                {
+                    Game1.Globals.Learned_Potions.Add(EquipableItem.ItemList.Jar_SlowTime);
+                }
             }
             continueLesson4();
         }

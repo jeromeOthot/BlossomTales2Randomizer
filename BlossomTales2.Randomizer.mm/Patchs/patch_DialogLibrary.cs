@@ -117,6 +117,7 @@ namespace BlossomTales2
 
         private static void WitchDialog()
         {
+            GameLogger.LogInfo("WitchDialog");
             //Added case when you don't have a bottle.
             if (Game1.Globals.Witch_State < 2)
             {

@@ -59,5 +59,86 @@ namespace BlossomTales2.Randomizer.mm
             Game1.Particles.Add(new P_GetItem(Game1.player.Position + new Vector3(0.0f, 100f, 0.0f), itemIndex + startIndexSong));
             Game1.Particles.Add(new GetItemLight(Game1.player.Position));
         }
+
+        public static void LearnRecipe(this Player player, ItemData itemData)
+        {
+            GameLogger.LogInfo("LearnRecipe: " + itemData.ToString() );
+            const int startIndexSkills = 60;
+            int skillIconIndex = 0;
+
+            player.CurrentAnimation = Player.Animations.GetItem;
+            switch (itemData.ToString())
+            {
+                case "RecipeHealth":
+                    if (!Game1.Globals.Learned_Potions.Contains(EquipableItem.ItemList.Jar_Health))
+                    {
+                        Game1.Globals.Learned_Potions.Add(EquipableItem.ItemList.Jar_Health);
+                    }
+                    break;
+                case "RecipeRejuvenation":
+                    if (!Game1.Globals.Learned_Potions.Contains(EquipableItem.ItemList.Jar_Resurrection))
+                    {
+                        Game1.Globals.Learned_Potions.Add(EquipableItem.ItemList.Jar_Resurrection);
+                    }
+                    break;
+                case "RecipeMushroomSoup":
+                    if (!Game1.Globals.Learned_Potions.Contains(EquipableItem.ItemList.Jar_ReduceCost))
+                    {
+                        Game1.Globals.Learned_Potions.Add(EquipableItem.ItemList.Jar_ReduceCost);
+                    }
+                    break;
+                case "RecipeDragonheart":
+                    if (!Game1.Globals.Learned_Potions.Contains(EquipableItem.ItemList.Jar_Fire))
+                    {
+                        Game1.Globals.Learned_Potions.Add(EquipableItem.ItemList.Jar_Fire);
+                    }
+                    break;
+                case "RecipeSpeedster":
+                    if (!Game1.Globals.Learned_Potions.Contains(EquipableItem.ItemList.Jar_Speedster))
+                    {
+                        Game1.Globals.Learned_Potions.Add(EquipableItem.ItemList.Jar_Speedster);
+                    }
+                    break;
+                case "RecipeSlowTime":
+                    if (!Game1.Globals.Learned_Potions.Contains(EquipableItem.ItemList.Jar_SlowTime))
+                    {
+                        Game1.Globals.Learned_Potions.Add(EquipableItem.ItemList.Jar_SlowTime);
+                    }
+                    break;
+                case "RecipeDoubleDamage":
+                    if (!Game1.Globals.Learned_Potions.Contains(EquipableItem.ItemList.Jar_DoubleDamage))
+                    {
+                        Game1.Globals.Learned_Potions.Add(EquipableItem.ItemList.Jar_DoubleDamage);
+                    }
+                    break;
+                case "RecipeBubbleShield":
+                    if (!Game1.Globals.Learned_Potions.Contains(EquipableItem.ItemList.Jar_BubbleShield))
+                    {
+                        Game1.Globals.Learned_Potions.Add(EquipableItem.ItemList.Jar_BubbleShield);
+                    }
+                    break;
+                case "RecipeGhoulIxir":
+                    if (!Game1.Globals.Learned_Potions.Contains(EquipableItem.ItemList.Jar_Ghost))
+                    {
+                        Game1.Globals.Learned_Potions.Add(EquipableItem.ItemList.Jar_Ghost);
+                    }
+                    break;
+                case "RecipeArmorOrbs":
+                    if (!Game1.Globals.Learned_Potions.Contains(EquipableItem.ItemList.Jar_ArmorOrbs))
+                    {
+                        Game1.Globals.Learned_Potions.Add(EquipableItem.ItemList.Jar_ArmorOrbs);
+                    }
+                    break;
+
+            }
+
+            const int startIndex = -3;
+            int itemIndex = itemData.SpriteIndex;
+
+            Game1.playSoundCue("blank098");
+            Game1.Particles.Add(new P_GetItem(Game1.player.Position + new Vector3(0.0f, 100f, 0.0f), itemIndex + startIndex, 2));
+            Game1.Particles.Add(new GetItemLight(Game1.player.Position));
+
+        }
     }
 }
