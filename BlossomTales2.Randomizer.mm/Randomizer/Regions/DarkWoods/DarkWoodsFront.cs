@@ -105,6 +105,12 @@ namespace BlossomTales2.Randomizer.mm
                     "Green Tent Right Chest",
                     inventory => true,
                     ItemType.GoldCoin),
+                //Witch recipe
+                new Location(new LocationId("witchHut-darklands.tmx", "Recipe", Vector3.Zero),
+                    "Recipe",
+                    inventory => true,
+                    ItemType.RecipeGhoulIxir,
+                    LocationPool.Witches)
             };
         }
     }

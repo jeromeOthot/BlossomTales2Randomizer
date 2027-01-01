@@ -38,6 +38,12 @@ namespace BlossomTales2.Randomizer.mm.Canyon
                     "Tree Chest",
                     _ => true,
                     ItemType.GoldCoin),
+                //Witch recipe
+                new Location(new LocationId("witchHut-canyon.tmx", "Recipe", Vector3.Zero),
+                    "Recipe",
+                    inventory => true,
+                    ItemType.RecipeDragonheart,
+                    LocationPool.Witches)
             };
         }
     }

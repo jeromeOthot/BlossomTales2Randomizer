@@ -8,8 +8,10 @@ namespace BlossomTales2
     {
         public void Init()
         {
+            GameLogger.LogInfo("Init !!");
             if (Game1.Globals.Witch_State >= 2)
             {
+                GameLogger.LogInfo("return !!");
                 return;
             }
             foreach (LevelObject levelObject in Game1.CurrentLevel.LevelObjects)
@@ -67,14 +69,17 @@ namespace BlossomTales2
 
         public void DidYouBring()
         {
+            GameLogger.LogInfo("DidYouBring");
             if (Mod_CheckHasJar())
             {
-                Game1.Dialoger.AddLine("Witch: Great! I'm glad someone read the course syllabus. Let's proceed.", Mod_HasJarDialog);
+                GameLogger.LogInfo("Has jar ");
+                Mod_HasJarDialog();
             }
             else
             {
                 //Removed some dialog and end cutscene.
-                Game1.Dialoger.AddLine("Witch: It was written in bold letters on the front page of the course syllabus!", Mod_NoJarDialog);
+                GameLogger.LogInfo("no jar ");
+                Mod_NoJarDialog();
             }
         }
 
@@ -128,22 +133,18 @@ namespace BlossomTales2
 
         private void Mod_GiveRecipe1()
         {
-            GameLogger.LogInfo("Mod_GiveRecipe1");
             if (RandomizerSettings.GamePlay.RandomizeRecipe.HasValue &&
                 RandomizerSettings.GamePlay.RandomizeRecipe.Value)
             {
-                GameLogger.LogInfo("Setting true");
                 RandomizerSingleton singleton = RandomizerSingleton.Instance;
                 var item = singleton.GetItemAtLocation("witchHut.tmx", $"Recipe_1", Vector3.Zero);
                 singleton.GiveItem(item);
             }
             else
             {
-                GameLogger.LogInfo("Setting FALSE");
                 Game1.Gui.AddGuiTicker(EquipableItem.IngredientList.NewRecipe, 1);
                 if (!Game1.Globals.Learned_Potions.Contains(EquipableItem.ItemList.Jar_Health))
                 {
-                    GameLogger.LogInfo("NEW RECIPE !!");
                     Game1.Gui.AddGuiTicker(EquipableItem.IngredientList.NewRecipe, 1);
                     Game1.Globals.Learned_Potions.Add(EquipableItem.ItemList.Jar_Health);
                 }
@@ -211,6 +212,7 @@ namespace BlossomTales2
 
         private void Mod_SkipInitDialog()
         {
+            GameLogger.LogInfo("Mod_SkipInitDialog !!");
             Game1.Globals.BorrowedJar = false;
             DidYouBring();
         }

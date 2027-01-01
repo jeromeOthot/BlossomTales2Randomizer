@@ -16,7 +16,22 @@ namespace BlossomTales2
             switch (dialogPointer)
             {
                 case 73:
-                    WitchDialog();
+                    WitchOverworldEastDialog();
+                    break;
+                case 75:
+                    WitchJungleDialog();
+                    break;
+                case 76:
+                    CanyonWitchDialog();
+                    break;
+                case 77:
+                    if (RandomizerSettings.GamePlay.RandomizeRecipe.HasValue && RandomizerSettings.GamePlay.RandomizeRecipe.Value)
+                        DarkWoodWitchDialog();
+                    else
+                        orig_NPC_RunLine(number, dialogPointer, position);
+                    break;
+                case 78:
+                    LabyrintheWitchDialog();
                     break;
                 case 81:
                     MorklaDialog();
@@ -160,88 +175,173 @@ namespace BlossomTales2
             }
         }
 
-        private static void WitchDialog()
+        private static void CanyonWitchDialog()
         {
-            GameLogger.LogInfo("WitchDialog");
-            //Added case when you don't have a bottle.
-            if (Game1.Globals.Witch_State < 2)
+            if (Game1.Globals.Postal_DeliveryStatus == 1 && Game1.Globals.Postal_DeliveryMap == Game1.LevelName)
             {
-                if (Game1.CutSceneController != null && Game1.CutSceneController is CS_WitchHut)
+                Game1.Globals.Postal_DeliveryStatus = 5;
+                Vector3 vector6 = Vector3.Zero;
+                foreach (LevelObject levelObject12 in Game1.CurrentLevel.LevelObjects)
                 {
-                    ((CS_WitchHut)Game1.CutSceneController).DidYouBring();
+                    if (levelObject12 is NPC_2)
+                    {
+                        vector6 = levelObject12.Position;
+                    }
                 }
+                Game1.Particles.Add(new P_GiveNPCItem(Game1.player.Position, 30, vector6 + new Vector3(0f, 32f, 0f)));
+                if (Game1.player.Inventory_NE.Contains(EquipableItem.ItemList.Letter))
+                {
+                    Game1.player.Inventory_NE.Remove(EquipableItem.ItemList.Letter);
+                }
+                Game1.Dialoger.AddLine("Broomhilda: The National Witch Academy has accepted my paper on the Dragonheart essence.");
+                Game1.Dialoger.AddLine("Broomhilda: They've invited me to speak at the Annual Witch Gathering in the Netherrealm.");
+                Game1.Dialoger.AddLine("Broomhilda: What does one pack for the Netherrealm?");
             }
-            else if (Game1.Globals.Witch_State < 3 && Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.jungles_headToTown)
-		    {
-			    Game1.Globals.Witch_State = 3;
-			    Game1.Dialoger.AddLine("Witch: Yes?");
-			    Game1.Dialoger.AddLine("Lily: I need help making <R>Nomnom <R>Juice. <B>Gruff won't let me pass his bridge without it.");
-			    Game1.Dialoger.AddLine("Witch: That putrid troll is always sick. It's what he deserves! He ate my cat, you know!");
-			    Game1.Dialoger.AddLine("Witch: <R>Nomnom <R>Juice is what he calls a <R>Health <R>Potion.");
-		    }
-		    else if (Game1.Globals.Witch_State < 4)
-		    {
-			    if (Mod_HasNotCompletedMorkla())
-			    {
-				    randomLines = new string[4] { "Witch: Please, feel free to use my cauldron anytime.", "Witch: You're too early for the next lesson. Come back later.", "Witch: It's not easy being a witch!", "Witch: Hope everything worked out with <N>Gruff and that <R>Health <R>Potion." };
-				    Game1.Dialoger.AddLine(randomLines[Game1.RandomNumber.Next(randomLines.Length)]);
-			    }
-			    else if (!Game1.Globals.BorrowedJar)
-			    {
-				    if (Game1.CutSceneController != null && Game1.CutSceneController is CS_WitchHut)
-				    {
-					    ((CS_WitchHut)Game1.CutSceneController).continueLessonB();
-				    }
-			    }
-			    else
-			    {
-				    Game1.Globals.Witch_State = 4;
-				    Game1.Dialoger.AddLine("Witch: Hello again, are you back for your second lesson?");
-				    Game1.Dialoger.AddLine("Witch: Before we begin, please return the <B>bottle you borrowed from me.", "returnBottle", new string[2] { "Return bottle", "Can't yet" });
-			    }
-		    }
-		    else if (Game1.Globals.Witch_State == 4)
-		    {
-			    Game1.Dialoger.AddLine("Witch: Before we begin, please return the <B>bottle you borrowed from me.", "returnBottle", new string[2] { "Return bottle", "Can't yet" });
-		    }
-		    else if (Game1.Globals.Witch_State == 5)
-		    {
-			    if (Game1.CutSceneController != null && Game1.CutSceneController is CS_WitchHut)
-			    {
-				    ((CS_WitchHut)Game1.CutSceneController).continueLesson1b();
-			    }
-		    }
-		    else if (Game1.Globals.Witch_State == 6)
-		    {
-			    if (Mod_IsHeadToConstructionNotCompleted())
-			    {
-				    randomLines = new string[4] { "Witch: Please, feel free to use my cauldron anytime.", "Witch: You're too early for the next lesson. Come back later.", "Witch: It's not easy being a witch!", "Witch: You're on quite the adventure, aren't you?" };
-				    Game1.Dialoger.AddLine(randomLines[Game1.RandomNumber.Next(randomLines.Length)]);
-			    }
-			    else
-			    {
-				    Game1.Globals.Witch_State = 7;
-				    Game1.Dialoger.AddLine("Witch: Hello again! Right on time for the third and final lesson.");
-				    //Removed dialogs
-				    Game1.Dialoger.AddLine("Witch: I'm going to need that <Y>150 <Y>gold before we continue.", "payCourseFee", new string[2] { "Pay course fee", "Not right now" });
-			    }
-		    }
-		    else if (Game1.Globals.Witch_State == 7)
-		    {
-			    //Removed dialogs
-			    Game1.Dialoger.AddLine("Witch: I'm going to need that <Y>150 <Y>gold before we continue.", "payCourseFee", new string[2] { "Pay course fee", "Not right now" });
-		    }
-		    else if (Game1.Globals.Witch_State == 8)
-		    {
-			    if (Game1.CutSceneController != null && Game1.CutSceneController is CS_WitchHut)
-			    {
-				    ((CS_WitchHut)Game1.CutSceneController).continueLesson3b();
-			    }
-		    }
-		    else if (Game1.Globals.Witch_State == 10)
-		    {
-			    Game1.Dialoger.AddLine("Witch: Hope the lessons I taught you are coming in helpful.");
-		    }
+            else if (Game1.Globals.WitchCanyon_State == 0)
+            {
+                if (!PlayerExtensions.GotItemWitchCanyon)
+                {
+                    RandomizerSingleton singleton = RandomizerSingleton.Instance;
+                    var item = singleton.GetItemAtLocation("witchHut-canyon.tmx", $"Recipe", Vector3.Zero);
+                    singleton.GiveItem(item);
+                    PlayerExtensions.GotItemWitchCanyon = true;
+                }
+
+            }
+            else
+            {
+                randomLines = new string[3] { "Broomhilda: My cauldron is available to any fellow witch.", "Broomhilda: Drink it to leave a scorching trail of flame behind you! Your blade will also shoot fireballs.", "Broomhilda: To make a <O>Dragonheart <O>Potion, combine a <O>Sunkiss, <A>Monster <A>Guts, <R>Flame <R>Tongue, and <O>Jojoba." };
+                Game1.Dialoger.AddLine(randomLines[Game1.RandomNumber.Next(randomLines.Length)]);
+            }
+        }
+
+        private static void DarkWoodWitchDialog()
+        {
+            if (!PlayerExtensions.GotItemWitchDarkwood)
+            {
+                RandomizerSingleton singleton = RandomizerSingleton.Instance;
+                var item = singleton.GetItemAtLocation("witchHut-darklands.tmx", $"Recipe", Vector3.Zero);
+                singleton.GiveItem(item);
+                PlayerExtensions.GotItemWitchDarkwood = true;
+            }
+        }
+
+        private static void LabyrintheWitchDialog()
+        {
+            if (!PlayerExtensions.GotItemWitchLabyrinth)
+            {
+                RandomizerSingleton singleton = RandomizerSingleton.Instance;
+                var item = singleton.GetItemAtLocation("witchHut-labyrinth.tmx", $"Recipe", Vector3.Zero);
+                singleton.GiveItem(item);
+                PlayerExtensions.GotItemWitchLabyrinth = true;
+            }
+
+        }
+
+        private static void WitchJungleDialog()
+        {
+            if (!PlayerExtensions.GotItemWitchJungle)
+            {
+                RandomizerSingleton singleton = RandomizerSingleton.Instance;
+                var item = singleton.GetItemAtLocation("witchHut-jungles.tmx", $"Recipe", Vector3.Zero);
+                singleton.GiveItem(item);
+                PlayerExtensions.GotItemWitchJungle = true;
+            }
+        }
+
+        private static void WitchOverworldEastDialog()
+        {
+            GameLogger.LogInfo("WitchDialog state " + Game1.Globals.Witch_State );
+            GameLogger.LogInfo("WitchDialog  CutScene " + Game1.CutSceneController.ToString() );
+
+            if (RandomizerSettings.GamePlay.RandomizeRecipe.HasValue &&
+                RandomizerSettings.GamePlay.RandomizeRecipe.Value)
+            {
+                //TODO
+            }
+            else
+            {
+                //Added case when you don't have a bottle.
+                if (Game1.Globals.Witch_State < 1)
+                {
+                   //if (Game1.CutSceneController != null && Game1.CutSceneController is CS_WitchHut)
+                   // {
+                        GameLogger.LogInfo("DidYouBring  " );
+                        ((CS_WitchHut)Game1.CutSceneController).DidYouBring();
+                   // }
+                }
+                else if (Game1.Globals.Witch_State < 3 && Game1.Globals.MainQuestObjective < Globaler.MainGameObjective.jungles_headToTown)
+		        {
+			        Game1.Globals.Witch_State = 3;
+			        Game1.Dialoger.AddLine("Witch: Yes?");
+			        Game1.Dialoger.AddLine("Lily: I need help making <R>Nomnom <R>Juice. <B>Gruff won't let me pass his bridge without it.");
+			        Game1.Dialoger.AddLine("Witch: That putrid troll is always sick. It's what he deserves! He ate my cat, you know!");
+			        Game1.Dialoger.AddLine("Witch: <R>Nomnom <R>Juice is what he calls a <R>Health <R>Potion.");
+		        }
+		        else if (Game1.Globals.Witch_State < 4)
+		        {
+			        if (Mod_HasNotCompletedMorkla())
+			        {
+				        randomLines = new string[4] { "Witch: Please, feel free to use my cauldron anytime.", "Witch: You're too early for the next lesson. Come back later.", "Witch: It's not easy being a witch!", "Witch: Hope everything worked out with <N>Gruff and that <R>Health <R>Potion." };
+				        Game1.Dialoger.AddLine(randomLines[Game1.RandomNumber.Next(randomLines.Length)]);
+			        }
+			        else if (!Game1.Globals.BorrowedJar)
+			        {
+				        if (Game1.CutSceneController != null && Game1.CutSceneController is CS_WitchHut)
+				        {
+					        ((CS_WitchHut)Game1.CutSceneController).continueLessonB();
+				        }
+			        }
+			        else
+			        {
+				        Game1.Globals.Witch_State = 4;
+				        Game1.Dialoger.AddLine("Witch: Hello again, are you back for your second lesson?");
+				        Game1.Dialoger.AddLine("Witch: Before we begin, please return the <B>bottle you borrowed from me.", "returnBottle", new string[2] { "Return bottle", "Can't yet" });
+			        }
+		        }
+		        else if (Game1.Globals.Witch_State == 4)
+		        {
+			        Game1.Dialoger.AddLine("Witch: Before we begin, please return the <B>bottle you borrowed from me.", "returnBottle", new string[2] { "Return bottle", "Can't yet" });
+		        }
+		        else if (Game1.Globals.Witch_State == 5)
+		        {
+			        if (Game1.CutSceneController != null && Game1.CutSceneController is CS_WitchHut)
+			        {
+				        ((CS_WitchHut)Game1.CutSceneController).continueLesson1b();
+			        }
+		        }
+		        else if (Game1.Globals.Witch_State == 6)
+		        {
+			        if (Mod_IsHeadToConstructionNotCompleted())
+			        {
+				        randomLines = new string[4] { "Witch: Please, feel free to use my cauldron anytime.", "Witch: You're too early for the next lesson. Come back later.", "Witch: It's not easy being a witch!", "Witch: You're on quite the adventure, aren't you?" };
+				        Game1.Dialoger.AddLine(randomLines[Game1.RandomNumber.Next(randomLines.Length)]);
+			        }
+			        else
+			        {
+				        Game1.Globals.Witch_State = 7;
+				        Game1.Dialoger.AddLine("Witch: Hello again! Right on time for the third and final lesson.");
+				        //Removed dialogs
+				        Game1.Dialoger.AddLine("Witch: I'm going to need that <Y>150 <Y>gold before we continue.", "payCourseFee", new string[2] { "Pay course fee", "Not right now" });
+			        }
+		        }
+		        else if (Game1.Globals.Witch_State == 7)
+		        {
+			        //Removed dialogs
+			        Game1.Dialoger.AddLine("Witch: I'm going to need that <Y>150 <Y>gold before we continue.", "payCourseFee", new string[2] { "Pay course fee", "Not right now" });
+		        }
+		        else if (Game1.Globals.Witch_State == 8)
+		        {
+			        if (Game1.CutSceneController != null && Game1.CutSceneController is CS_WitchHut)
+			        {
+				        ((CS_WitchHut)Game1.CutSceneController).continueLesson3b();
+			        }
+		        }
+		        else if (Game1.Globals.Witch_State == 10)
+		        {
+			        Game1.Dialoger.AddLine("Witch: Hope the lessons I taught you are coming in helpful.");
+		        }
+            }
         }
 
         private static void MorklaDialog()

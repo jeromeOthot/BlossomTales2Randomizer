@@ -71,11 +71,33 @@ namespace BlossomTales2.Randomizer.mm
             { ItemType.KeyPiece3, 1},
         };
 
+        private static readonly IReadOnlyDictionary<ItemType, int> s_recipetems = new Dictionary<ItemType, int>()
+        {
+            { ItemType.RecipeArmorOrbs, 1 },
+            { ItemType.RecipeBubbleShield, 1 },
+            { ItemType.RecipeMushroomSoup, 1 },
+            { ItemType.RecipeGhoulIxir, 1 },
+            { ItemType.RecipeHealth, 1 },
+            { ItemType.RecipeDoubleDamage, 1 },
+            { ItemType.RecipeDragonheart, 1 },
+            { ItemType.RecipeRejuvenation, 1 },
+            { ItemType.RecipeSlowTime, 1 },
+            { ItemType.RecipeSpeedster, 1 },
+        };
+
         public static IReadOnlyCollection<ItemType> CreateProgressionItemsPool()
         {
+            GameLogger.LogInfo("CreateProgressionItemsPool");
             List<ItemType> progressionItemsPool = CreatePool(s_progressionItems);
             if(RandomizerSettings.GamePlay.LocationPools.HasFlag(LocationPool.LongFetchQuests))
                 progressionItemsPool.AddRange(CreatePool(s_fetchQuestItems));
+
+            if (RandomizerSettings.GamePlay.LocationPools.HasFlag(LocationPool.Witches) &&
+                (RandomizerSettings.GamePlay.RandomizeRecipe.HasValue && RandomizerSettings.GamePlay.RandomizeRecipe.Value))
+            {
+                progressionItemsPool.AddRange(CreatePool(s_recipetems));
+            }
+
             return progressionItemsPool;
         }
 
@@ -84,6 +106,13 @@ namespace BlossomTales2.Randomizer.mm
             List<ItemType> usefulItemsPool = CreatePool(s_usefulItems);
             if(!RandomizerSettings.GamePlay.LocationPools.HasFlag(LocationPool.LongFetchQuests))
                 usefulItemsPool.AddRange(CreatePool(s_fetchQuestItems));
+
+            if(!RandomizerSettings.GamePlay.LocationPools.HasFlag(LocationPool.Witches) &&
+               (RandomizerSettings.GamePlay.RandomizeRecipe.HasValue && RandomizerSettings.GamePlay.RandomizeRecipe.Value) )
+            {
+                usefulItemsPool.AddRange(CreatePool(s_recipetems));
+            }
+
             return usefulItemsPool;
         }
 

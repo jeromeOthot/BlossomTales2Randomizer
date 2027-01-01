@@ -41,7 +41,13 @@ namespace BlossomTales2.Randomizer.mm
                 new Location(new LocationId("overworld-15x18.tmx", "Chest_Small", new Vector3(1948f, 0f, 292f)),
                     "Cyclops Area Chest",
                     inventory => true,
-                    ItemType.GoldCoin)
+                    ItemType.GoldCoin),
+                //Witch recipe
+                new Location(new LocationId("witchHut-labyrinth.tmx", "Recipe", Vector3.Zero),
+                "Recipe",
+                inventory => true,
+                ItemType.RecipeBubbleShield,
+                LocationPool.Witches)
             };
         }
     }

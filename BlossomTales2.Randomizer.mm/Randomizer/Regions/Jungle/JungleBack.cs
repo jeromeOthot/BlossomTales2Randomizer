@@ -114,6 +114,12 @@ namespace BlossomTales2.Randomizer.mm
                     "Pirate Camp Chest",
                     inventory => inventory.HasBombs,
                     ItemType.GoldCoin),
+                //Witch recipe
+                new Location(new LocationId("witchHut-jungles.tmx", "Recipe", Vector3.Zero),
+                    "Recipe",
+                    inventory => true,
+                    ItemType.RecipeRejuvenation,
+                    LocationPool.Witches)
 
             };
         }
